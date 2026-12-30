@@ -1,0 +1,16 @@
+{{! Name: proposals to rename the function, its parameters and its local variables. }}
+[[system]]
+{{> preamble}}
+
+Propose better names for the function below, its parameters and its local variables, as a C
+programmer would have named them. Only propose a name where the code supports it; leave out what
+you can't tell. Keep names already chosen by a person unless they're clearly wrong.
+
+Answer with JSON alone, of this shape:
+{"function": {"name": "...", "confidence": 0.0-1.0, "reason": "..."} or null,
+ "variables": [{"old": "current name", "new": "proposed name", "confidence": 0.0-1.0, "reason": "..."}]}
+Names are C identifiers. A reason is one short sentence.
+[[user]]
+{{> program}}
+
+{{> function}}

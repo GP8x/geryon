@@ -1,0 +1,101 @@
+# Ghidra's default keys. The command palette lists every command id.
+[keymap]
+name = "Ghidra"
+inherits = "_common"
+
+[bindings]
+"app.command_palette" = ["Ctrl+Shift+P"]
+"app.go_to" = ["G", "Ctrl+P"]
+"nav.show_references" = ["Ctrl+Shift+F"]
+"search.memory" = ["S"]
+"edit.signature" = ["F"]
+"edit.disassemble" = ["D"]
+"edit.clear" = ["C"]
+"edit.cycle_integer" = ["B"]
+"edit.array" = ["["]
+"edit.commit_params" = ["P"]
+"edit.equate" = ["E"]
+"edit.patch_instruction" = ["Ctrl+Shift+G"]
+"edit.edit_value" = ["Ctrl+Shift+H"]
+# Script Quick Launch; in the built-in editor its Save File As keeps the key.
+"script.quick_launch" = ["Ctrl+Shift+S"]
+# Pin Highlight gives Edit Value its Ctrl+Shift+H.
+"code.pin_highlight" = ["Ctrl+Shift+F7"]
+"project.export" = ["O"]
+"edit.add_reference" = ["R"]
+"edit.register_value" = ["Ctrl+R"]
+"edit.function" = ["Shift+F"]
+"edit.retype" = ["Ctrl+L", "T"]
+"edit.label" = ["L"]
+"edit.toggle_guess" = ["Shift+L"]
+"edit.remove_label" = ["Delete"]
+"edit.comment" = [";"]
+"edit.bookmark" = ["Ctrl+D"]
+"assistant.toggle" = ["Ctrl+Alt+A"]
+"assistant.review" = ["Ctrl+Alt+R"]
+"assistant.add_context" = ["Ctrl+Shift+A"]
+"ai.next_unreviewed" = ["Ctrl+Alt+N"]
+"ai.previous_unreviewed" = ["Ctrl+Alt+Shift+N"]
+"ai.review.accept_here" = ["Ctrl+Alt+Return"]
+"ai.review.reject_here" = ["Ctrl+Alt+Backspace"]
+"ai.review.next_here" = ["Alt+J"]
+"ai.review.previous_here" = ["Alt+K"]
+"ai.ask_here" = ["Ctrl+I"]
+# The Data Types panel's, while its tree has the focus: ahead of the window's own.
+"data_types.new_pointer" = ["P"]
+"data_types.find_uses" = ["Ctrl+Shift+F"]
+"data_types.delete" = ["Del"]
+# Auto Create Structure: Ghidra's Shift+[; with a listing selection it's Create Structure,
+# as Ghidra's { is there.
+"edit.auto_structure" = ["{"]
+# Recently Used: the type set last.
+"edit.retype_last" = ["Y"]
+"program.go_to" = ["Ctrl+F7"]
+"edit.label_history" = ["H"]
+# The decompiler's, in a decompiler tab alone: there they're ahead of Settings (Ctrl+,),
+# Select Forward References (Ctrl+.) and the editor's Run (F5). Previous Brace's Shift+[ stays
+# Auto Create Structure's.
+"decompiler.next_highlight" = ["Ctrl+."]
+"decompiler.previous_highlight" = ["Ctrl+,"]
+"decompiler.next_brace" = ["}"]
+"decompiler.refresh" = ["F5"]
+# Ghidra's range stepping: Ctrl+Shift+[ and ], Ctrl+9 back through highlighted ranges;
+# Ctrl+0 stays the zoom reset, so the next highlighted range is the common Ctrl+Alt+H.
+"nav.next_selected_range" = ["Ctrl+{", "Ctrl+Alt+S"]
+"nav.previous_selected_range" = ["Ctrl+}", "Ctrl+Alt+Shift+S"]
+"nav.previous_highlighted_range" = ["Ctrl+9", "Ctrl+Alt+Shift+H"]
+# Mark and Select's M (CodeBrowserSelectionPlugin).
+"select.mark" = ["M"]
+# Program Highlight from the selection (SetHighlightPlugin's Ctrl+H).
+"select.highlight_set" = ["Ctrl+H"]
+# The Data Type Preview's: Ghidra's Add (VK_PLUS) and Delete.
+"data_type_preview.add" = ["+"]
+"data_type_preview.delete" = ["Del"]
+"data_types.collapse" = ["Alt+Up"]
+"data_types.expand" = ["Alt+Down"]
+"data_types.clear_cut" = ["Esc"]
+# The structure and union editors' actions, while an editor tab has the focus.
+"type_editor.insert_undefined" = ["Alt+U"]
+"type_editor.move_up" = ["Alt+Up"]
+"type_editor.move_down" = ["Alt+Down"]
+"type_editor.clear" = ["C"]
+"type_editor.duplicate" = ["Alt+D"]
+"type_editor.duplicate_multiple" = ["Alt+M"]
+"type_editor.pointer" = ["P"]
+"type_editor.array" = ["["]
+"type_editor.unpackage" = ["="]
+"type_editor.hex" = ["Shift+H"]
+"type_editor.next_defined" = ["Ctrl+Down"]
+"type_editor.previous_defined" = ["Ctrl+Up"]
+"type_editor.cycle_integer" = ["B"]
+"type_editor.cycle_float" = ["F"]
+"type_editor.cycle_char" = ["'"]
+"stack_editor.clear" = ["C"]
+"stack_editor.pointer" = ["P"]
+"stack_editor.array" = ["["]
+"stack_editor.hex" = ["Shift+H"]
+"stack_editor.cycle_integer" = ["B"]
+"stack_editor.cycle_float" = ["F"]
+"stack_editor.cycle_char" = ["'"]
+# The enum editor's one key (EnumEditorProvider's Toggle Hex Mode).
+"enum_editor.hex" = ["Shift+H"]

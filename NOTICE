@@ -1,0 +1,52 @@
+Geryon
+Copyright 2026 Geryon's authors
+
+Geryon is licensed under the Apache License, Version 2.0 (see LICENSE). This file credits the work
+that Geryon's own code comes from. The code under third_party/, and the icons and fonts under
+resources/, have their licenses next to them.
+
+
+Ghidra
+
+Much of Geryon is ported to C++ from Ghidra (https://github.com/NationalSecurityAgency/ghidra),
+which is licensed under the Apache License, Version 2.0. The port changes it. Comments in the code
+name the Ghidra classes it comes from. Geryon isn't made or endorsed by the National Security
+Agency. Ghidra's own notice says:
+
+    This product includes software developed at National Security Agency
+    (https://www.nsa.gov)
+
+    Portions of this product were created by the U.S. Government and not subject to
+    U.S. copyright protections under 17 U.S.C.
+
+    The remaining portions are copyright their respective authors and have been
+    contributed under the terms of one or more open source licenses, and made
+    available to you under the terms of those licenses. (See LICENSE)
+
+
+rustc-demangle
+
+libs/demangle/src/rust.cc ports Ghidra's RustDemanglerV0, which is itself a port of rustc-demangle
+(https://github.com/rust-lang/rustc-demangle, commit c5688cfec32d2bd00701836f12beb3560ee015b8).
+rustc-demangle is Copyright (c) 2014 Alex Crichton, and is licensed under the Apache License,
+Version 2.0, or the MIT license.
+
+
+The C grammar
+
+libs/cparse/src/c_parser_grammar.inc and libs/cparse/src/gen/cp_* come from Ghidra's C.jj, which is
+changed from a C grammar for JavaCC that Doug South contributed on 21 March 1997.
+
+
+The C preprocessor's grammar
+
+libs/cparse/src/ghidra_preprocessor.cc and libs/cparse/src/gen/pp_* come from Ghidra's CPP.jj, a C
+preprocessor grammar for JavaCC by Malome T. Khomo. It carries this notice:
+
+    Copyright notice: let's see... Hmmm, this example started out with little promise,
+    with very little restrictions. The prospect of its publication has led me to make it more
+    presentable. I also moved it to about 98% completion, with enough didactic constructs
+    to serve as learning example. With that in mind, (C) Copyright Malome T. Khomo 1999.
+    Some rights  reserved, Whatever changes you make, just retain this notice, and if you have enhancements
+    to make it really useful and want your enhancements integrated into it please submit them
+    to mkhomo@ostecs.com or through metamata.com

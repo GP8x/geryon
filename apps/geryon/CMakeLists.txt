@@ -1,0 +1,5 @@
+add_executable(geryon main.cc bench_graph.cc setup_dialog.cc)
+target_link_libraries(geryon PRIVATE geryon::app_common geryon::base geryon::ghidra_env geryon::settings geryon::ui geryon::analysis geryon::graph Qt6::Widgets)
+set_target_properties(geryon PROPERTIES AUTOMOC ON)
+geryon_target_defaults(geryon)
+geryon_use_allocator(geryon)

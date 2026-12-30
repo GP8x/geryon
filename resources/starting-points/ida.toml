@@ -1,0 +1,42 @@
+# Like IDA: IDA's keys and an IDA-like listing, edits in a dialog, braces on their own lines.
+# A starting point: opened through the import preview, where each change is shown and ticked.
+
+[input]
+keymap = "ida"
+
+[listing.layout]
+preset = "ida"
+
+[editing]
+style = "dialog"
+
+[decompiler.display.braces]
+function = "next"
+if_else = "next"
+loop = "next"
+switch = "next"
+
+[decompiler.display]
+indent = 2
+line_width = 100
+
+[decompiler]
+minimap = true
+
+[appearance.code_font]
+size = 10.0
+
+[appearance.ui_font]
+size = 0.0
+
+[appearance]
+density = "compact"
+
+[windows]
+decompiler_beside_listing = true
+
+[graph.view]
+satellite = true
+
+[listing.hover]
+delay = "500ms"

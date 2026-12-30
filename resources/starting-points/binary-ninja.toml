@@ -1,0 +1,42 @@
+# Like Binary Ninja: Binary Ninja's keys, the compact listing, four-space indents.
+# A starting point: opened through the import preview, where each change is shown and ticked.
+
+[input]
+keymap = "binary-ninja"
+
+[listing.layout]
+preset = "compact"
+
+[editing]
+style = "cursor"
+
+[decompiler.display.braces]
+function = "skip"
+if_else = "same"
+loop = "same"
+switch = "same"
+
+[decompiler.display]
+indent = 4
+line_width = 100
+
+[decompiler]
+minimap = true
+
+[appearance.code_font]
+size = 10.0
+
+[appearance.ui_font]
+size = 0.0
+
+[appearance]
+density = "compact"
+
+[windows]
+decompiler_beside_listing = true
+
+[graph.view]
+satellite = true
+
+[listing.hover]
+delay = "500ms"

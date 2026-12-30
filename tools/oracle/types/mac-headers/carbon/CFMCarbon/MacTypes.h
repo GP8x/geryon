@@ -1,0 +1,115 @@
+/* Stand-in written for Geryon's C parser checks: not Apple's header. */
+#ifndef __MACTYPES_H__
+#define __MACTYPES_H__
+#include "ConditionalMacros.h"
+#pragma pack(push, 2)
+#ifndef NULL
+#define NULL 0
+#endif
+typedef unsigned char UInt8;
+typedef signed char SInt8;
+typedef unsigned short UInt16;
+typedef signed short SInt16;
+typedef unsigned long UInt32;
+typedef signed long SInt32;
+typedef signed long long SInt64;
+typedef unsigned long long UInt64;
+struct wide { SInt32 hi; UInt32 lo; };
+typedef struct wide wide;
+struct UnsignedWide { UInt32 hi; UInt32 lo; };
+typedef struct UnsignedWide UnsignedWide;
+typedef long Fixed;
+typedef Fixed *FixedPtr;
+typedef long Fract;
+typedef unsigned long UnsignedFixed;
+typedef short ShortFixed;
+typedef float Float32;
+typedef double Float64;
+struct Float80 { SInt16 exp; UInt16 man[4]; };
+typedef struct Float80 Float80;
+struct Float96 { SInt16 exp[2]; UInt16 man[4]; };
+typedef struct Float96 Float96;
+struct Float32Point { Float32 x; Float32 y; };
+typedef struct Float32Point Float32Point;
+typedef char *Ptr;
+typedef Ptr *Handle;
+typedef long Size;
+typedef SInt16 OSErr;
+typedef SInt32 OSStatus;
+typedef void *LogicalAddress;
+typedef const void *ConstLogicalAddress;
+typedef UInt32 ByteCount;
+typedef UInt32 ByteOffset;
+typedef SInt32 Duration;
+typedef UnsignedWide AbsoluteTime;
+typedef UInt32 OptionBits;
+typedef UInt32 ItemCount;
+typedef UInt32 PBVersion;
+typedef SInt16 ScriptCode;
+typedef SInt16 LangCode;
+typedef SInt16 RegionCode;
+typedef UInt32 FourCharCode;
+typedef FourCharCode OSType;
+typedef FourCharCode ResType;
+typedef OSType *OSTypePtr;
+typedef unsigned char Boolean;
+typedef long (*ProcPtr)(void);
+typedef void (*Register68kProcPtr)(void);
+typedef ProcPtr UniversalProcPtr;
+typedef ProcPtr *ProcHandle;
+typedef UInt16 UniChar;
+typedef UInt32 UniCharCount;
+typedef UniChar *UniCharPtr;
+typedef UInt32 UTF32Char;
+typedef UInt16 UTF16Char;
+typedef UInt8 UTF8Char;
+typedef unsigned char Str255[256];
+typedef unsigned char Str63[64];
+typedef unsigned char Str32[33];
+typedef unsigned char Str31[32];
+typedef unsigned char Str27[28];
+typedef unsigned char Str15[16];
+typedef unsigned char *StringPtr;
+typedef StringPtr *StringHandle;
+typedef const unsigned char *ConstStringPtr;
+typedef const unsigned char *ConstStr255Param;
+typedef const unsigned char *ConstStr63Param;
+typedef const unsigned char *ConstStr31Param;
+typedef SInt16 CharParameter;
+typedef short Style;
+typedef SInt32 TimeValue;
+typedef SInt32 TimeScale;
+typedef wide CompTimeValue;
+typedef SInt64 TimeValue64;
+struct Point { short v; short h; };
+typedef struct Point Point;
+typedef Point *PointPtr;
+struct Rect { short top; short left; short bottom; short right; };
+typedef struct Rect Rect;
+typedef Rect *RectPtr;
+struct FixedPoint { Fixed x; Fixed y; };
+typedef struct FixedPoint FixedPoint;
+struct FixedRect { Fixed left; Fixed top; Fixed right; Fixed bottom; };
+typedef struct FixedRect FixedRect;
+struct NumVersion { UInt8 majorRev; UInt8 minorAndBugRev; UInt8 stage; UInt8 nonRelRev; };
+typedef struct NumVersion NumVersion;
+union NumVersionVariant { NumVersion parts; UInt32 whole; };
+typedef union NumVersionVariant NumVersionVariant;
+struct VersRec { NumVersion numericVersion; short countryCode; Str255 shortVersion; Str255 reserved; };
+typedef struct VersRec VersRec;
+typedef VersRec *VersRecPtr;
+typedef VersRecPtr *VersRecHndl;
+typedef UInt8 Byte;
+typedef SInt8 SignedByte;
+typedef wide *WidePtr;
+typedef UnsignedWide *UnsignedWidePtr;
+enum { noErr = 0 };
+enum { kNilOptions = 0 };
+enum { kVariableLengthArray = 1 };
+enum { kUnknownType = 0x3F3F3F3F };
+enum { normal = 0, bold = 1, italic = 2, underline = 4, outline = 8, shadow = 0x10, condense = 0x20, extend = 0x40 };
+EXTERN_API(void) Debugger(void);
+EXTERN_API(void) DebugStr(ConstStr255Param debuggerMsg);
+EXTERN_API_C(void) SysBreak(void);
+#pragma pack(pop)
+#endif

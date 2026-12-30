@@ -1,0 +1,44 @@
+--- a/slghpatexpress.hh	2026-10-31 06:31:17.872343834 +0000
++++ b/slghpatexpress.hh	2026-10-31 06:31:17.882916591 +0000
+@@ -98,6 +98,10 @@
+ public:
+   TokenField(void) {}		// For use with decode
+   TokenField(Token *tk,bool s,int4 bstart,int4 bend);
++  int4 getBitStart(void) const { return bitstart; }	///< Geryon
++  int4 getBitEnd(void) const { return bitend; }		///< Geryon
++  int4 getByteStart(void) const { return bytestart; }	///< Geryon
++  int4 getByteEnd(void) const { return byteend; }	///< Geryon
+   virtual intb getValue(ParserWalker &walker) const;
+   virtual TokenPattern genMinPattern(const vector<TokenPattern> &ops) const { return TokenPattern(tok); }
+   virtual TokenPattern genPattern(intb val) const;
+@@ -189,6 +193,8 @@
+   OperandValue(void) { } // For use with decode
+   OperandValue(int4 ind,Constructor *c) { index = ind; ct = c; }
+   void changeIndex(int4 newind) { index = newind; }
++  int4 getIndex(void) const { return index; }		///< Geryon: the operand it's defined by
++  Constructor *getConstructor(void) const { return ct; }	///< Geryon: whose operand that is
+   bool isConstructorRelative(void) const;
+   const string &getName(void) const;
+   virtual TokenPattern genPattern(intb val) const;
+--- a/slghsymbol.hh	2026-10-31 06:31:17.872121069 +0000
++++ b/slghsymbol.hh	2026-10-31 06:31:17.882856151 +0000
+@@ -572,6 +572,11 @@
+   DecisionNode(DecisionNode *p);
+   ~DecisionNode(void);
+   Constructor *resolve(ParserWalker &walker) const;
++  int4 getBitSize(void) const { return bitsize; }	///< Geryon: the bits decided on (0: a leaf)
++  int4 getStartBit(void) const { return startbit; }	///< Geryon: where those bits start
++  bool isContextDecision(void) const { return contextdecision; }	///< Geryon: on context, not instruction, bits
++  const DecisionNode *getChild(int4 i) const { return children[i]; }	///< Geryon: the node for a value of the bits
++  const vector<pair<DisjointPattern *,Constructor *> > &getPatterns(void) const { return list; }	///< Geryon: a leaf's patterns, in order
+   void addConstructorPair(const DisjointPattern *pat,Constructor *ct);
+   void split(DecisionProperties &props);
+   void orderPatterns(DecisionProperties &props);
+@@ -585,6 +590,7 @@
+   vector<Constructor *> construct; // All the Constructors in this table
+   DecisionNode *decisiontree;
+ public:
++  const DecisionNode *getDecisionNode(void) const { return decisiontree; }	///< Geryon: how a constructor is chosen
+   SubtableSymbol(void) { pattern = (TokenPattern *)0; decisiontree = (DecisionNode *)0; } // For use with decode
+   SubtableSymbol(const string &nm);
+   virtual ~SubtableSymbol(void);

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Geryon
+GenericName=Reverse-Engineering Workbench
+Comment=Disassemble, decompile and annotate programs; opens Ghidra projects
+Exec=geryon %f
+Icon=geryon
+Terminal=false
+Categories=Development;Debugger;
+Keywords=disassembler;decompiler;reverse engineering;binary;Ghidra;
+StartupWMClass=geryon

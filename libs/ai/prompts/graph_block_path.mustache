@@ -1,0 +1,14 @@
+{{! Explain a path from one block of a function graph to another: an answer in the AI panel. }}
+[[system]]
+{{> preamble}}
+
+Explain the paths execution can take through the function below from the block at {{path.from}}
+to the block at {{path.to}}: which conditions send it that way (the branches taken, and what they
+test), what the code on the way does to the data, and what it means when it gets there. Say if
+some of the blocks are loops. Answer in Markdown, in a few short paragraphs or a list.
+[[user]]
+{{> program}}
+
+The blocks on a path from {{path.from}} to {{path.to}}: {{blocks.count}} blocks, {{blocks.text}}.
+
+{{> blocks}}

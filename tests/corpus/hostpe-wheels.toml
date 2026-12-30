@@ -1,0 +1,2180 @@
+# The PE files in the Ghidra install's Python wheels, from tools/corpus/scan-wheels.py:
+# each pinned by sha256 as [hostpe]'s files are, taken out of its wheel by pin.py.
+
+[[hostpe.file]]
+id = "wheels/capstone-5.0.6-py3-none-win_amd64.capstone.lib/capstone.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/capstone-5.0.6-py3-none-win_amd64.whl"
+member = "capstone/lib/capstone.dll"
+sha256 = "651096794b3c3c2a1df24345e22844a0311fca56a4f74ea1cfa29107983760e1"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.isapi/PyISAPI_loader.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "isapi/PyISAPI_loader.dll"
+sha256 = "1bb7d84ff8d6544d034c2b8b4b131402512499b12351aedcd5bfda42a4f06af3"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pythonwin/Pythonwin.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pythonwin/Pythonwin.exe"
+sha256 = "1ce00a4f120b71fc79395963f16689427edb7c2335f044ff2c4b406882da9f43"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pythonwin/dde.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pythonwin/dde.pyd"
+sha256 = "3fd30b08b2be03967c121cc9dd270e96fbe4cf379ee5c8eb5791f6b4a8fb00d5"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pythonwin/mfc140u.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pythonwin/mfc140u.dll"
+sha256 = "643ce7fe6a203c53a96a00f272a1a5b42d5b0c320c84364a6fe866307a19bb65"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pythonwin/scintilla.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pythonwin/scintilla.dll"
+sha256 = "fc9bd19b742d98ec963c6b6e5467578085d34c5fecf878a3f5cf81f6f4b02a31"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pythonwin/win32ui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pythonwin/win32ui.pyd"
+sha256 = "490a2446f61be529f070f2db2c6ecedd765212f85ed4291eef329128343726a6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pythonwin/win32uiole.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pythonwin/win32uiole.pyd"
+sha256 = "582917965e5f605f11933c1c2e98b0656e1a6fb016ad9c755ce607e236e4bbd9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pywin32_system32/pythoncom310.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pywin32_system32/pythoncom310.dll"
+sha256 = "aa968a983382fd68b3e81ba56f4e34861c47dace4afed5dab24648257ff440b5"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.pywin32_system32/pywintypes310.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "pywin32_system32/pywintypes310.dll"
+sha256 = "7a7e9bce1b56932dcc1d27edd05adbaeab82a201a15e0f24d2d32fbd99c1b682"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/_win32sysloader.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/_win32sysloader.pyd"
+sha256 = "7832c2fbd64aafe3255e482155331a1a90f0312973ffa4abc875f20b28c95c01"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/_winxptheme.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/_winxptheme.pyd"
+sha256 = "eef6f818a2c576432afaef5bc921dce6d9e8d5648eae0c3db60495d56e2e38be"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/mmapfile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/mmapfile.pyd"
+sha256 = "d5640e249bccf9d5cfb4ba87a278a2d8b785a88eedadc59fce5aa527f46ceef6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/odbc.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/odbc.pyd"
+sha256 = "6b8af3aa679f9bb31bb081844db65f84e9b87c03c6213861326c434c17ad5768"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/perfmon.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/perfmon.pyd"
+sha256 = "f79b2fa08f908dbe9d191048f6076af7174b6974144ff7f4d0746b0c0755b17f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/perfmondata.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/perfmondata.dll"
+sha256 = "e1a3ae8a7ff4054f45e4a72ab7f28b6591c80f6bff558eb1943dac8d8c1c6a51"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/pythonservice.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/pythonservice.exe"
+sha256 = "76ca945f64e1e85c3359712d53e72f0507e97e2051c608804c0f0ec9988cf5e6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/servicemanager.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/servicemanager.pyd"
+sha256 = "25bfd947d0a0617b81648f7f3930d3d7fa75db766597ec673b50228299bc74ec"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/timer.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/timer.pyd"
+sha256 = "52ae53129aabbad3331f831c44bc473f63fdc54c35549cd93144b9853c41d5fa"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32api.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32api.pyd"
+sha256 = "d2c0726bbc6707aec4e86743496b719cb8c6654dd77f6670290ef1beebb2a02e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32clipboard.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32clipboard.pyd"
+sha256 = "a1c88e72784837448cc0839859a1bd4f14eea152e199b7615a4ea5fa06637abc"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32console.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32console.pyd"
+sha256 = "2f1f8d196efb2c28bf83045969e50f69e00bdadf3f128bbc2d3302a398f0d1d8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32cred.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32cred.pyd"
+sha256 = "395ab822e7c0b4d0f9417304f0d0c45fb7b06842379cd99b562d934b8f1f52b4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32crypt.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32crypt.pyd"
+sha256 = "86fe1ccb1adf8574d8cfe5227c835d3fc757572abbd8e97b7cc928742deddd14"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32event.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32event.pyd"
+sha256 = "791ba8b117b305a9adf6488904da4b80eeea113dbeb5002d1bf1762c5cab87a6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32evtlog.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32evtlog.pyd"
+sha256 = "38432abbd953a4ff67f3b0ce508930f84731232908f10980411ff9b60e5157ef"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32file.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32file.pyd"
+sha256 = "1a5b7c5ba531c6791c486425a2f3391b708e24d85c41386739d0c4adc751be37"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32gui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32gui.pyd"
+sha256 = "b0321155507587f5043c0e11ee111f939b220d6f3ad598424dbc9b5d70a5cedf"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32help.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32help.pyd"
+sha256 = "e9db133f3264935cdd36adb6ed85747cf0a4328745009bd522e7818042b71fc3"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32inet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32inet.pyd"
+sha256 = "8a1e3b569472f6ebe875e4ee5600ed8a762bbdb4920861f6c27325cbf6c7ad46"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32job.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32job.pyd"
+sha256 = "0d5c02eff5f530f558c04e3b67ffe6a820883332b8c2b73c51c298d8b7651aad"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32lz.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32lz.pyd"
+sha256 = "ba705b975debc4df277385281973044d21f9a2631824bafa7f88d41ff9cf0d7e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32net.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32net.pyd"
+sha256 = "e821172ab9844acbe8132e94a7194e75c9c3890caec8c88a753c091bc5782fd8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32pdh.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32pdh.pyd"
+sha256 = "8d64a1d53aa5618c8798f9769c974678e3afaaa83810f8e78185848f0c2f2b5b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32pipe.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32pipe.pyd"
+sha256 = "3126562590d1fe63dd386bad98513503e637dad7f60dac050c5d4f3158ece790"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32print.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32print.pyd"
+sha256 = "5ff42041a3d810902107bee54df292d9e0158e91e7d05572ac57af293f5908c3"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32process.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32process.pyd"
+sha256 = "96c1d121e99c03285ba7fb89a4272f64d885b9bf972a6bd020304ab55fd9fb25"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32profile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32profile.pyd"
+sha256 = "815d1108ca929f8cf147f8f0fc73009c9930e6d2491782103ab5ea4e322cb286"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32ras.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32ras.pyd"
+sha256 = "3b6e1bd6c8ca7d03eb34b5a3d8a34aeb475764b2ab7ae98c923966fbdb8249cc"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32security.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32security.pyd"
+sha256 = "b0cebc35da5125433df59337b82be652a722cfb3dd8c8525f9f250770ecbbbf0"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32service.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32service.pyd"
+sha256 = "c918f8939479b0414ccd050428c70dd4bea10eb25f19282df945b9e54772f8b8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32trace.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32trace.pyd"
+sha256 = "c37ae462bff17f6cde8a149f121c341b7d60e1c2eba21248b6605ade434ac761"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32transaction.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32transaction.pyd"
+sha256 = "152f325ee1863119d9d09f10be7064ded9d7d95103eabffecaf91a26fc9d679d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32ts.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32ts.pyd"
+sha256 = "f8f8be8853e26bd5278caebc71b5dd891a3d4f7c1b56441c1687bd478d5d9831"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32/win32wnet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32/win32wnet.pyd"
+sha256 = "1a2cf5aa0bf43a18bea2190f8802b79e3092ccd35facc49666f4272e26a54a20"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.adsi/adsi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/adsi/adsi.pyd"
+sha256 = "eefa4e12fa57f91bb8b1e1e819a96fa7bfe7773b917ae518cacfd4352d39df28"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.authorization/authorization.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/authorization/authorization.pyd"
+sha256 = "b819668a340552df55a375261a002d798aa9cf8947dbc6651034be4495c9125d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.axcontrol/axcontrol.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/axcontrol/axcontrol.pyd"
+sha256 = "59b88360a9b3457bcd60aedf270f8d595fb82acf57cd1408b3663dcf863135fe"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.axdebug/axdebug.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/axdebug/axdebug.pyd"
+sha256 = "0fb1732c080ec9637b5ead95c13f944756b2fb8880cc8ac2f3d48777eacd60f1"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.axscript/axscript.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/axscript/axscript.pyd"
+sha256 = "728bc936fd3a4593d8eab9962cbd143563b2abcea6d1762444bf0a5ac96a4cb5"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.bits/bits.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/bits/bits.pyd"
+sha256 = "344bfb2f205befabe3f8f20d720aaff45cb2c6a88d78114fbcafa96652c75e34"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.directsound/directsound.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/directsound/directsound.pyd"
+sha256 = "3ba4bc36cb374ccebc9183b46fff21ffd27ae9682824d6f563ba022fd6104e0a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.ifilter/ifilter.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/ifilter/ifilter.pyd"
+sha256 = "81e37943a265bcca2fb74fe7eb5b4ea09dcf62e87c8092b55703461a0c46181b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.internet/internet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/internet/internet.pyd"
+sha256 = "ed86e79f03a961beb201ca1eb525a80c5c60906b019c550f1214d975da8be90a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.mapi/exchange.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/mapi/exchange.pyd"
+sha256 = "b8751f73307bc34da4a42e6cca0bde46a664adfdd84fd8390a3a74fe37d3851c"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.mapi/mapi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/mapi/mapi.pyd"
+sha256 = "0c8ae3f63c050f0664470ef16dbc75f6e7481ee07f5dbed6b0b4961258363643"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.propsys/propsys.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/propsys/propsys.pyd"
+sha256 = "f087eef50083b6f098989a999373c00bb1ddb6ff92bd87a92f0b6345db1c8d7a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.shell/shell.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/shell/shell.pyd"
+sha256 = "d4a23593a9acafb10ad7b05dd0c32cbf2786121604c4397272d4b85449df87af"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp310-cp310-win_amd64.win32comext.taskscheduler/taskscheduler.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp310-cp310-win_amd64.whl"
+member = "win32comext/taskscheduler/taskscheduler.pyd"
+sha256 = "4735aa2f59e3786699112dd4290d3140a8459a47bbea3ab9a087f8a5ea018ef0"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.isapi/PyISAPI_loader.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "isapi/PyISAPI_loader.dll"
+sha256 = "c7a13e6308cfab9c668eabbb06844fa3c2035f5f73c4093e9a5b53ce60336151"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.pythonwin/Pythonwin.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "pythonwin/Pythonwin.exe"
+sha256 = "b1acbb05e826aa0ba7e53e82f336cf61a3781ee6d486f035726e9496d7871cdd"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.pythonwin/dde.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "pythonwin/dde.pyd"
+sha256 = "eb7946adc69635e87b8d34065c8255f62b18693a5b6d9c28312d5e6847aa7a66"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.pythonwin/scintilla.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "pythonwin/scintilla.dll"
+sha256 = "de3e3026de55675f108847a872c32f63cc9ca19db0712d14e8d1a1e775ddc0aa"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.pythonwin/win32ui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "pythonwin/win32ui.pyd"
+sha256 = "7d89d290d54e30c188ab0f153a26edad15d7f03b1aadc574a6e79ddb2fb08ff7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.pythonwin/win32uiole.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "pythonwin/win32uiole.pyd"
+sha256 = "cd1da089aff8b6b4c3f2d314a25adf2b4c1898613a6ceeac7a3cdc0915d7a763"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.pywin32_system32/pythoncom311.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "pywin32_system32/pythoncom311.dll"
+sha256 = "d6172ee192e577b786ce2e06f0020782c257e1ee48fc4ba56c1affc5c3e915eb"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.pywin32_system32/pywintypes311.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "pywin32_system32/pywintypes311.dll"
+sha256 = "f33290cafcf91b6bd5b12b808198cbf816b68529e00e1b3563f63916529a0657"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/_win32sysloader.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/_win32sysloader.pyd"
+sha256 = "b034fa86fda7ec312142756f5013bf5cdb0ad2dcf8549820259cd3691074d699"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/_winxptheme.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/_winxptheme.pyd"
+sha256 = "3ec8f687f7ba21decff512f1dbbd5d4287ffcb60ed83fe7b60c6eac6183d1ff8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/mmapfile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/mmapfile.pyd"
+sha256 = "72d5179cfa1e3383cac48c91ebc886842f92d15014af57f9f1b4544217fc81f7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/odbc.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/odbc.pyd"
+sha256 = "5e871b8e3b7caf11a01a96f5197d688eda4b93ab8e6e1207b47ab31767c51a18"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/perfmon.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/perfmon.pyd"
+sha256 = "8b4c8b5ae537ebad906b2ff2e1578d30e328f51e6917c85cdfc3f27e266cdfa4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/perfmondata.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/perfmondata.dll"
+sha256 = "4e27f5afc5f36f45d8eed23b676c37b520643d8bc3be5e2d416411abc139c0e2"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/pythonservice.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/pythonservice.exe"
+sha256 = "9286c09f74c96d895989198e098f88fe117abf82cacaeac1d9a6d0880fc4ba92"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/servicemanager.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/servicemanager.pyd"
+sha256 = "3b0f51df15f2638bc95e643640fc388010080a0f774edac6fd5423a45478917e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/timer.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/timer.pyd"
+sha256 = "4fa19d22e3ed9a86a52d375e65f7c1ef7b7bf05a93541a82e8253b5cb7254b39"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32api.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32api.pyd"
+sha256 = "cd52611ae8331959797d4a6e1087bdb4816a3ffabf97bfd135568786339a9ed4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32clipboard.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32clipboard.pyd"
+sha256 = "c68e2ba7f9e326daf1970ad85e16eae7ed92253c1420efc73639d06c087ad6ee"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32console.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32console.pyd"
+sha256 = "a28c1ae2602753faba9125e38c4f8b7ad9d02d56864c0b9e580d08142ba7a96c"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32cred.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32cred.pyd"
+sha256 = "7e2364983f7e7ecec49cd7ba32c68645a69cbe8e39177d0a80f317e2655c02b8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32crypt.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32crypt.pyd"
+sha256 = "fc5a93faa4b353a5e11efad460b6e552efeb040a8e44eca64d8d49bff655fdb6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32event.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32event.pyd"
+sha256 = "2163fb040302482993f9513116c53b9088a16e96d1d478d766d36609ae1fc0f6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32evtlog.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32evtlog.pyd"
+sha256 = "35f2d6ff44866f80c7e51e91080b426e3d067c1359b4c6c7c17e3f2f59225cc9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32file.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32file.pyd"
+sha256 = "cac9f2e4a65cc6a69ae477c4162433c7f0cb678b1de2cf341ecc7a890537f7c8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32gui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32gui.pyd"
+sha256 = "56c4284a00bc18e0a1b629cbf588d9bc1e25311b0bab771dceb37630903f7762"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32help.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32help.pyd"
+sha256 = "f44b22c6edc48180dc09857a3df1907f6d60310633d88e1254ed1cc7871df7c3"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32inet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32inet.pyd"
+sha256 = "0440ef9665f8e0ce9602f2bcb72688a0a99f31d12a45f45c68637ef85a98d55b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32job.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32job.pyd"
+sha256 = "523223717f27f96bcd0254928af41ad06c7cd5b44b86ec90a7716445f2495e2d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32lz.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32lz.pyd"
+sha256 = "d53dd87b61d0e01afb2c9e1d60cac5578c1a7b1891c245d716ffcac604d15bd5"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32net.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32net.pyd"
+sha256 = "27b56d411e441e6a370e52d762aea277587fc42e4768762a214c9fb654a0fb36"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32pdh.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32pdh.pyd"
+sha256 = "d8f511eef9ddf64681b41c5758bf8fe72667f3c2e4ee628c9398ccc46ef63648"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32pipe.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32pipe.pyd"
+sha256 = "c3b5dc78374dfbf3addcdc5532560ad20f4fe74c026f030b4a7e25c6a13d6489"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32print.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32print.pyd"
+sha256 = "e83d429277f278d2580afe7aaafc4ba7c64c85c232d769ce2005aa32f5ddfa5d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32process.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32process.pyd"
+sha256 = "5e7d23dd019c0c39e53bb9b9674122627dd51fcdea34413b63620bfb8e771c14"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32profile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32profile.pyd"
+sha256 = "33d44c372b3c08b08c767c13407896b917caecbc1a62df3c22553b9312ac97dd"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32ras.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32ras.pyd"
+sha256 = "a1ec333252d691acf6d2ca442f29378e579d4fd450f33a1382adf96067070e44"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32security.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32security.pyd"
+sha256 = "351632cb9bc00d96da46c975d3c396e4851488c814b4660ba35e9c6787528469"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32service.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32service.pyd"
+sha256 = "cc9aed29d2e9c20c22de0cecad15238e691ece934726d33a9ba1cb26888bd1ac"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32trace.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32trace.pyd"
+sha256 = "981d8c24cb563a05861da6523f2f6a4f001f46211d808c4870b857a81134d465"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32transaction.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32transaction.pyd"
+sha256 = "168e2e04a2a5a53572dd9ef57b92f9966ed96fdd33493b1ac17511d95b198863"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32ts.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32ts.pyd"
+sha256 = "84dbfc10c2b58516ef44f3330c3b1fd1c4f44bccba4a5fc04e194ab546a6eb40"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32/win32wnet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32/win32wnet.pyd"
+sha256 = "ed2df06cee4ac3a51bb0542bc6197c2be17ec581283eab94791181e5bbfeecb7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.adsi/adsi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/adsi/adsi.pyd"
+sha256 = "4f292d19d1111cf7d910ea66b3cac338eafcc0c3022c0866dca55b542a96e7b4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.authorization/authorization.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/authorization/authorization.pyd"
+sha256 = "e77ac5eaafde7a25d8ea6d142882d4a43ccb37baa0e866c9f4e2d7079e23faf8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.axcontrol/axcontrol.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/axcontrol/axcontrol.pyd"
+sha256 = "80df255fcc6f786e80ceea644abda70e42f4782ac6d91e7f818f3bf71891a591"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.axscript/axscript.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/axscript/axscript.pyd"
+sha256 = "fd9fd78279f8e45139233768a8ab4aa20ece5b08736ea2c81350c69feb02ce3f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.bits/bits.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/bits/bits.pyd"
+sha256 = "33439734ea9ef7ba1b285489f914f273db593e5fa1a714d319029eefce3f06e8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.directsound/directsound.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/directsound/directsound.pyd"
+sha256 = "951b4e4a7e5aa1cfec7fd5e4185d05672c24b8e58648412f3883f06881b77f75"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.ifilter/ifilter.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/ifilter/ifilter.pyd"
+sha256 = "451c71a738a4d35656c3ac64cae988290992ea7b814a67f7cc7cd73d167d0502"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.internet/internet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/internet/internet.pyd"
+sha256 = "52eff71125a6e1302eff83f948d757a0772563ffe4d074d868525ae78c79eef9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.mapi/exchange.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/mapi/exchange.pyd"
+sha256 = "8883497345052199a8dc2966a09551d26f297f9ce476183659b11374b4e85662"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.mapi/mapi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/mapi/mapi.pyd"
+sha256 = "6bf64be4d340831e6749bfde241ad7dbcfb6d77fa40f6bb8b768dc9e5e99a3ec"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.propsys/propsys.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/propsys/propsys.pyd"
+sha256 = "94cb8564861120a7376a44f02968cba61a899abd2e2724c41f97f51bb8a5296e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.shell/shell.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/shell/shell.pyd"
+sha256 = "4bbac8868fd3b0ceb89470dc5bea5ac2fe5fdda35e6455b214db764263d6b4c8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp311-cp311-win_amd64.win32comext.taskscheduler/taskscheduler.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp311-cp311-win_amd64.whl"
+member = "win32comext/taskscheduler/taskscheduler.pyd"
+sha256 = "4e9acf5a97a2fc4532167333b8c8ecca55e54359965f4433ad7bc36c1c4bff97"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.isapi/PyISAPI_loader.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "isapi/PyISAPI_loader.dll"
+sha256 = "55f24bb8d2c2140671f79ee56f21c3d22acca35f8c6d0a7c4524a587df21e24e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.pythonwin/Pythonwin.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "pythonwin/Pythonwin.exe"
+sha256 = "3e41188d6bcd896a9f27619241265bdcb96c98b07e8a300bf0bb2e178b7ac97d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.pythonwin/dde.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "pythonwin/dde.pyd"
+sha256 = "341237e93d076510f352a8b1c911796c138bb1fc5a350b38c0804d1252efbdd4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.pythonwin/scintilla.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "pythonwin/scintilla.dll"
+sha256 = "846c6ad2541154ec5a9c590baef76a9448a37b2de1b8dd8d7cb705e276dab4dc"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.pythonwin/win32ui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "pythonwin/win32ui.pyd"
+sha256 = "5f7b34623a17f357f21cdcaa05b6cdc5cf8cf15d25c6406c3f0c2d9002b72b7f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.pythonwin/win32uiole.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "pythonwin/win32uiole.pyd"
+sha256 = "c6fee6d11db1a92eb9ee4836e50ee6a10c38a46eab585c3365b63c41eb35063e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.pywin32_system32/pythoncom312.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "pywin32_system32/pythoncom312.dll"
+sha256 = "97b7258c32a555170e658d843f8e64a24bb0e087cca2183fc521084d35a08f8a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.pywin32_system32/pywintypes312.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "pywin32_system32/pywintypes312.dll"
+sha256 = "b29e4098f9f53f05e3281636d079de58b05a26c03669cea4ec1673e51750fa31"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/_win32sysloader.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/_win32sysloader.pyd"
+sha256 = "2478402d3eab2a1fc721b0b08c71c0b7612d52c15e01d50896e468a10083d7e2"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/_winxptheme.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/_winxptheme.pyd"
+sha256 = "d8c671ec36374c77ef1689dab6dd897613ebb8f8846ba5ab20fee7071d5b76f1"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/mmapfile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/mmapfile.pyd"
+sha256 = "de2fbdaf0003d3c5aa8c42898609aa4263131562a643192fa8d4a532cad3a931"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/odbc.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/odbc.pyd"
+sha256 = "e2ad7ca175a1e810d001821fde5deccbbe897b9d89e285f655f58faa9538840a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/perfmon.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/perfmon.pyd"
+sha256 = "e2f657826c174b2cc438fa66e430e7b0c94ce18a88a77244204be09407e37036"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/perfmondata.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/perfmondata.dll"
+sha256 = "f4b33dab5825cca5e8a795f14946caf710d99507ec32a0bdd5c5e14d5a43aada"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/pythonservice.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/pythonservice.exe"
+sha256 = "74d0ef9602d56943afb5d55d73f07427ad318e8061f9cf0ab553101b130748dd"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/servicemanager.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/servicemanager.pyd"
+sha256 = "99b50ad498ace317bed02f279d63d5ad9ec8147db04e3f5e758f3e8f476e9d74"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/timer.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/timer.pyd"
+sha256 = "849394b302f88ebb0c9de8109e9018cddfde112fff5596375db8d2392aa55bc4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32api.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32api.pyd"
+sha256 = "b54d63d771b4db2a1bf1e724ff2597e970173ec5a9860c2b0dfdff83cd7a160e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32clipboard.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32clipboard.pyd"
+sha256 = "6bbadb5f3d9214043db851dfadb4824519c379cd0f39947be8e46a62aa6442a1"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32console.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32console.pyd"
+sha256 = "b2047ea13f7b750f758f773e9be5ccee755c1db7c6f5cef80fea33f7620f83ae"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32cred.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32cred.pyd"
+sha256 = "f906824f8b45e1c98672170ee1ab77b0cedbf54234b7abaf7bb380267f13ef4c"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32crypt.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32crypt.pyd"
+sha256 = "6d625fbac4e15b0310f19fffc656357eab024132fc514bd587d811d106bc704e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32event.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32event.pyd"
+sha256 = "c64500261bb9bfeffa3ab5ed03af3a57dc52a959022d727a9fec9a0389672013"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32evtlog.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32evtlog.pyd"
+sha256 = "2a4092730b74eccff37102eddbe207ac6bc73dd735fbc0632e2eff3a4e218701"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32file.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32file.pyd"
+sha256 = "b8dd81083ff894b329cc1122980593694ff888f5502b2905dfc0110ee2ee003d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32gui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32gui.pyd"
+sha256 = "ce92f0b56b4ef3adadf59023ca3b23aeaa1e72b4d1c5146082343e8a6079369d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32help.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32help.pyd"
+sha256 = "c7fb9eabc8d62f1e6b31ba810edfa1c0e9c84567480d2e96bd07f053ca47c9c2"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32inet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32inet.pyd"
+sha256 = "9492ac6cd34b64ad5e285e83523fab1b9ce5d165b7552b8150ecff1bc96c6f75"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32job.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32job.pyd"
+sha256 = "5422bafbcfae0484c46abaf3093f21fecf7310d160a9d7e700ce154acc91129d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32lz.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32lz.pyd"
+sha256 = "5eb253b9f5744d6300698c61f4765ee13a5af478118528703c4cfadcead2c3ab"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32net.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32net.pyd"
+sha256 = "46921b1cabce7a4b321c190413a59a5180dd8288286d2082195cbba488e53ae3"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32pdh.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32pdh.pyd"
+sha256 = "1ef0fe127ad3f8ae505208acc262286ca07d243da9aaa09ed0714add5bbe48b2"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32pipe.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32pipe.pyd"
+sha256 = "5c12162fd61d324a4784f7a97471f71ecc849350ef2bd2b5a1ce1164a4188053"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32print.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32print.pyd"
+sha256 = "196937934090dd080ea8428554ce70725c65d400163d1b4bb832c31c70356693"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32process.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32process.pyd"
+sha256 = "8be089daba4819c30967307261f9c12fe4d7eccc4f01ad5a8b88ce07138d885a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32profile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32profile.pyd"
+sha256 = "99b231e2eaa59573e3355e114472e6b0b7b42677c2e572f6c06123cd25b12826"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32ras.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32ras.pyd"
+sha256 = "9d2477b71100ea3e1d2aa9780e4a5185d4c046385ed90d690309cac846ea5429"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32security.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32security.pyd"
+sha256 = "4545b3c959e274a46c3d242a3b77c057d59033c657c4fa3b0b00d0a62d9b6c0f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32service.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32service.pyd"
+sha256 = "4029359f5037a76f0ceac94b297208eb792a07147b7323397d6269f9e64ea583"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32trace.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32trace.pyd"
+sha256 = "c8442f4d6d56aa28c3d4643b87c94df7f534a66d92954734cc4e28052af24e31"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32transaction.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32transaction.pyd"
+sha256 = "85b5a5bfe7198e6e39a15d95adecf659c8e2e41f1b81088a6bf74d02342a53cf"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32ts.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32ts.pyd"
+sha256 = "f312c8a20cfc7b5a403c4f1031c46276411d71b8fbb67a5fe2131debf6c5453e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32/win32wnet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32/win32wnet.pyd"
+sha256 = "6c27d98836948a2c461b341a8fd989265533ab95b02a146b0698c9c37b06971d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.adsi/adsi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/adsi/adsi.pyd"
+sha256 = "db8929973ba569145a4ab8ef58fe4b6e7fa2b45092c0e0dbd847cc056c01b289"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.authorization/authorization.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/authorization/authorization.pyd"
+sha256 = "819e0dd6cfae41d6ba2c7f08b5b5aad032da732a5a869f746079fb95936b88f5"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.axcontrol/axcontrol.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/axcontrol/axcontrol.pyd"
+sha256 = "5db99a332600936247afd1bf44c57aa6665378c236d884f3326a0517255f1d6d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.axscript/axscript.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/axscript/axscript.pyd"
+sha256 = "b2283e313b7b2bb58313784f0d414b167a97f2672a4a3c4f05328710f165fc97"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.bits/bits.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/bits/bits.pyd"
+sha256 = "cff248677e0505ac2e12c60dd6d92baf3501c97ec42d4fb2fad8db7d3fd24fdf"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.directsound/directsound.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/directsound/directsound.pyd"
+sha256 = "f50d5e7937ab5d66d38fe8946d9c3ce3cf2e66e00d4e51f984a106ce83113789"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.ifilter/ifilter.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/ifilter/ifilter.pyd"
+sha256 = "2fc7595aae48e8b7aa1411b4c45a570279a526e220845fc346438cf9ae1c3903"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.internet/internet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/internet/internet.pyd"
+sha256 = "a6bff9fbd98721674b9194897ddef51b863a422b1373b9a324618d6f972c13a5"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.mapi/exchange.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/mapi/exchange.pyd"
+sha256 = "2ce83b8eecca3bf0314ad020db8f59dbe455d81ec39b741e457f7c65e8218a27"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.mapi/mapi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/mapi/mapi.pyd"
+sha256 = "5de485b96a41e0eb049249915eed18e5a059e18c057586ed751080dde51cc2e8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.propsys/propsys.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/propsys/propsys.pyd"
+sha256 = "9241c9afbaae5f3284d827ad0761edf8eedb53b42b97fd30795acc8c370cb99f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.shell/shell.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/shell/shell.pyd"
+sha256 = "3878a3cfa4c4661d4dc8f430b765fbf692fa3a70420cc70c0a702609c443649c"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp312-cp312-win_amd64.win32comext.taskscheduler/taskscheduler.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp312-cp312-win_amd64.whl"
+member = "win32comext/taskscheduler/taskscheduler.pyd"
+sha256 = "2caa6fb1976f8f52df5bfba9f0a12300eb4689895bd6e8130f2a17ee79a1cca2"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.isapi/PyISAPI_loader.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "isapi/PyISAPI_loader.dll"
+sha256 = "021031470a58420a9aa413effe12b4d8d66d9bb29bb3ec99162d41d787ec4d29"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.pythonwin/Pythonwin.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "pythonwin/Pythonwin.exe"
+sha256 = "1dcee9f379962b980b20c969893ebc370bd8a72fe50ea222e062fb967e728209"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.pythonwin/dde.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "pythonwin/dde.pyd"
+sha256 = "02cecf564848a1981e350159f5c4f95e252395e58a80100bf418b194bd975949"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.pythonwin/scintilla.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "pythonwin/scintilla.dll"
+sha256 = "a2c5f2e188eb3eb9ceb4cd0ddc65a4445ecf6bd31e5ab1d1a284df7cc3a3c22c"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.pythonwin/win32ui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "pythonwin/win32ui.pyd"
+sha256 = "8a9f51b9a5152ef0b0fe3c5017af1f7004036311bdb806eb7987305ce9f1651f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.pythonwin/win32uiole.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "pythonwin/win32uiole.pyd"
+sha256 = "4185b286d6fd54aa4ea3cc86be9a87e0311886e9a0fb78ad0835399b7bf61e1b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.pywin32_system32/pythoncom313.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "pywin32_system32/pythoncom313.dll"
+sha256 = "e312c8edb2d43a014daddfa984a805e6b5f933c60777e7b527332e682d9b1813"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.pywin32_system32/pywintypes313.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "pywin32_system32/pywintypes313.dll"
+sha256 = "9bb6dece38380abc747dce9ba8b0834a2bec469bc942dbcc8658e30ebdfb59a4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/_win32sysloader.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/_win32sysloader.pyd"
+sha256 = "b11b641fc73ab5cc8853e0e7384147ee97056a2508927129dc385237e5a70b3a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/_winxptheme.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/_winxptheme.pyd"
+sha256 = "1ad5a513e7fed3416cd08041815ae9d0836f63828ac1a3d5136f30350101f708"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/mmapfile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/mmapfile.pyd"
+sha256 = "fce0389fa984f2f907c3e2067690e6509bfba336bc8581b9af06688fde7bc1d8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/odbc.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/odbc.pyd"
+sha256 = "3d56da97ec3b7a7d4f44f29fb88bbc45dfe8b1d685a0fe28bbcbacfbb9cfda58"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/perfmon.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/perfmon.pyd"
+sha256 = "743045362dcc4b3a77ba02daacbbec2856d611d10720a4a4a58d1b948023c6bb"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/perfmondata.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/perfmondata.dll"
+sha256 = "2d6d11568b8adb3f90db0d56e0a5f4ef9787a656c7c3a709f1aa35b60658bb63"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/pythonservice.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/pythonservice.exe"
+sha256 = "efddebfa10435e8c655d9de4a8c6df4b239f3493120385b401147ed293ed92d1"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/servicemanager.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/servicemanager.pyd"
+sha256 = "8f60e4c9f33898cd0bea1c8edfa5e3937f801118bfc1b97b7251d833339d4bad"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/timer.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/timer.pyd"
+sha256 = "669fefd959df21a6d36f694fe2af5ca517858815ca66c8277f0480a9b3faf2a6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32api.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32api.pyd"
+sha256 = "b80722e54741563e72e264ca33e1900ee49c927c475e54ef8f94c3eac9032465"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32clipboard.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32clipboard.pyd"
+sha256 = "955996e5867c1bf34e10838d462b413986e0911a9ffc3484076a03ac945fadc7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32console.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32console.pyd"
+sha256 = "b2b3f282c593660ef5524ec3c231989f839e23acf01571206c44589e5b597afb"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32cred.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32cred.pyd"
+sha256 = "f7dd953f24e800eaa4719fd5423c51f9d6987c9eebd5ee5fcab42a4295638ae4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32crypt.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32crypt.pyd"
+sha256 = "f07fbdcebda155ece29f64a4ca199db544bfa1f3472661f20b569d2b56926123"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32event.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32event.pyd"
+sha256 = "b70d2aebb12d2a0c8d100f37e109319407cf025fc406ef23d13c1b5ddb64370a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32evtlog.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32evtlog.pyd"
+sha256 = "d8b40e7c79cf6821b2e7bab2ed279449f42510f3805f783c2fb9f1403481e1f3"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32file.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32file.pyd"
+sha256 = "9c2ef4a8b2224a8048a76f3be26b616c04379e853f1e45fbab87d75ce89c1d6d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32gui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32gui.pyd"
+sha256 = "6c545bd22720a7088c1353e5e554ded4db5db4c1b164689e7d42acf312561aca"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32help.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32help.pyd"
+sha256 = "00fd809b67f271712d20423c07b45081c51c227b6f416b9d27d584dedcb62de2"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32inet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32inet.pyd"
+sha256 = "c570f14ed44a5d0d4b1c31b1e2b77eebd6770031b3ebcd12c33d5f653e0fa051"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32job.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32job.pyd"
+sha256 = "2332ea4e7b22ffaa0c9cf6f98a16a086632978fad5b0fa24110b4e5554f45588"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32lz.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32lz.pyd"
+sha256 = "3e30018e339eb081b3eabaf61077f50b4af58fa6184c9ed8857d797e60c4d91b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32net.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32net.pyd"
+sha256 = "22cadf6d6ae1fedb3f38b6d5d0be8a8d2d37321d1f7e4215caa010b38c3723b9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32pdh.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32pdh.pyd"
+sha256 = "38a92aff88f58e35824fdae5b202692d4e003142120bb5032f05332a350ba54e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32pipe.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32pipe.pyd"
+sha256 = "5ab3cc5b6f48b839259680688dd51f386e0cd55a39d35e412a88ad68bfcf5b3e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32print.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32print.pyd"
+sha256 = "1a5a443d9154e6a3cf62fe39dd7f40a3fea272c297ac1e0aa9e10c0b0ea68bad"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32process.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32process.pyd"
+sha256 = "9d99c96c6d2e15fc52ed9444dc880ebfb358fbcd1f659ddf8af1a233033294ce"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32profile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32profile.pyd"
+sha256 = "2dff78afe08bd30ba5fb5a44c2ff255a0542f6ec6f0471c59e9c5b80a7261fab"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32ras.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32ras.pyd"
+sha256 = "54bb5ebe878179c67f3716f06f12633b08a0f695396f227016c8247d208cdadc"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32security.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32security.pyd"
+sha256 = "99b4fd9f47602371380c8579489b0c6fdc88d7776224062ba6c39b185c4e9001"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32service.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32service.pyd"
+sha256 = "eb3ea4dab12ecfb5296627435d2d0425d80e02ff73f586af166687a60215fff7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32trace.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32trace.pyd"
+sha256 = "a5f35e4db0dfe0c77871169b477e95c2b87609a75a376167b1e96220c008819a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32transaction.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32transaction.pyd"
+sha256 = "2bf0766a55341eb93ec66f52ee4b1dacae76c2d6627b3e20f9208e02676b9c50"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32ts.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32ts.pyd"
+sha256 = "ae5ae7a1627757f5a54aca56e715d8d1546475c480b9ef21b99f0db9e26d6a58"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32/win32wnet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32/win32wnet.pyd"
+sha256 = "8a1f2ee42a14ef45f95f90c33c863a80aa67648e6394331f27f34345942bbb6c"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.adsi/adsi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/adsi/adsi.pyd"
+sha256 = "7c35fa842b30db4bbfe049d3b2c5f5c3dbe609dee99ed77f722ef5b208a8bf16"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.authorization/authorization.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/authorization/authorization.pyd"
+sha256 = "d1f57039cdd0da5d0cb424d2efcf2ac58c4e5d9b5965812dcf6577d3c674263b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.axcontrol/axcontrol.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/axcontrol/axcontrol.pyd"
+sha256 = "156f4cb165626e4f108fc5ad947564e58820fc4f0b66065538edb6fd6140d306"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.axscript/axscript.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/axscript/axscript.pyd"
+sha256 = "1f8a9830018dee82377b3f6ec4a808ad8be408ae11c8009d7014cb1252b8300b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.bits/bits.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/bits/bits.pyd"
+sha256 = "e6deb0bf1c952b6e309746c1a3df557a4af50124e867fc2e31df9cbb293fb9a1"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.directsound/directsound.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/directsound/directsound.pyd"
+sha256 = "7041520bf8cad7566f872a197c67bf87208d0f09c3abad499e840ac209c6d026"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.ifilter/ifilter.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/ifilter/ifilter.pyd"
+sha256 = "940349cde1660cc7132740ab35df72bb6c144e0f98bbdf679127045955cc4502"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.internet/internet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/internet/internet.pyd"
+sha256 = "d9be6b5fb79aeb4be85013f72c403a70323a294fe8a5cafba6f991575c242cd6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.mapi/exchange.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/mapi/exchange.pyd"
+sha256 = "d574f3d8e68b81f5b7b8dd9af6b588f89282c11f50fb35d7c5f6d7d9592aa8ea"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.mapi/mapi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/mapi/mapi.pyd"
+sha256 = "ce1d848312eb935a7ba6ec5f6a6c10b77ea12dcb700aaf51554a7fe85c52c583"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.propsys/propsys.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/propsys/propsys.pyd"
+sha256 = "bdc18653b1f2e3b52cd4f39b10282bddd1e3219a568deacef55394572e23dd3f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.shell/shell.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/shell/shell.pyd"
+sha256 = "65076be2fd14083da1f5b472a46608af9fd019616778880a856e737f67987dae"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp313-cp313-win_amd64.win32comext.taskscheduler/taskscheduler.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp313-cp313-win_amd64.whl"
+member = "win32comext/taskscheduler/taskscheduler.pyd"
+sha256 = "45b67359f3b085c0e74354c5afefcf0fb22078946786dac86b2342141cba8f3a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.isapi/PyISAPI_loader.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "isapi/PyISAPI_loader.dll"
+sha256 = "2c8bd6ce62f7c2281665dadf1ac0c5e21ab75d0fa62d53d94fb1a5593bcde397"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.pythonwin/Pythonwin.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "pythonwin/Pythonwin.exe"
+sha256 = "0c981044083abfc9d031081ffdceb2691db7cfa04a2fb9e467e6b73ee0a072ad"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.pythonwin/dde.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "pythonwin/dde.pyd"
+sha256 = "cf232946825ad1f501ce0261d067466ea65026d8afe8c8aeddfc21356d7ddd31"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.pythonwin/scintilla.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "pythonwin/scintilla.dll"
+sha256 = "762023d868c469c9275c4a6c2152ed093f14963740ced1a981ff2fdfe44b2e6b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.pythonwin/win32ui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "pythonwin/win32ui.pyd"
+sha256 = "079493d3597e577e645c0a3a7afde8aa616639548d10abeac2a24c51c4c66a25"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.pythonwin/win32uiole.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "pythonwin/win32uiole.pyd"
+sha256 = "e643563579de9a7e6b64499dfe4a2247e26e3de030f5ac0bbec67636ef703c52"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.pywin32_system32/pythoncom314.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "pywin32_system32/pythoncom314.dll"
+sha256 = "4f56f39e866d4e9c67c1bae3cbbe92a1fe70391799c1cfcb13b0d94e56c14941"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.pywin32_system32/pywintypes314.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "pywin32_system32/pywintypes314.dll"
+sha256 = "74f036548f3321d312205085662b2b92c0654354a718a41c44e02fd4e01fedb9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/_win32sysloader.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/_win32sysloader.pyd"
+sha256 = "2ce1de2dea3fee1ec8f548860e7f070597d25a31a942212c118c79b16fe74b38"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/_winxptheme.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/_winxptheme.pyd"
+sha256 = "054d78173c8f9b502da70b40553aa3f83d0f1ff0e0465fe41da9e36a74182439"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/mmapfile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/mmapfile.pyd"
+sha256 = "0078a52962558e47eea0624f7ca1db7b25843276c9901e48c0e10e9323a1eb98"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/odbc.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/odbc.pyd"
+sha256 = "ebaa9aba3cc753b6fccf5f8487c2d7ec2ee2ee0df2f48d68a3f5f43ddf0e69cc"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/perfmon.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/perfmon.pyd"
+sha256 = "c4719994410f495767cc4909c3709f4c3a6bcc2af7f8f26210e27792cb412c12"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/perfmondata.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/perfmondata.dll"
+sha256 = "d43d9b2c46bfecca6d5878841e6399c3be0330f56c21b5c310fc7d922fcb7557"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/pythonservice.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/pythonservice.exe"
+sha256 = "24b0792f9fb9a75619ade84c269b03190bc4856ec6c38d7ad3c356a219829048"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/servicemanager.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/servicemanager.pyd"
+sha256 = "618549cc83c0d2c6ddeedbf3c15efb6fc1ae1e52c6f460eb612c7cf8a2263806"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/timer.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/timer.pyd"
+sha256 = "c29134f0b6f9e16064d0660bc4003d473162d64a43fe32a88a63b2f13df1e4db"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32api.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32api.pyd"
+sha256 = "903feb110c86dffa957259f3d2a33a1c0b3c8a635d9a44a642b9ab5852d59a61"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32clipboard.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32clipboard.pyd"
+sha256 = "accd98cd108a91bdd5d10e6153cf6e241f6cb5fa91034d0f65db9d7826d7308b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32console.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32console.pyd"
+sha256 = "6bcdfea0d20ff07170fdaeac28b2d95397cdd36d00041b1e57c175abf58d0a69"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32cred.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32cred.pyd"
+sha256 = "efcb2be80261c7246960e2240fb5ef0e78a303c9ff2921f10f12fc706be5d738"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32crypt.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32crypt.pyd"
+sha256 = "61cc3cdd8a543b7cbbcab2ba0f5d1202008711786f713a9f5c49789d738f3dc7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32event.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32event.pyd"
+sha256 = "c9620ca49afe8797c46b38f161381e601dae08c391946c66b408d48cce5bb398"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32evtlog.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32evtlog.pyd"
+sha256 = "f9d72e2e9dcd78c85edee9432fcb78134e86958829c6cd1b127f90648f7f7504"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32file.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32file.pyd"
+sha256 = "82e4a7d6911f82fe8445fc8f76f85483a3f80ea4387ea44bc28ed1da9ff37da1"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32gui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32gui.pyd"
+sha256 = "7aa66fcce2e873d5c48f3956d0398d27fb6420c8a68a2a8bc74f0622edf93571"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32help.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32help.pyd"
+sha256 = "980877c6be6ca9136a4a67b3338f11e7677245c4070734c230fa5520526399e7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32inet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32inet.pyd"
+sha256 = "1ab0465a89cba6d90382fb427a53543957fe541f9d055fe82bcc8af9c5e1bfca"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32job.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32job.pyd"
+sha256 = "424ae073540641f49a838b2120ca36334a0bc7f7dfee78de93222706573a4ae8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32lz.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32lz.pyd"
+sha256 = "c1b514067125acd2ffe3c86cd25b20c685842325d1693cea6de3bc83a500eff7"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32net.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32net.pyd"
+sha256 = "a6a3eb9bf043301e1bf9762306b7e65961846e3be0954bbc7f5f8bb979cbcacc"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32pdh.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32pdh.pyd"
+sha256 = "ece1394836d29b4f8981fabf0fc2aa5f526884ec53e0b0ced78d50cb03d92150"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32pipe.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32pipe.pyd"
+sha256 = "a29bc88bad6e0f915a61cec01e0a3228522bf011c5a4791de1a3df50c0ef5dfa"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32print.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32print.pyd"
+sha256 = "a112ec81c2e3d564f1a2d6ba6e90565e4787b420d1f1a381fc99f8de5aa0e97f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32process.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32process.pyd"
+sha256 = "7d5d31073267dc0f4a770f732f2146945519fdf026a70dd86c3d3e988bacd933"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32profile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32profile.pyd"
+sha256 = "25e944a39d614914bfbc1efaca764032e64b97264837711f8d0b888439c92d0b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32ras.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32ras.pyd"
+sha256 = "42663b05bf97de985ae4a395d1149b13daa7b43160747e9b1335a6cafe4f62ef"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32security.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32security.pyd"
+sha256 = "9e815a8fdfdd2ef07c9380008c50050f347f84c51bd1663dcacd373d2fd66475"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32service.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32service.pyd"
+sha256 = "67546d6fa8a8f97342edf924549e6d575bb3c1a3c98aa1ca8a0e709b439066c9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32trace.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32trace.pyd"
+sha256 = "0aff4c522a09e46cd2a188522276c9f215d3620ce115e60624241c4867161406"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32transaction.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32transaction.pyd"
+sha256 = "4532662398c7b7ac13ca26e16a9f1dc2a983b88ae4d33dc2f4c28f6f8e889468"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32ts.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32ts.pyd"
+sha256 = "adcbbd2114eaf16dde998bb743e7626402e35aaac960123552a12e3f59b90262"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32/win32wnet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32/win32wnet.pyd"
+sha256 = "25ccf6cd79488b1eca2619f8ba016554ebb8e228e67849b60ea509142204ba26"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.adsi/adsi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/adsi/adsi.pyd"
+sha256 = "8c49f7bebef45a14eb9268a8c3cb150ff1ee63ecda0ccde3d9cd9840470674ca"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.authorization/authorization.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/authorization/authorization.pyd"
+sha256 = "54a60d8527f056ccb2b2487872b2c85da5595fb31b8d4b088d22884aa7b5cfce"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.axcontrol/axcontrol.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/axcontrol/axcontrol.pyd"
+sha256 = "6dc946f478d056066f0bde92194ed7e292a139c70f3d7560f9f35eb62eedb3f6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.axscript/axscript.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/axscript/axscript.pyd"
+sha256 = "bcb583bf4ac506aaa50dc83208fdf3a05ae5970712789cfc4de377aeab9caab0"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.bits/bits.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/bits/bits.pyd"
+sha256 = "288ae3e6ecdd246c9f1c9685fd2b6d151af896a8bda199644af62aa3d695ba41"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.directsound/directsound.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/directsound/directsound.pyd"
+sha256 = "25d9176c174750761bddf14f1fb1f45250551da7c6bc46cd039442df1e5d795a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.ifilter/ifilter.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/ifilter/ifilter.pyd"
+sha256 = "bcf87f497c00f5bd5cdc6ff1cb2909a7982285c5cbebf95575e33e580eb545aa"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.internet/internet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/internet/internet.pyd"
+sha256 = "5af2d3538c99b9809b07972ea7edd0a9c8d269d3cab6567f3572db7a97980cfe"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.mapi/exchange.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/mapi/exchange.pyd"
+sha256 = "c5f1574883262978a6d4e2c30c5bab421fe5e5d9b2721e8be26f09de60c8c4dd"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.mapi/mapi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/mapi/mapi.pyd"
+sha256 = "fd6ce046c9843a09f8bf050cc3fffa58d8c9831e31f85f574a18c541dfd05570"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.propsys/propsys.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/propsys/propsys.pyd"
+sha256 = "4030af1cd80ebb5b64bb46e1c23aff67586c271f98d8feb0a20cd45f6d8cda92"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.shell/shell.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/shell/shell.pyd"
+sha256 = "f70f5c46aa5b229b2e8b4f2eec5f94855de98be0d4d8cbf346df80696de92194"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp314-cp314-win_amd64.win32comext.taskscheduler/taskscheduler.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp314-cp314-win_amd64.whl"
+member = "win32comext/taskscheduler/taskscheduler.pyd"
+sha256 = "7d33e0bdb325ba8c943778fc6664d100fdb972d49849740642adc5f6a7bfb007"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.isapi/PyISAPI_loader.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "isapi/PyISAPI_loader.dll"
+sha256 = "1cd68eb4da10e8961131c06afd3a9ad82ba896b7e71de929d44320a5316e0f17"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.pythonwin/Pythonwin.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "pythonwin/Pythonwin.exe"
+sha256 = "a2cd397ed91308661324651971f09ada40ea622ddb726482b021b59c469fe3c4"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.pythonwin/dde.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "pythonwin/dde.pyd"
+sha256 = "c885b18bcc26b98de4f01770650a4beef23f579834d1d1a2b636c2e60a636ec0"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.pythonwin/scintilla.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "pythonwin/scintilla.dll"
+sha256 = "feabc5d14fe4e73393a5fab9651191dfd0ffefaa1ea653d7d7220971facaabf9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.pythonwin/win32ui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "pythonwin/win32ui.pyd"
+sha256 = "9db50239cae24c8314a5a5aa0a2de26e25c92dc67c8d7450c7e1d4e1114a37ad"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.pythonwin/win32uiole.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "pythonwin/win32uiole.pyd"
+sha256 = "00bbc8ab9cdc50c1e78342b8903947a6bdf69351ae5bba99fcaab0f8ca2293dd"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.pywin32_system32/pythoncom39.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "pywin32_system32/pythoncom39.dll"
+sha256 = "47e5ddab6d40b3a18340745cfc948799879189cdcbd37b4aa55883d54764c59f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.pywin32_system32/pywintypes39.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "pywin32_system32/pywintypes39.dll"
+sha256 = "39430d5470816d712e844d990ddb52671788ab7c484dfcc6df0227fb6c0e3d09"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/_win32sysloader.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/_win32sysloader.pyd"
+sha256 = "79f1ad8e1d5a15f91781e236d50c034b3f46011ff4ed16e524b67ed376a56e2e"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/_winxptheme.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/_winxptheme.pyd"
+sha256 = "1000ce8f5c7ddebc8eaad8f901e686100d4952b1d32f03226beba62364884229"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/mmapfile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/mmapfile.pyd"
+sha256 = "1f0f9d42315db6316c84ac8c1b133d9898b90c79edea827567b7d7ac68b3bbdc"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/odbc.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/odbc.pyd"
+sha256 = "78d86f8afd2a7a6e99fb4bbb445aa64bb9def23c686935fbdae98e4f87f3631b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/perfmon.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/perfmon.pyd"
+sha256 = "9de0b0890046b9451219dfa308f656b713f519cf30166c5e0428d889eb924649"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/perfmondata.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/perfmondata.dll"
+sha256 = "e87b03704e9e23cf3292048742df1c1330eb8875ff92e38a965e676d81cb9917"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/pythonservice.exe"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/pythonservice.exe"
+sha256 = "0c9148d90adadada2ae693f3bd48bf2e1c656d5af9231b97c068c713d8807369"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/servicemanager.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/servicemanager.pyd"
+sha256 = "2ebde9a97adee2280f9ef873884882bb0ce511cafb582b4b3d7ff42f927fba50"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/timer.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/timer.pyd"
+sha256 = "cb665e36349836303fa1ba8426ad4acf7773fada4d36e6df9c212fc394eed304"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32api.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32api.pyd"
+sha256 = "533c2511382d2c3fa4603dc305ba7f40f2cf542e9bd30426cd268b2889ba17ad"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32clipboard.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32clipboard.pyd"
+sha256 = "2123a8f1d9ef1b5456848ae64ad3558bd5a5ea4b41152470317c17d14fda972d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32console.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32console.pyd"
+sha256 = "514d888dcb1f8ef7dd31826156a3fbe07a7b3b3b045d76ebdd9b2f8de4cfd863"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32cred.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32cred.pyd"
+sha256 = "b0d478c83bc0f25a89fdc19b38ad3bce186e50784971884b301d83b1930c88c0"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32crypt.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32crypt.pyd"
+sha256 = "e466b95eb69f27eb0deded09347437c78cdb981ccf6fbe4e450c3869540db5ab"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32event.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32event.pyd"
+sha256 = "d4d8a593fb34cd35692656a0a7f721d45d57a5695d74cec05a54cefc60173b5b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32evtlog.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32evtlog.pyd"
+sha256 = "dbf2e9a11d5112aed3f2f912fae858b10aeb6d67a2b6082b0ec3a100ca6c4c4d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32file.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32file.pyd"
+sha256 = "4b64e80dbedb39695c2db59513c895db57202f0ffe9f4724a3906e87976f2218"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32gui.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32gui.pyd"
+sha256 = "7ec1b6791070a2ef68960fc1ae96238dd47c80d0ffd106b432e775406ef51ae0"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32help.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32help.pyd"
+sha256 = "d8c65050d1feb1bda42e63733dc4885137e070f96f046f2f1597f9b71c2b1e5a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32inet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32inet.pyd"
+sha256 = "98f229e65e38f2f487acd0cc21003b4e0825be4364c60b1eb7533146f2ba71b3"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32job.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32job.pyd"
+sha256 = "09b91b173eabb2b5598a6b0ba5e16f7e1015695a88182e00c304639b20569311"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32lz.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32lz.pyd"
+sha256 = "9cd995b3dd6eb6a2386c40d1d0c824fe9d87a39e29d3ed78ca2dca98c3aeee0f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32net.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32net.pyd"
+sha256 = "88f145beddb6801d0fc549d8448b027a08480051883d26e76b771084bdce74bf"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32pdh.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32pdh.pyd"
+sha256 = "7abee5310008743a0421b2c909886d693de05906368789179c5e98ac83b3072f"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32pipe.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32pipe.pyd"
+sha256 = "52fee4d99bee15ae5acd54fc97ffb134a0ea7f598480fbe20cc1972f61874ba5"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32print.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32print.pyd"
+sha256 = "f0935c3a23f34caab07438201053529491bafc2445f15a90e4f737c6c63b5263"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32process.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32process.pyd"
+sha256 = "906b2ab6629d1928c8ff4dedd32cce193be6559252cd9d1319d61d773785e94d"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32profile.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32profile.pyd"
+sha256 = "ce243a8549b9ac85c27aa9035b84d0dcf2de27afd9de7b8fbd9534f2bb3a1c8b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32ras.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32ras.pyd"
+sha256 = "f913c8637ab6c228e564832d17e6fcbfa61dcdb425a6e43faa444f7acb2b963b"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32security.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32security.pyd"
+sha256 = "cb006774ca1ea6c1949223529e0966b660bdc2761ebfa0980fee80b3e0d57327"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32service.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32service.pyd"
+sha256 = "7aad1b4352b56ee31af90d7b327c7ec04ee068ad3d4581e3ca58365616d515a8"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32trace.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32trace.pyd"
+sha256 = "18ed50208cb0bfcd27d2468eb55bdb0cabbb2635b76781b0588a82d296bf5eca"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32transaction.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32transaction.pyd"
+sha256 = "cf12a0d65d44566672c8f8f47d89fb0b76729d05e97763e8b2bcbf8797a332ef"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32ts.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32ts.pyd"
+sha256 = "06bcc2d9cd22348b7f757a3b19359b4bdb739ef3f97d13ebd5b83bc204cb9625"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32/win32wnet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32/win32wnet.pyd"
+sha256 = "59e051e3860bec8b149055483dae0fc50a90871df3c007c08658e9b9a46a00af"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.adsi/adsi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/adsi/adsi.pyd"
+sha256 = "0c7969584c180b4805246fd15b0553aeaf1e8711f37c31954168719611770cb9"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.authorization/authorization.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/authorization/authorization.pyd"
+sha256 = "97f86fc5e58dd9c0da106d2d4c0eff085483a1821e15f85964f5cf7a009e0cd2"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.axcontrol/axcontrol.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/axcontrol/axcontrol.pyd"
+sha256 = "5aca37f203934465745683bf90fad8608e8b0dfef11e8b42b0c81875b554dd52"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.axdebug/axdebug.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/axdebug/axdebug.pyd"
+sha256 = "3954e885dc3b41107cdaa65cd028680ebbd58c8d63ab909801421a0869aaff1a"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.axscript/axscript.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/axscript/axscript.pyd"
+sha256 = "112eb51c9eaeb3f6699e597f01a5a4dbdb85f54424aef57853e327c3412d93d6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.bits/bits.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/bits/bits.pyd"
+sha256 = "023e43aa4e17bd472e1bb10eab159237f0e10d7d46dd85208914dab2f95f9708"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.directsound/directsound.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/directsound/directsound.pyd"
+sha256 = "2bc891ffb709fa31b5c24dea7a457ad2d2c53db744fc4b74cd25d1312d60fb83"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.ifilter/ifilter.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/ifilter/ifilter.pyd"
+sha256 = "a8e4fbe95180c1f0755a94856f1cf0d99d2fce09e6227d68f3e659a69d87b139"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.internet/internet.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/internet/internet.pyd"
+sha256 = "059e6207e00aac63e98669840242969e10390ea8bd02a77c288d63b199cc7495"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.mapi/exchange.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/mapi/exchange.pyd"
+sha256 = "be285e34c0a6cbdf7a7b2d36c1faf8fda9f333bd01b8516b61ee4bf0512c5c55"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.mapi/mapi.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/mapi/mapi.pyd"
+sha256 = "9cc4a649832f93d677e04f5e594662d7711ce8f94e1480c0b1a11244a5be1956"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.propsys/propsys.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/propsys/propsys.pyd"
+sha256 = "fef71773962aa5b7bff61dc48bd6ee2f87fc23cf0b7721187feb015b97ada9c6"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.shell/shell.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/shell/shell.pyd"
+sha256 = "a8e6ef5caaed74cbe8c3e1954700965b41c4a61ed085ea5d1fc58d5861c5f251"
+
+[[hostpe.file]]
+id = "wheels/pywin32-311-cp39-cp39-win_amd64.win32comext.taskscheduler/taskscheduler.pyd"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/pywin32-311-cp39-cp39-win_amd64.whl"
+member = "win32comext/taskscheduler/taskscheduler.pyd"
+sha256 = "8b720d8f2c116341ceea70da90f2cbfbc23ad69fba29065fdb611069f27c497e"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_graphics_win2d-0.7.1.3.2-py2.py3-none-any.win32more.dll.arm64/Microsoft.Graphics.Canvas.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_graphics_win2d-0.7.1.3.2-py2.py3-none-any.whl"
+member = "win32more/dll/arm64/Microsoft.Graphics.Canvas.dll"
+sha256 = "5c2106778fe81d0980d91ddd9b77b51a2cce97fc2015a0a6522f491cbcb1d325"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_graphics_win2d-0.7.1.3.2-py2.py3-none-any.win32more.dll.x64/Microsoft.Graphics.Canvas.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_graphics_win2d-0.7.1.3.2-py2.py3-none-any.whl"
+member = "win32more/dll/x64/Microsoft.Graphics.Canvas.dll"
+sha256 = "813c714a54df82227fb02fa295dea8379061c3c408b57bff18532f7953118dbf"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_graphics_win2d-0.7.1.3.2-py2.py3-none-any.win32more.dll.x86/Microsoft.Graphics.Canvas.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_graphics_win2d-0.7.1.3.2-py2.py3-none-any.whl"
+member = "win32more/dll/x86/Microsoft.Graphics.Canvas.dll"
+sha256 = "81d757f6418e10a233e2ba5408ee2950adf48845c51f1b71a6bfc0002c621074"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_web_webview2-0.7.1.0.3650.58-py2.py3-none-any.win32more.dll.arm64/Microsoft.Web.WebView2.Core.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_web_webview2-0.7.1.0.3650.58-py2.py3-none-any.whl"
+member = "win32more/dll/arm64/Microsoft.Web.WebView2.Core.dll"
+sha256 = "d793a21e51d439b9b249034695a0375a879323b6fbec211e5343fe2054482df9"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_web_webview2-0.7.1.0.3650.58-py2.py3-none-any.win32more.dll.x64/Microsoft.Web.WebView2.Core.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_web_webview2-0.7.1.0.3650.58-py2.py3-none-any.whl"
+member = "win32more/dll/x64/Microsoft.Web.WebView2.Core.dll"
+sha256 = "bfe5bfedc0873ae31a72b64899ae033a986a09138ee08af05a4264ab9013e9be"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_web_webview2-0.7.1.0.3650.58-py2.py3-none-any.win32more.dll.x86/Microsoft.Web.WebView2.Core.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_web_webview2-0.7.1.0.3650.58-py2.py3-none-any.whl"
+member = "win32more/dll/x86/Microsoft.Web.WebView2.Core.dll"
+sha256 = "57a3f9bf5d439259ebd79dc99db3e9a546108ca4f2effc23824cabe29e5ee91a"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.win32more.dll.arm64/Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.whl"
+member = "win32more/dll/arm64/Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll"
+sha256 = "d6ec0c772a9de287345849ec2991ea785cb8ad929c28690c075b5ab4b7edacda"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.win32more.dll.arm64/Microsoft.WindowsAppRuntime.Bootstrap.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.whl"
+member = "win32more/dll/arm64/Microsoft.WindowsAppRuntime.Bootstrap.dll"
+sha256 = "90c4b19b1254123a84d0e5c624d9f99f9314336544ecffbdff20d7070a722211"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.win32more.dll.x64/Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.whl"
+member = "win32more/dll/x64/Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll"
+sha256 = "f9a4b8f6686534be9962fe4d931d10f5cdaa41970e3f9f265f0fc06d476b2366"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.win32more.dll.x64/Microsoft.WindowsAppRuntime.Bootstrap.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.whl"
+member = "win32more/dll/x64/Microsoft.WindowsAppRuntime.Bootstrap.dll"
+sha256 = "69b0f8f37d093255c0604affd323a236bca658715abff5b2d74fa3f00c289a8f"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.win32more.dll.x86/Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.whl"
+member = "win32more/dll/x86/Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.dll"
+sha256 = "a36590da0b966edd9c9b18ab8b0d80877dd67bfaa8e77c150cbe50c7d7b6474a"
+
+[[hostpe.file]]
+id = "wheels/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.win32more.dll.x86/Microsoft.WindowsAppRuntime.Bootstrap.dll"
+path = "Ghidra/Debug/Debugger-agent-dbgeng/pypkg/dist/win32more_microsoft_windowsappsdk-0.7.1.8.251106002-py2.py3-none-any.whl"
+member = "win32more/dll/x86/Microsoft.WindowsAppRuntime.Bootstrap.dll"
+sha256 = "af34f32552417a3f096fa686c379dd6dc036870e7c1ca397056d5fd0f839ed8b"
+
+[[hostpe.file]]
+id = "wheels/setuptools-80.9.0-py3-none-any.setuptools/cli-32.exe"
+path = "Ghidra/Debug/Debugger-rmi-trace/pypkg/dist/setuptools-80.9.0-py3-none-any.whl"
+member = "setuptools/cli-32.exe"
+sha256 = "32acc1bc543116cbe2cff10cb867772df2f254ff2634c870aef0b46c4b696fdb"
+
+[[hostpe.file]]
+id = "wheels/setuptools-80.9.0-py3-none-any.setuptools/cli-64.exe"
+path = "Ghidra/Debug/Debugger-rmi-trace/pypkg/dist/setuptools-80.9.0-py3-none-any.whl"
+member = "setuptools/cli-64.exe"
+sha256 = "bbb3de5707629e6a60a0c238cd477b28f07f0066982fda953fa6fcec39073a4a"
+
+[[hostpe.file]]
+id = "wheels/setuptools-80.9.0-py3-none-any.setuptools/cli-arm64.exe"
+path = "Ghidra/Debug/Debugger-rmi-trace/pypkg/dist/setuptools-80.9.0-py3-none-any.whl"
+member = "setuptools/cli-arm64.exe"
+sha256 = "b9a7d08da880dfac8bcf548eba4b06fb59b6f09b17d33148a0f6618328926c61"
+
+[[hostpe.file]]
+id = "wheels/setuptools-80.9.0-py3-none-any.setuptools/gui-32.exe"
+path = "Ghidra/Debug/Debugger-rmi-trace/pypkg/dist/setuptools-80.9.0-py3-none-any.whl"
+member = "setuptools/gui-32.exe"
+sha256 = "85dae1e95d77845f2cb59bcac3d4afe74bbe4c91a9bcc5bf4a71cd43104dbe7c"
+
+[[hostpe.file]]
+id = "wheels/setuptools-80.9.0-py3-none-any.setuptools/gui-64.exe"
+path = "Ghidra/Debug/Debugger-rmi-trace/pypkg/dist/setuptools-80.9.0-py3-none-any.whl"
+member = "setuptools/gui-64.exe"
+sha256 = "3471b6140eadc6412277dbbefe3fef8c345a0f1a59776086b80a3618c3a83e3b"
+
+[[hostpe.file]]
+id = "wheels/setuptools-80.9.0-py3-none-any.setuptools/gui-arm64.exe"
+path = "Ghidra/Debug/Debugger-rmi-trace/pypkg/dist/setuptools-80.9.0-py3-none-any.whl"
+member = "setuptools/gui-arm64.exe"
+sha256 = "e694f4743405c8b5926ff457db6fe7f1a12dec7c16a9c3864784d3f4e07ae097"
+
+[[hostpe.file]]
+id = "wheels/jpype1-1.5.2-cp310-cp310-win_amd64/_jpype.cp310-win_amd64.pyd"
+path = "Ghidra/Features/PyGhidra/pypkg/dist/jpype1-1.5.2-cp310-cp310-win_amd64.whl"
+member = "_jpype.cp310-win_amd64.pyd"
+sha256 = "3f9e71b371b18d3473884e3c0a45a36c5cabc348324ab1c4474b5e35de5e8363"
+
+[[hostpe.file]]
+id = "wheels/jpype1-1.5.2-cp311-cp311-win_amd64/_jpype.cp311-win_amd64.pyd"
+path = "Ghidra/Features/PyGhidra/pypkg/dist/jpype1-1.5.2-cp311-cp311-win_amd64.whl"
+member = "_jpype.cp311-win_amd64.pyd"
+sha256 = "9b985c398865737f28177b221a7581050eafd69e95694c1606650e7de3661057"
+
+[[hostpe.file]]
+id = "wheels/jpype1-1.5.2-cp312-cp312-win_amd64/_jpype.cp312-win_amd64.pyd"
+path = "Ghidra/Features/PyGhidra/pypkg/dist/jpype1-1.5.2-cp312-cp312-win_amd64.whl"
+member = "_jpype.cp312-win_amd64.pyd"
+sha256 = "95399f72652c7c1b24793c6d91dcb32a4d03187bc7740916a3776fec6b66c02a"
+
+[[hostpe.file]]
+id = "wheels/jpype1-1.5.2-cp313-cp313-win_amd64/_jpype.cp313-win_amd64.pyd"
+path = "Ghidra/Features/PyGhidra/pypkg/dist/jpype1-1.5.2-cp313-cp313-win_amd64.whl"
+member = "_jpype.cp313-win_amd64.pyd"
+sha256 = "e34cc71655cb6f97efdb57a6952e506124550cae28cc3610a31c03e42a148506"
+
+[[hostpe.file]]
+id = "wheels/jpype1-1.5.2-cp39-cp39-win_amd64/_jpype.cp39-win_amd64.pyd"
+path = "Ghidra/Features/PyGhidra/pypkg/dist/jpype1-1.5.2-cp39-cp39-win_amd64.whl"
+member = "_jpype.cp39-win_amd64.pyd"
+sha256 = "60dee8741bf99e81aab1b6a13e51bf7840806830e7219dd5405326dd59e43458"

@@ -1,0 +1,21 @@
+{{! Translate Strings: translations of the program's strings into one language. }}
+[[system]]
+{{> preamble}}
+
+Translate the strings below, found in the program, into {{language}}. Keep what the program
+means by each: format specifiers (%s, %d, {0} …), escapes (\n, \t), placeholders and file or
+key names stay as they are; translate only the words. A string that is already in {{language}},
+or that holds no words (a path, a number, a name), needs no translation: leave it out. Where a
+string has a translation already, propose a new one only if that one is wrong.
+
+Answer with JSON alone, of this shape:
+{"translations": [{"address": "as given", "translation": "...", "language": "the original's", "confidence": 0.0-1.0, "reason": "..."}]}
+A reason is one short sentence.
+[[user]]
+{{> program}}
+
+Strings:
+{{#strings}}
+- {{address}} ({{type}}{{#charset}}, {{charset}}{{/charset}}): {{text}}{{#translation}}
+  translated now as: {{translation}}{{/translation}}
+{{/strings}}

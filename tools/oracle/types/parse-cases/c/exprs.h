@@ -1,0 +1,27 @@
+/* Constant expressions as the parser evaluates them (Java's Long objects included). */
+typedef int a1[1 + 2 * 3];
+typedef int a2[(10 - 4) / 3];
+typedef int a3[17 % 5];
+typedef int a4[1 << 4 >> 2];
+typedef int a5[0x10 | 0x01];
+typedef int a6[0xff & 0x0f];
+typedef int a7[5 ^ 1];
+typedef int a8[3 > 2 ? 4 : 5];
+typedef int a9[10 == 10];
+typedef int a10[1000 == 1000];
+typedef int a11[1000 != 1000];
+typedef int a12[2 < 3 && 3 < 4];
+typedef int a13[-(-3)];
+typedef int a14[~0 & 7];
+typedef int a15[!0 + 1];
+typedef int a16[sizeof(int)];
+typedef int a17[sizeof(struct { char c; double d; })];
+typedef int a18[sizeof("abc")];
+typedef int a19['a' - 'a' + 1];
+typedef int a20[010];
+typedef int a21[10UL + 2LL];
+typedef int a22[10i64];
+typedef int a23[(int)4];
+_Static_assert(1, "ok");
+static_assert(0, "fails");
+_Static_assert(sizeof(int) == 4, "four");

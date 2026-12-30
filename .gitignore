@@ -1,0 +1,18 @@
+# Build output
+/build/
+/build-*/
+/out/
+/dist/
+*.o
+*.a
+*.so
+
+# Editors
+.vscode/
+.idea/
+*.swp
+compile_commands.json
+.cache/
+
+# Python
+__pycache__/

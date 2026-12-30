@@ -1,0 +1,1258 @@
+{
+ "comment": "TYPEINFO_CMT cases for make-xml-signatures.py: the accept/reject boundary of CParser's prototype subset and ApplyFunctionSignatureCmd, swept from Ghidra 12.2's sources. setup: default (a FUN_ name), user (a user name), purged (BYTES_PURGED 8), label (a label of the signature's name there), taken (another function already has the name), stackvars (the stack variables given).",
+ "cases": [
+  {
+   "text": "undefined FUN_00401000()",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int sp_ctl(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int *sp_star(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int *foo(int)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int * sp_ptr(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_tab\t(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int\tsp_tab2(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void operator()(int x)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void operator delete[](void * p)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int Foo::bar(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void tmpl<int, char>(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_tail2(int a) const",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_cmt(int a) /* g_cmt(char b) */",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int /*c*/sp_cm(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_two(int a)(char b)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_two2(int a)()",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_k1(int a); int sp_k2(char b)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int int(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "__stdcall abc(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "extern abcd(int)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_x(int a) __attribute__((noreturn))",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_﻿bom3(int a)",
+   "setup": "user",
+   "probes": "lexer"
+  },
+  {
+   "text": "int fé(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_ux(int é)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_u2(int a /* é */)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int﻿ sp_bom(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "unsigned int sp_nb2(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "unsigned\\int lx_bs(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_c3(int a) // x",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_c4(int a) // x\n",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int __cdecl__ lx_cc1(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int ____cdecl lx_cc2(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_kw20(int __thiscall)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int __vectorcall lx_cc6(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_kw1(int __restrict__)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_kw3(int forceinline)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_kw7(int volatile_)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_kw8(int _signed)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_kw10(__signed x)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_kw11(__signed__ x)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_asm(int __asm__ x, char y)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_def2(int a = 1lu)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void lx_def4(int a = 08)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "extern \"C\" int lx_str(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "extern \"a\\x41\" int lx_str4(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int extern lx_ext(int a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int sp_dl(int $a)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "unsigned __int8 bi_u8(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "long double bi_ld(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "long long double bi_lld(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "unsigned float bi_uf(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "unsigned signed char bi_usc(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "signed unsigned bi_su(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "long unsigned long bi_lul(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "long int unsigned bi_liu(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "short __int64 bi_sh64(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "unsigned short __int8 bi_us8(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "unsigned bool bi_ubool(void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "bool bi_bool(bool b)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "void bi_vp(unsigned void)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "signed bi_sgn(signed a, unsigned b)",
+   "setup": "default",
+   "probes": "lexer"
+  },
+  {
+   "text": "int tl_ctl(int a, char * b)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "foo tl_c1(foo x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "FOO tl_c3(void)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_c4(FOO)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "DWORD tl_c7(DWORD x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_sc1(struct FOO * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Bar tl_k1(Bar x)",
+   "setup": "user",
+   "probes": "lookup"
+  },
+  {
+   "text": "Baz tl_k2(Baz x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_k3(S2 x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Qux tl_k5(Qux x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_q1(struct Qux * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Qux tl_q2(void)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_bz1(struct Baz * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Baz tl_bz2(void)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_s2(union Foo * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_s5(struct Dup * p, enum Dup e)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_s6(struct E * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_s8(struct Bar * p, Bar * q)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_s9(Bar * q, struct Bar * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_pm2(struct Nope2 * a, Nope2 b)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Nope3 * tl_pm3(struct Nope3 * a)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_n3(enum __attribute__((packed)) PkE e)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_n4(enum Nope4 : char e)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_n7(enum Foo e, Foo * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "undefined tl_u1(undefined a)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "word tl_wd(word w)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "dword tl_b2(qword a, word b, byte c)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "undefined9 tl_b3(void)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_b4(string s)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "wchar_t tl_b6(wchar_t c)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_b7(GUID g, pointer p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "VOID tl_v1(PVOID p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_t1(fn_t f)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_t5(fnptr * f)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_t6(fnptr)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_t7(fn2_t f)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_fd2(int (*cb)(int), cb * x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_cb1(int (*cb)(int))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_cb2(char (*cb)(char))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_cb3(short (*cb)(short))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_cbq(int (*cbq)(int))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_kk(int (*kk)(int))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_wz(struct Wz * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_vz(struct Vz * p)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Mix tl_mix(void)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Mix2 tl_mix2(void)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "sdword tl_sdw(sdword x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "Pth tl_pth(void)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "__stdcall qrs(int x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "__stdcall abcde(int x)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "int abcd(int)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "int efgh(int y)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "int __cdecl ijkl(int)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "long pqrst(long)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_mk5(long (*ttttt)(long))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "long vwxyz(long)",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_af1(int (*)(int))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_af4(int (*)(int), int (*)(int))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_af5(int (*a5)(int), char (*)(char))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void tl_af6(int (*)(int (*)(char)))",
+   "setup": "default",
+   "probes": "lookup"
+  },
+  {
+   "text": "void dcl01(int a, char * b)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int __cdecl _stdcall dcl02(int a)",
+   "setup": "user",
+   "probes": "declarators"
+  },
+  {
+   "text": "int __stdcall __pascal dcl03(int a)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int __vectorcall dcl04(int a)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int dcl08(int a) __stdcall",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void * _Noreturn dcl09(void)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "[[_Noreturn]] void dcl10(void)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl11(void) [[_Noreturn]]",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "__attribute__((cdecl, noreturn)) void dcl12(void)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "__attribute__((noreturn, cdecl)) void dcl13(void)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int __attribute__((__stdcall)) dcl14(int a)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl16(int __stdcall)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl17(int __stdcall nr17(int __cdecl) __attribute__((noreturn)))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl18(int nr18(int __cdecl x) __attribute__((noreturn)))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl19(int (*nr19)(int) __attribute__((noreturn)))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl20(int (__cdecl *pc20)(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl21(int __cdecl (*pc21)(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl22(int (__cdecl *)(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl24(int const (* __stdcall)(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl25(int volatile (* __stdcall)(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl26(_Noreturn void (*nf26)(void))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl27(int (*)(int), int (*)(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl28(int (*)())",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl30(int (*)[4])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl31(char (*p)[4])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl32(char (*p))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl33(int (*(*pp33)(int))(char))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl34(int (*ap34[2])(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl35(int ())",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl36(const ())",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl37(int [2](char))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl39(int (*)(a))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int dcl40(int a, ...)(b)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int dcl41(int a)()",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl43(const, void)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl44(void, ...)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl45(VOID)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "VOID dcl46(void)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl47(fn_t x)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "fn_t dcl48(void)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl49(string s)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl50(Empty a[2])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl51(void a[2])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl52(char a[1][1000==1000])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl53(char a[1][100==100])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl55(char a[1][sizeof(Foo)])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl56(char a[1]['a'])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl58(int a[0x40000000])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl59(char a[1][-1])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl60(int a [[maybe_unused]])",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl61(int __asm x, int y)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl62(char * restrict p)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl63(int volatile__, int __const__, int _cdecl)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl67(int b = -3)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int dcl68(packed)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl70(Foo, a)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl71(a, Foo)",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl73(int (x))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "void dcl74(int (*cb)(int))",
+   "setup": "default",
+   "probes": "declarators"
+  },
+  {
+   "text": "int __stdcall ap_std_two(int a, int b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int __cdecl ap_cdecl_one(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int ap_unknown_conv(int a, short b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int __fastcall ap_fast_regs(int a, int b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int __fastcall ap_fast_ll(longlong a, int b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_std_align(int a, longlong b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int __vectorcall ap_vector(int a, int b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int __stdcall __vectorcall ap_last_cc(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int __cdecl ap_va_cdecl(char * fmt, ...)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int ap_va_default(char * fmt, ...)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "_Noreturn void __stdcall ap_noret(int code)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_unnamed(int, char)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_defnames(int param_2, int b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_defdup(int param_1, int param_1)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_bignum(int param_99999999999)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_localname(int local_count, int localx)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_selfname(int ap_selfname)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_this(Foo * this, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int ap_knr(a, b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_undef_mid(int a, undefined b, int c)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_empty_param(Empty e, int b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_arr(char buf[16])",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_arr_td(arr16 x)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "Big12 __stdcall ap_hidden_ret(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "Big12 __stdcall ap_hidden_explicit(Big12 * __return_storage_ptr__, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_b500(B500 a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_b500_int(B500 a, int b)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void * ap_rsp_voidptr(void * __return_storage_ptr__)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_rsp_void2(void * __return_storage_ptr__, void * __return_storage_ptr__)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_rsp_VOID(VOID * __return_storage_ptr__, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "VOID ap_rsp_VOIDret(Foo * __return_storage_ptr__, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int ap_rsp_int(Foo * __return_storage_ptr__, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void b00_abcdefghijklmnopb01_abcdefghijklmnopb02_abcdefghijklmnopb03_abcdefghijklmnopb04_abcdefghijklmnopb05_abcdefghijklmnopb06_abcdefghijklmnopb07_abcdefghijklmnopb08_abcdefghijklmnopb09_abcdefghijklmnopb10_abcdefghijklmnopb11_abcdefghijklmnopb12_abcdefghijklmnopb13_abcdefghijklmnopb14_abcdefghijklmnopb15_abcdefghijklmnopb16_abcdefghijklmnopb17_abcdefghijklmnopb18_abcdefghijklmnopb19_abcdefghijklmnopb20_abcdefghijklmnopb21_abcdefghijklmnopb22_abcdefghijklmnopb23_abcdefghijklmnopb24_abcdefghijklmnopb25_abcdefghijklmnopb26_abcdefghijklmnopb27_abcdefghijklmnopb28_abcdefghijklmnopb29_abcdefghijklmnopb30_abcdefghijklmnopb31_abcdefghijklmnopb32_abcdefghijklmnopb33_abcdefghijklmnopb34_abcdefghijklmnopb35_abcdefghijklmnopb36_abcdefghijklmnopb37_abcdefghijklmnopb38_abcdefghijklmnopb39_abcdefghijklmnopb40_abcdefghijklmnopb41_abcdefghijklmnopb42_abcdefghijklmnopb43_abcdefghijklmnopb44_abcdefghijklmnopb45_abcdefghijklmnopb46_abcdefghijklmnopb47_abcdefghijklmnopb48_abcdefghijklmnopb49_abcdefghijklmnopb50_abcdefghijklmnopb51_abcdefghijklmnopb52_abcdefghijklmnopb53_abcdefghijklmnopb54_abcdefghijklmnopb55_abcdefghijklmnopb56_abcdefghijklmnopb57_abcdefghijklmnopb58_abcdefghijklmnopb59_abcdefghijklmnopb60_abcdefghijklmnopb61_abcdefghijklmnopb62_abcdefghijklmnopb63_abcdefghijklmnopb64_abcdefghijklmnopb65_abcdefghijklmnopb66_abcdefghijklmnopb67_abcdefghijklmnopb68_abcdefghijklmnopb69_abcdefghijklmnopb70_abcdefghijklmnopb71_abcdefghijklmnopb72_abcdefghijklmnopb73_abcdefghijklmnopb74_abcdefghijklmnopb75_abcdefghijklmnopb76_abcdefghijklmnopb77_abcdefghijklmnopb78_abcdefghijklmnopb79_abcdefghijklmnopb80_abcdefghijklmnopb81_abcdefghijklmnopb82_abcdefghijklmnopb83_abcdefghijklmnopb84_abcdefghijklmnopb85_abcdefghijklmnopb86_abcdefghijklmnopb87_abcdefghijklmnopb88_abcdefghijklmnopb89_abcdefghijklmnopb90_abcdefghijklmnopb91_abcdefghijklmnopb92_abcdefghijklmnopb93_abcdefghijklmnopb94_abcdefghijklmnopb95_abcdefghijklmnopb96_abcdefghijklmnopb97_abcdefghijklmnopb98_abcdefghijklmnopb99_abcdefghijklmnop(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_ns::inner(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_rsp_foo(Foo * __return_storage_ptr__, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "Foo * __cdecl ap_rsp_eq(Foo * __return_storage_ptr__)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "int __cdecl ap_dup_cdecl(int a, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "undefined4 __stdcall ap_dup_undef(int a, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "_Noreturn void __cdecl ap_dup_noret(int a, char * b, int a, ...)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "struct PartR * __fastcall ap_dup_ret(int a, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_dup_part1(struct PartS1 * p, int a, int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_dup_part3(int a, int a, struct PartS3 * p)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void __cdecl ap_longparam(int a, int p00_abcdefghijklmnopp01_abcdefghijklmnopp02_abcdefghijklmnopp03_abcdefghijklmnopp04_abcdefghijklmnopp05_abcdefghijklmnopp06_abcdefghijklmnopp07_abcdefghijklmnopp08_abcdefghijklmnopp09_abcdefghijklmnopp10_abcdefghijklmnopp11_abcdefghijklmnopp12_abcdefghijklmnopp13_abcdefghijklmnopp14_abcdefghijklmnopp15_abcdefghijklmnopp16_abcdefghijklmnopp17_abcdefghijklmnopp18_abcdefghijklmnopp19_abcdefghijklmnopp20_abcdefghijklmnopp21_abcdefghijklmnopp22_abcdefghijklmnopp23_abcdefghijklmnopp24_abcdefghijklmnopp25_abcdefghijklmnopp26_abcdefghijklmnopp27_abcdefghijklmnopp28_abcdefghijklmnopp29_abcdefghijklmnopp30_abcdefghijklmnopp31_abcdefghijklmnopp32_abcdefghijklmnopp33_abcdefghijklmnopp34_abcdefghijklmnopp35_abcdefghijklmnopp36_abcdefghijklmnopp37_abcdefghijklmnopp38_abcdefghijklmnopp39_abcdefghijklmnopp40_abcdefghijklmnopp41_abcdefghijklmnopp42_abcdefghijklmnopp43_abcdefghijklmnopp44_abcdefghijklmnopp45_abcdefghijklmnopp46_abcdefghijklmnopp47_abcdefghijklmnopp48_abcdefghijklmnopp49_abcdefghijklmnopp50_abcdefghijklmnopp51_abcdefghijklmnopp52_abcdefghijklmnopp53_abcdefghijklmnopp54_abcdefghijklmnopp55_abcdefghijklmnopp56_abcdefghijklmnopp57_abcdefghijklmnopp58_abcdefghijklmnopp59_abcdefghijklmnopp60_abcdefghijklmnopp61_abcdefghijklmnopp62_abcdefghijklmnopp63_abcdefghijklmnopp64_abcdefghijklmnopp65_abcdefghijklmnopp66_abcdefghijklmnopp67_abcdefghijklmnopp68_abcdefghijklmnopp69_abcdefghijklmnopp70_abcdefghijklmnopp71_abcdefghijklmnopp72_abcdefghijklmnopp73_abcdefghijklmnopp74_abcdefghijklmnopp75_abcdefghijklmnopp76_abcdefghijklmnopp77_abcdefghijklmnopp78_abcdefghijklmnopp79_abcdefghijklmnopp80_abcdefghijklmnopp81_abcdefghijklmnopp82_abcdefghijklmnopp83_abcdefghijklmnopp84_abcdefghijklmnopp85_abcdefghijklmnopp86_abcdefghijklmnopp87_abcdefghijklmnopp88_abcdefghijklmnopp89_abcdefghijklmnopp90_abcdefghijklmnopp91_abcdefghijklmnopp92_abcdefghijklmnopp93_abcdefghijklmnopp94_abcdefghijklmnopp95_abcdefghijklmnopp96_abcdefghijklmnopp97_abcdefghijklmnopp98_abcdefghijklmnopp99_abcdefghijklmnopZ)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_café(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void b00_abcdefghijklmnopb01_abcdefghijklmnopb02_abcdefghijklmnopb03_abcdefghijklmnopb04_abcdefghijklmnopb05_abcdefghijklmnopb06_abcdefghijklmnopb07_abcdefghijklmnopb08_abcdefghijklmnopb09_abcdefghijklmnopb10_abcdefghijklmnopb11_abcdefghijklmnopb12_abcdefghijklmnopb13_abcdefghijklmnopb14_abcdefghijklmnopb15_abcdefghijklmnopb16_abcdefghijklmnopb17_abcdefghijklmnopb18_abcdefghijklmnopb19_abcdefghijklmnopb20_abcdefghijklmnopb21_abcdefghijklmnopb22_abcdefghijklmnopb23_abcdefghijklmnopb24_abcdefghijklmnopb25_abcdefghijklmnopb26_abcdefghijklmnopb27_abcdefghijklmnopb28_abcdefghijklmnopb29_abcdefghijklmnopb30_abcdefghijklmnopb31_abcdefghijklmnopb32_abcdefghijklmnopb33_abcdefghijklmnopb34_abcdefghijklmnopb35_abcdefghijklmnopb36_abcdefghijklmnopb37_abcdefghijklmnopb38_abcdefghijklmnopb39_abcdefghijklmnopb40_abcdefghijklmnopb41_abcdefghijklmnopb42_abcdefghijklmnopb43_abcdefghijklmnopb44_abcdefghijklmnopb45_abcdefghijklmnopb46_abcdefghijklmnopb47_abcdefghijklmnopb48_abcdefghijklmnopb49_abcdefghijklmnopb50_abcdefghijklmnopb51_abcdefghijklmnopb52_abcdefghijklmnopb53_abcdefghijklmnopb54_abcdefghijklmnopb55_abcdefghijklmnopb56_abcdefghijklmnopb57_abcdefghijklmnopb58_abcdefghijklmnopb59_abcdefghijklmnopb60_abcdefghijklmnopb61_abcdefghijklmnopb62_abcdefghijklmnopb63_abcdefghijklmnopb64_abcdefghijklmnopb65_abcdefghijklmnopb66_abcdefghijklmnopb67_abcdefghijklmnopb68_abcdefghijklmnopb69_abcdefghijklmnopb70_abcdefghijklmnopb71_abcdefghijklmnopb72_abcdefghijklmnopb73_abcdefghijklmnopb74_abcdefghijklmnopb75_abcdefghijklmnopb76_abcdefghijklmnopb77_abcdefghijklmnopb78_abcdefghijklmnopb79_abcdefghijklmnopb80_abcdefghijklmnopb81_abcdefghijklmnopb82_abcdefghijklmnopb83_abcdefghijklmnopb84_abcdefghijklmnopb85_abcdefghijklmnopb86_abcdefghijklmnopb87_abcdefghijklmnopb88_abcdefghijklmnopb89_abcdefghijklmnopb90_abcdefghijklmnopb91_abcdefghijklmnopb92_abcdefghijklmnopb93_abcdefghijklmnopb94_abcdefghijklmnopb95_abcdefghijklmnopb96_abcdefghijklmnopb97_abcdefghijklmnopb98_abcdefghijklmnopb99_abcdefghijklmnopZ(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_tab\tname(int a)",
+   "setup": "default",
+   "probes": "apply"
+  },
+  {
+   "text": "",
+   "setup": "stackvars",
+   "probes": "apply",
+   "stack": [
+    {
+     "name": "p",
+     "type": "int",
+     "offset": "0x4",
+     "size": "4"
+    },
+    {
+     "name": "loc",
+     "type": "int",
+     "offset": "-0x8",
+     "size": "4"
+    }
+   ]
+  },
+  {
+   "text": "int __fastcall ap_user_ok(int a, int b, int c)",
+   "setup": "user",
+   "probes": "apply"
+  },
+  {
+   "text": "void ap_user nbsp(int a)",
+   "setup": "user",
+   "probes": "apply"
+  },
+  {
+   "text": "int __stdcall ap_user_dup(int a, int a)",
+   "setup": "user",
+   "probes": "apply"
+  },
+  {
+   "text": "int __cdecl ap_purged_cdecl(int a)",
+   "setup": "purged",
+   "probes": "apply"
+  },
+  {
+   "text": "int __stdcall lbl_target_1(int a, int b)",
+   "setup": "label",
+   "probes": "apply"
+  },
+  {
+   "text": "void __cdecl lbl_target_2(int a, int a)",
+   "setup": "label",
+   "probes": "apply"
+  },
+  {
+   "text": "int __cdecl taken_target_1(int a)",
+   "setup": "taken",
+   "probes": "apply"
+  },
+  {
+   "text": "void taken_target_2(int a, int a)",
+   "setup": "taken",
+   "probes": "apply"
+  },
+  {
+   "text": "void __stdcall ap_sv_conflict(int a)",
+   "setup": "stackvars",
+   "probes": "apply",
+   "stack": [
+    {
+     "name": "a",
+     "type": "int",
+     "offset": "-0x8",
+     "size": "4"
+    }
+   ]
+  },
+  {
+   "text": "void __stdcall ap_sv_params(char c)",
+   "setup": "stackvars",
+   "probes": "apply",
+   "stack": [
+    {
+     "name": "orig",
+     "type": "int",
+     "offset": "0x4",
+     "size": "4"
+    },
+    {
+     "name": "loc",
+     "type": "int",
+     "offset": "-0x8",
+     "size": "4"
+    }
+   ]
+  },
+  {
+   "text": "void ap_sv_fail(int a, int a)",
+   "setup": "stackvars",
+   "probes": "apply",
+   "stack": [
+    {
+     "name": "p",
+     "type": "int",
+     "offset": "0x4",
+     "size": "4"
+    },
+    {
+     "name": "a",
+     "type": "int",
+     "offset": "-0x8",
+     "size": "4"
+    }
+   ]
+  },
+  {
+   "text": "void ap_sv_localname(int local_8)",
+   "setup": "stackvars",
+   "probes": "apply",
+   "stack": [
+    {
+     "name": "local_8",
+     "type": "int",
+     "offset": "-0x8",
+     "size": "4"
+    }
+   ]
+  }
+ ]
+}

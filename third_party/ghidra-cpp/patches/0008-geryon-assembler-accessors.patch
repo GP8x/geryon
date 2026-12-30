@@ -1,0 +1,132 @@
+--- a/sleighbase.hh
++++ b/sleighbase.hh
+@@ -42,6 +42,7 @@
+   int4 index(const string filename);
+   int4 getIndex(const string);	///< get the index of a file.  Error if the file is not in the index.
+   string getFilename(int4);	///< get the filename corresponding to an index
++  string findFilename(int4 i) const { map<int4,string>::const_iterator it = indexToFile.find(i); return it == indexToFile.end() ? string() : it->second; }	///< Geryon: read-only
+   void decode(Decoder &decoder);	///< decode a stored index mapping from a stream
+   void encode(Encoder &encoder) const;	///< Encode the index mapping to stream
+ 
+@@ -85,6 +86,8 @@
+ 
+   SleighSymbol *findSymbol(const string &nm) const { return symtab.findSymbol(nm); }	///< Find a specific SLEIGH symbol by name in the current scope
+   SleighSymbol *findSymbol(uintm id) const { return symtab.findSymbol(id); }	///< Find a specific SLEIGH symbol by id
++  int4 numSymbols(void) const { return symtab.getNumSymbols(); }	///< Geryon: symbols, by id from 0
++  string getSourceFileName(int4 i) const { return indexer.findFilename(i); }	///< Geryon: a constructor's source file
+   SleighSymbol *findGlobalSymbol(const string &nm) const { return symtab.findGlobalSymbol(nm); }	///< Find a specific global SLEIGH symbol by name
+   void encodeSlaSpace(Encoder &encoder,AddrSpace *spc) const;	///< Write the details of given space in .sla format
+   void encode(Encoder &encoder) const;	///< Write out the SLEIGH specification as a \<sleigh> tag.
+--- a/slghpatexpress.hh
++++ b/slghpatexpress.hh
+@@ -102,6 +102,9 @@
+   int4 getBitEnd(void) const { return bitend; }		///< Geryon
+   int4 getByteStart(void) const { return bytestart; }	///< Geryon
+   int4 getByteEnd(void) const { return byteend; }	///< Geryon
++  bool isBigEndian(void) const { return bigendian; }	///< Geryon
++  bool hasSignbit(void) const { return signbit; }	///< Geryon
++  int4 getShift(void) const { return shift; }		///< Geryon
+   virtual intb getValue(ParserWalker &walker) const;
+   virtual TokenPattern genMinPattern(const vector<TokenPattern> &ops) const { return TokenPattern(tok); }
+   virtual TokenPattern genPattern(intb val) const;
+@@ -122,6 +125,9 @@
+   int4 getStartBit(void) const { return startbit; }
+   int4 getEndBit(void) const { return endbit; }
+   bool getSignBit(void) const { return signbit; }
++  int4 getStartByte(void) const { return startbyte; }	///< Geryon
++  int4 getEndByte(void) const { return endbyte; }	///< Geryon
++  int4 getShift(void) const { return shift; }		///< Geryon
+   virtual intb getValue(ParserWalker &walker) const;
+   virtual TokenPattern genMinPattern(const vector<TokenPattern> &ops) const { return TokenPattern(); }
+   virtual TokenPattern genPattern(intb val) const;
+@@ -136,6 +142,7 @@
+ public:
+   ConstantValue(void) {}	// For use with decode
+   ConstantValue(intb v) { val = v; }
++  intb getConstant(void) const { return val; }	///< Geryon
+   virtual intb getValue(ParserWalker &walker) const { return val; }
+   virtual TokenPattern genMinPattern(const vector<TokenPattern> &ops) const { return TokenPattern(); }
+   virtual TokenPattern genPattern(intb v) const { return TokenPattern(val==v); }
+--- a/slghpattern.hh
++++ b/slghpattern.hh
+@@ -39,6 +39,10 @@
+   PatternBlock *clone(void) const;
+   void shift(int4 sa) { offset += sa; normalize(); }
+   int4 getLength(void) const { return offset+nonzerosize; }
++  int4 getOffset(void) const { return offset; }	///< Geryon
++  int4 getNonZeroSize(void) const { return nonzerosize; }	///< Geryon
++  const vector<uintm> &getMaskVector(void) const { return maskvec; }	///< Geryon
++  const vector<uintm> &getValueVector(void) const { return valvec; }	///< Geryon
+   uintm getMask(int4 startbit,int4 size) const;
+   uintm getValue(int4 startbit,int4 size) const;
+   bool alwaysTrue(void) const { return (nonzerosize==0); }
+@@ -71,6 +75,7 @@
+ class DisjointPattern : public Pattern { // A pattern with no ORs in it
+   virtual PatternBlock *getBlock(bool context) const=0;
+ public:
++  const PatternBlock *getBlockFor(bool context) const { return getBlock(context); }	///< Geryon: the instruction or context block
+   virtual int4 numDisjoint(void) const { return 0; }
+   virtual DisjointPattern *getDisjoint(int4 i) const { return (DisjointPattern *)0; }
+   uintm getMask(int4 startbit,int4 size,bool context) const;
+--- a/slghsymbol.hh
++++ b/slghsymbol.hh
+@@ -92,6 +92,7 @@
+   SleighSymbol *findSymbol(const string &nm) const { return findSymbolInternal(curscope,nm); }
+   SleighSymbol *findSymbol(const string &nm,int4 skip) const { return findSymbolInternal(skipScope(skip),nm); }
+   SleighSymbol *findGlobalSymbol(const string &nm) const { return findSymbolInternal(table[0],nm); }
++  int4 getNumSymbols(void) const { return symbollist.size(); }	///< Geryon: symbols, by id from 0
+   SleighSymbol *findSymbol(uintm id) const {
+     if (id >= symbollist.size())
+       throw SleighError("Bad symbol id");
+@@ -222,6 +223,7 @@
+ public:
+   ValueMapSymbol(void) {}	// For use with decode
+   ValueMapSymbol(const string &nm,PatternValue *pv,const vector<intb> &vt) : ValueSymbol(nm,pv) { valuetable=vt; checkTableFill(); }
++  const vector<intb> &getMap(void) const { return valuetable; }	///< Geryon: the values, by field value
+   virtual Constructor *resolve(ParserWalker &walker);
+   virtual void getFixedHandle(FixedHandle &hand,ParserWalker &walker) const;
+   virtual void print(ostream &s,ParserWalker &walker) const;
+@@ -238,6 +240,7 @@
+ public:
+   NameSymbol(void) {}		// For use with decode
+   NameSymbol(const string &nm,PatternValue *pv,const vector<string> &nt) : ValueSymbol(nm,pv) { nametable=nt; checkTableFill(); }
++  const vector<string> &getNameTable(void) const { return nametable; }	///< Geryon: the names, by field value ("\t" for none)
+   virtual Constructor *resolve(ParserWalker &walker);
+   virtual void print(ostream &s,ParserWalker &walker) const;
+   virtual symbol_type getType(void) const { return name_symbol; }
+@@ -304,6 +307,7 @@
+ public:
+   VarnodeListSymbol(void) {}	// For use with decode
+   VarnodeListSymbol(const string &nm,PatternValue *pv,const vector<SleighSymbol *> &vt); 
++  const vector<VarnodeSymbol *> &getVarnodeTable(void) const { return varnode_table; }	///< Geryon: the varnodes, by field value (null for none)
+   virtual Constructor *resolve(ParserWalker &walker);
+   virtual void getFixedHandle(FixedHandle &hand,ParserWalker &walker) const;
+   virtual int4 getSize(void) const;
+@@ -454,6 +458,10 @@
+ public:
+   ContextOp(int4 startbit,int4 endbit,PatternExpression *pe);
+   ContextOp(void) : patexp(nullptr) {}		// For use with decode
++  const PatternExpression *getPatternExpression(void) const { return patexp; }	///< Geryon: the value's expression
++  int4 getWordIndex(void) const { return num; }	///< Geryon: the context word
++  uintm getMask(void) const { return mask; }	///< Geryon: the bits set in it
++  int4 getShift(void) const { return shift; }	///< Geryon: the shift into place
+   virtual ~ContextOp(void) { if (patexp) PatternExpression::release(patexp); }
+   virtual void validate(void) const;
+   virtual void encode(Encoder &encoder) const;
+@@ -512,6 +520,8 @@
+   int4 getLineno(void) const { return lineno; }
+   void setSrcIndex(int4 index) {src_index = index;}
+   int4 getSrcIndex(void) {return src_index;}
++  int4 getSrcIndex(void) const {return src_index;}	///< Geryon: the source file's index, read-only
++  const vector<ContextChange *> &getContextChanges(void) const { return context; }	///< Geryon: the context ops and commits, in order
+   void addContext(const vector<ContextChange *> &vec) { context = vec; }
+   void addOperand(OperandSymbol *sym);
+   void addInvisibleOperand(OperandSymbol *sym);
+@@ -576,6 +586,7 @@
+   int4 getStartBit(void) const { return startbit; }	///< Geryon: where those bits start
+   bool isContextDecision(void) const { return contextdecision; }	///< Geryon: on context, not instruction, bits
+   const DecisionNode *getChild(int4 i) const { return children[i]; }	///< Geryon: the node for a value of the bits
++  int4 getNumChildren(void) const { return children.size(); }	///< Geryon: how many children
+   const vector<pair<DisjointPattern *,Constructor *> > &getPatterns(void) const { return list; }	///< Geryon: a leaf's patterns, in order
+   void addConstructorPair(const DisjointPattern *pat,Constructor *ct);
+   void split(DecisionProperties &props);

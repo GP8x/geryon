@@ -1,0 +1,31 @@
+{{! A program's overview: its facts, entry points, imports, functions and strings. }}
+{{> program}}
+{{#entry_points.0}}
+
+Entry points:
+{{/entry_points.0}}
+{{#entry_points}}
+- {{name}} at {{address}}
+{{/entry_points}}
+{{#imports.0}}
+
+Imports, by library:
+{{/imports.0}}
+{{#imports}}
+- {{library}}: {{names}}
+{{/imports}}
+
+It has {{functions.count}} functions, {{functions.unnamed}} of them with default names.
+{{#functions.largest.0}}
+The largest, with how many places refer to each:
+{{/functions.largest.0}}
+{{#functions.largest}}
+- {{name}} at {{entry}}: {{size}} bytes, {{callers}} references
+{{/functions.largest}}
+{{#strings.0}}
+
+The strings used most:
+{{/strings.0}}
+{{#strings}}
+- {{address}} ({{uses}} uses): {{value}}
+{{/strings}}

@@ -1,0 +1,2028 @@
+{
+ "options": [
+  {
+   "name": "extrapop",
+   "class": "OptionExtraPop",
+   "params": [
+    "int",
+    "string"
+   ],
+   "doc": "Set the extrapop parameter used by the (default) prototype model. The extrapop for a function is the number of bytes popped from the stack that a calling function can assume when this function is called. The first parameter is the integer value to use as the extrapop, or the special value \"unknown\" which triggers the extrapop recovery analysis. The second parameter, if present, indicates a specific function to modify. Otherwise, the default prototype model is modified."
+  },
+  {
+   "name": "readonly",
+   "class": "OptionReadOnly",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether read-only memory locations have their value propagated Setting this to \"on\", causes the decompiler to treat read-only memory locations as constants that can be propagated."
+  },
+  {
+   "name": "ignoreunimplemented",
+   "class": "OptionIgnoreUnimplemented",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether unimplemented instructions are treated as a no-operation If the first parameter is \"on\", unimplemented instructions are ignored, otherwise they are treated as an artificial halt in the control flow."
+  },
+  {
+   "name": "errorunimplemented",
+   "class": "OptionErrorUnimplemented",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether unimplemented instructions are treated as a fatal error. If the first parameter is \"on\", decompilation of functions with unimplemented instructions will terminate with a fatal error message. Otherwise, warning comments will be generated."
+  },
+  {
+   "name": "errorreinterpreted",
+   "class": "OptionErrorReinterpreted",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether off-cut reinterpretation of an instruction is a fatal error If the first parameter is \"on\", interpreting the same code bytes at two or more different cuts, during disassembly, is considered a fatal error."
+  },
+  {
+   "name": "errortoomanyinstructions",
+   "class": "OptionErrorTooManyInstructions",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether too many instructions in one function body is considered a fatal error. If the first parameter is \"on\" and the number of instructions in a single function body exceeds the threshold, then decompilation will halt for that function with a fatal error. Otherwise, artificial halts are generated to prevent control-flow into further instructions."
+  },
+  {
+   "name": "baddatacount",
+   "class": "OptionBadDataCount",
+   "params": [
+    "int"
+   ],
+   "doc": "Toggle whether disassembling bytes that can't be decoded or at a non-existent address is considered a fatal error. If the first parameter is \"on\" then any BadDataError encountered while following flow will cause a fatal error. Otherwise, artificial halts are generated at addresses causing the BadDataError, allowing analysis to continue."
+  },
+  {
+   "name": "defaultprototype",
+   "class": "OptionDefaultPrototype",
+   "params": [
+    "string"
+   ],
+   "doc": "Set the default prototype model for analyzing unknown functions The first parameter must give the name of a registered prototype model."
+  },
+  {
+   "name": "inferconstptr",
+   "class": "OptionInferConstPtr",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether the decompiler attempts to infer constant pointers Setting the first parameter to \"on\" causes the decompiler to check if unknown constants look like a reference to a known symbol's location."
+  },
+  {
+   "name": "analyzeforloops",
+   "class": "OptionForLoops",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether the decompiler attempts to recover for-loop variables Setting the first parameter to \"on\" causes the decompiler to search for a suitable loop variable controlling iteration of a while-do block. The for-loop displays the following on a single line: - loop variable initializer (optional) - loop condition - loop variable incrementer"
+  },
+  {
+   "name": "inline",
+   "class": "OptionInline",
+   "params": [
+    "string",
+    "bool"
+   ],
+   "doc": "Mark/unmark a specific function as inline The first parameter gives the symbol name of a function. The second parameter is true\" to set the inline property, \"false\" to clear."
+  },
+  {
+   "name": "noreturn",
+   "class": "OptionNoReturn",
+   "params": [
+    "string",
+    "bool"
+   ],
+   "doc": "Mark/unmark a specific function with the noreturn property The first parameter is the symbol name of the function. The second parameter is \"true\" to enable the noreturn property, \"false\" to disable."
+  },
+  {
+   "name": "protoeval",
+   "class": "OptionProtoEval",
+   "params": [
+    "string"
+   ],
+   "doc": "Set the prototype model to use when evaluating the parameters of the current function The first parameter gives the name of the prototype model. The string \"default\" can be given to refer to the format default model for the architecture. The specified model is used to evaluate parameters of the function actively being decompiled, which may be distinct from the model used to evaluate sub-functions."
+  },
+  {
+   "name": "warning",
+   "class": "OptionWarning",
+   "params": [
+    "string",
+    "bool"
+   ],
+   "doc": "Toggle whether a warning should be issued if a specific action/rule is applied. The first parameter gives the name of the Action or RuleAction. The second parameter is \"on\" to turn on warnings, \"off\" to turn them off."
+  },
+  {
+   "name": "nullprinting",
+   "class": "OptionNullPrinting",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether null pointers should be printed as the string \"NULL\""
+  },
+  {
+   "name": "inplaceops",
+   "class": "OptionInPlaceOps",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether in-place operators (+=, *=, &=, etc.) are emitted by the decompiler"
+  },
+  {
+   "name": "conventionprinting",
+   "class": "OptionConventionPrinting",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether the calling convention is printed when emitting function prototypes"
+  },
+  {
+   "name": "nocastprinting",
+   "class": "OptionNoCastPrinting",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether cast syntax is emitted by the decompiler or stripped"
+  },
+  {
+   "name": "maxlinewidth",
+   "class": "OptionMaxLineWidth",
+   "params": [
+    "int"
+   ],
+   "doc": "Set the maximum number of characters per decompiled line The first parameter is an integer value passed to the pretty printer as the maximum number of characters to emit in a single line before wrapping."
+  },
+  {
+   "name": "indentincrement",
+   "class": "OptionIndentIncrement",
+   "params": [
+    "int"
+   ],
+   "doc": "Set the number of characters to indent per nested scope. The first parameter is the integer value specifying how many characters to indent."
+  },
+  {
+   "name": "commentindent",
+   "class": "OptionCommentIndent",
+   "params": [
+    "int"
+   ],
+   "doc": "How many characters to indent comment lines. The first parameter gives the integer value. Comment lines are indented this much independent of the associated code's nesting depth."
+  },
+  {
+   "name": "commentstyle",
+   "class": "OptionCommentStyle",
+   "params": [
+    "string"
+   ],
+   "doc": "Set the style of comment emitted by the decompiler The first parameter is either \"c\", \"cplusplus\", a string starting with \"/*\", or a string starting with \"//\""
+  },
+  {
+   "name": "commentheader",
+   "class": "OptionCommentHeader",
+   "params": [
+    "string",
+    "bool"
+   ],
+   "doc": "Toggle whether different comment types are emitted by the decompiler in the header for a function The first parameter specifies the comment type: \"header\" and \"warningheader\" The second parameter is the toggle value \"on\" or \"off\"."
+  },
+  {
+   "name": "commentinstruction",
+   "class": "OptionCommentInstruction",
+   "params": [
+    "string",
+    "bool"
+   ],
+   "doc": "Toggle whether different comment types are emitted by the decompiler in the body of a function The first parameter specifies the comment type: \"warning\", \"user1\", \"user2\", etc. The second parameter is the toggle value \"on\" or \"off\"."
+  },
+  {
+   "name": "integerformat",
+   "class": "OptionIntegerFormat",
+   "params": [
+    "string"
+   ],
+   "doc": "Set the formatting strategy used by the decompiler to emit integers The first parameter is the strategy name: \"hex\", \"dec\", or \"best\""
+  },
+  {
+   "name": "braceformat",
+   "class": "OptionBraceFormat",
+   "params": [
+    "string",
+    "string"
+   ],
+   "doc": "Set the brace formatting strategy for various types of code block The first parameter is the strategy name: - same - For an opening brace on the same line - next - For an opening brace on the next line - skip - For an opening brace after a blank line The second parameter is the type of code block: - function - For the main function body - ifelse - For if/else blocks - loop - For do/while/for loop blocks - switch - For a switch block"
+  },
+  {
+   "name": "currentaction",
+   "class": "OptionCurrentAction",
+   "params": [
+    "string",
+    "bool",
+    "bool"
+   ],
+   "doc": "Toggle a sub-group of actions within a root Action If two parameters are given, the first indicates the name of the sub-group, and the second is the toggle value, \"on\" or \"off\". The change is applied to the current root Action. If three parameters are given, the first indicates the root Action (which will be set as current) to modify. The second and third parameters give the name of the sub-group and the toggle value."
+  },
+  {
+   "name": "allowcontextset",
+   "class": "OptionAllowContextSet",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether the disassembly engine is allowed to modify context If the first parameter is \"on\", disassembly can make changes to context"
+  },
+  {
+   "name": "setaction",
+   "class": "OptionSetAction",
+   "params": [
+    "string",
+    "string"
+   ],
+   "doc": "Establish a new root Action for the decompiler The first parameter specifies the name of the root Action. If a second parameter is given, it specifies the name of a new root Action, which is created by copying the Action specified with the first parameter. In this case, the current root Action is set to the new copy, which can then by modified"
+  },
+  {
+   "name": "setlanguage",
+   "class": "OptionSetLanguage",
+   "params": [
+    "string"
+   ],
+   "doc": "Set the current language emitted by the decompiler The first specifies the name of the language to emit: \"c-language\", \"java-language\", etc."
+  },
+  {
+   "name": "jumptablemax",
+   "class": "OptionJumpTableMax",
+   "params": [
+    "int"
+   ],
+   "doc": "Set the maximum number of entries that can be recovered for a single jump table This option is an unsigned integer value used during analysis of jump tables. It serves as a sanity check that the recovered number of entries for a jump table is reasonable and also acts as a resource limit on the number of destination addresses that analysis will attempt to follow from a single indirect jump."
+  },
+  {
+   "name": "jumpload",
+   "class": "OptionJumpLoad",
+   "params": [
+    "bool"
+   ],
+   "doc": "Toggle whether the decompiler should try to recover the table used to evaluate a switch If the first parameter is \"on\", the decompiler will record the memory locations with constant values that were accessed as part of the jump-table so that they can be formally labeled."
+  },
+  {
+   "name": "togglerule",
+   "class": "OptionToggleRule",
+   "params": [
+    "string",
+    "bool"
+   ],
+   "doc": "Toggle whether a specific Rule is applied in the current Action The first parameter must be a name path describing the unique Rule instance to be toggled. The second parameter is \"on\" to enable the Rule, \"off\" to disable."
+  },
+  {
+   "name": "aliasblock",
+   "class": "OptionAliasBlock",
+   "params": [
+    "string"
+   ],
+   "doc": "Set how locked data-types on the stack affect alias heuristics Stack analysis uses the following simple heuristic: a pointer is unlikely to reference (alias) a stack location if there is a locked data-type between the pointer base and the location. This option determines what kind of locked data-types block aliases in this way. - none - no data-types will block an alias - struct - only structure data-types will block an alias - array - array data-types (and structure data-types) will block an alias - all - all locked data-types will block an alias"
+  },
+  {
+   "name": "maxinstruction",
+   "class": "OptionMaxInstruction",
+   "params": [
+    "int"
+   ],
+   "doc": "Maximum number of instructions that can be processed in a single function The first parameter is an integer specifying the maximum."
+  },
+  {
+   "name": "namespacestrategy",
+   "class": "OptionNamespaceStrategy",
+   "params": [
+    "string"
+   ],
+   "doc": "How should namespace tokens be displayed The first parameter gives the strategy identifier, mapping to PrintLanguage::namespace_strategy."
+  },
+  {
+   "name": "splitdatatype",
+   "class": "OptionSplitDatatypes",
+   "params": [
+    "string",
+    "string",
+    "string"
+   ],
+   "doc": "Control which data-type assignments are split into multiple COPY/LOAD/STORE operations Any combination of the three options can be given: - \"struct\" = Divide structure data-types into separate field assignments - \"array\" = Divide array data-types into separate element assignments - \"pointer\" = Divide assignments, via LOAD/STORE, through pointers"
+  },
+  {
+   "name": "nanignore",
+   "class": "OptionNanIgnore",
+   "params": [
+    "string"
+   ],
+   "doc": "Which Not a Number (NaN) operations should be ignored The option controls which p-code NaN operations are replaced with a false constant, assuming the input is a valid floating-point value. - \"none\" = No operations are replaced - \"compare\" = Replace NaN operations associated with floating-poing comparisons - \"all\" = Replace all NaN operations"
+  }
+ ],
+ "rules": [
+  {
+   "name": "earlyremoval",
+   "class": "RuleEarlyRemoval",
+   "group": "deadcode",
+   "pool": "oppool1",
+   "doc": "Get rid of unused PcodeOp objects where we can guarantee the output is unused"
+  },
+  {
+   "name": "termorder",
+   "class": "RuleTermOrder",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Order the inputs to commutative operations Constants always come last in particular which eliminates some of the combinatorial explosion of expression variations."
+  },
+  {
+   "name": "selectcse",
+   "class": "RuleSelectCse",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Look for common sub-expressions (built out of a restricted set of ops)"
+  },
+  {
+   "name": "collect_terms",
+   "class": "RuleCollectTerms",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collect terms in a sum: `V * c + V * d => V * (c + d)`"
+  },
+  {
+   "name": "pullsub_multi",
+   "class": "RulePullsubMulti",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Pull SUBPIECE back through MULTIEQUAL"
+  },
+  {
+   "name": "pullsub_indirect",
+   "class": "RulePullsubIndirect",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Pull-back SUBPIECE through INDIRECT"
+  },
+  {
+   "name": "push_multi",
+   "class": "RulePushMulti",
+   "group": "nodejoin",
+   "pool": "oppool1",
+   "doc": "Simplify MULTIEQUAL operations where the branches hold the same value Look for a two-branch MULTIEQUAL where both inputs are constructed in functionally equivalent ways. Remove (the reference to) one construction and move the other into the merge block."
+  },
+  {
+   "name": "sborrow",
+   "class": "RuleSborrow",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify signed comparisons using INT_SBORROW - `sborrow(V,0) => false` - `sborrow(V,W) != (V + (W * -1) s< 0) => V s< W` - `sborrow(V,W) != (0 s< V + (W * -1)) => W s< V` - `sborrow(V,W) == (0 s< V + (W * -1)) => V s<= W` - `sborrow(V,W) == (V + (W * -1) s< 0) => W s<= V` Supports variations where W is constant."
+  },
+  {
+   "name": "scarry",
+   "class": "RuleScarry",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify signed comparisons using INT_SCARRY - `scarry(V,0) => false` - `scarry(V,#W) != (V + #W s< 0) => V s< -#W` - `scarry(V,#W) != (0 s< V + #W) => -#W s< V` - `scarry(V,#W) == (0 s< V + #W) => V s<= -#W` - `scarry(V,#W) == (V + #W s< 0) => -#W s<= V` Supports variations where W is constant."
+  },
+  {
+   "name": "intlessequal",
+   "class": "RuleIntLessEqual",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert LESSEQUAL to LESS: `V <= c => V < (c+1)`"
+  },
+  {
+   "name": "trivialarith",
+   "class": "RuleTrivialArith",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify trivial arithmetic expressions All forms are binary operations where both inputs hold the same value. - `V == V => true` - `V != V => false` - `V < V => false` - `V <= V => true` - `V & V => V` - `V | V => V` - `V ^ V => #0` Handles other signed, boolean, and floating-point variants."
+  },
+  {
+   "name": "trivialbool",
+   "class": "RuleTrivialBool",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify boolean expressions when one side is constant - `V && false => false` - `V && true => V` - `V || false => V` - `V || true => true` - `V ^^ true => !V` - `V ^^ false => V`"
+  },
+  {
+   "name": "trivialshift",
+   "class": "RuleTrivialShift",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify trivial shifts: `V << 0 => V, V << #64 => 0`"
+  },
+  {
+   "name": "signshift",
+   "class": "RuleSignShift",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Normalize sign-bit extraction: `V >> 0x1f => (V s>> 0x1f) * -1` A logical shift of the sign-bit gets converted to an arithmetic shift if it is involved in an arithmetic expression or a comparison."
+  },
+  {
+   "name": "testsign",
+   "class": "RuleTestSign",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert sign-bit test to signed comparison: `(V s>> 0x1f) != 0 => V s< 0`"
+  },
+  {
+   "name": "identityel",
+   "class": "RuleIdentityEl",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse operations using identity element: `V + 0 => V` Similarly: - `V ^ 0 => V` - `V | 0 => V` - `V || 0 => V` - `V ^^ 0 => V` - `V * 1 => V`"
+  },
+  {
+   "name": "ormask",
+   "class": "RuleOrMask",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_OR with full mask: `V = W | 0xffff => V = W`"
+  },
+  {
+   "name": "andmask",
+   "class": "RuleAndMask",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse unnecessary INT_AND"
+  },
+  {
+   "name": "orconsume",
+   "class": "RuleOrConsume",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simply OR with unconsumed input: `V = A | B => V = B if nzm(A) & consume(V) == 0"
+  },
+  {
+   "name": "orcollapse",
+   "class": "RuleOrCollapse",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse unnecessary INT_OR Replace V | c with c, if any bit not set in c, is also not set in V i.e. NZM(V) | c == c"
+  },
+  {
+   "name": "andorlump",
+   "class": "RuleAndOrLump",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse constants in logical expressions: `(V & c) & d => V & (c & d)`"
+  },
+  {
+   "name": "shiftbitops",
+   "class": "RuleShiftBitops",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Shifting away all non-zero bits of one-side of a logical/arithmetic op `( V & 0xf000 ) << 4 => #0 << 4` `( V + 0xf000 ) << 4 => V << 4`"
+  },
+  {
+   "name": "rightshiftand",
+   "class": "RuleRightShiftAnd",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_RIGHT and INT_SRIGHT ops where an INT_AND mask becomes unnecessary - `( V & 0xf000 ) >> 24 => V >> 24` - `( V & 0xf000 ) s>> 24 => V s>> 24`"
+  },
+  {
+   "name": "notdistribute",
+   "class": "RuleNotDistribute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Distribute BOOL_NEGATE: `!(V && W) => !V || !W`"
+  },
+  {
+   "name": "highorderand",
+   "class": "RuleHighOrderAnd",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_AND when applied to aligned INT_ADD: `(V + c) & 0xfff0 => V + (c & 0xfff0)` If V and W are aligned to a mask, then `((V + c) + W) & 0xfff0 => (V + (c & 0xfff0)) + W`"
+  },
+  {
+   "name": "anddistribute",
+   "class": "RuleAndDistribute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Distribute INT_AND through INT_OR if result is simpler"
+  },
+  {
+   "name": "andcommute",
+   "class": "RuleAndCommute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Commute INT_AND with INT_LEFT and INT_RIGHT: `(V << W) & d => (V & (W >> c)) << c` This makes sense to do if W is constant and there is no other use of (V << W) If W is not constant, it only makes sense if the INT_AND is likely to cancel with a specific INT_OR or PIECE"
+  },
+  {
+   "name": "andpiece",
+   "class": "RuleAndPiece",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert PIECE to INT_ZEXT where appropriate: `V & concat(W,X) => zext(X)` Conversion to INT_ZEXT works if we know the upper part of the result is zero. Similarly if the lower part is zero: `V & concat(W,X) => V & concat(#0,X)`"
+  },
+  {
+   "name": "andzext",
+   "class": "RuleAndZext",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_AND to INT_ZEXT where appropriate: `sext(X) & 0xffff => zext(X)` Similarly `concat(Y,X) & 0xffff => zext(X)`"
+  },
+  {
+   "name": "andcompare",
+   "class": "RuleAndCompare",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_ZEXT and SUBPIECE in masked comparison: `zext(V) & c == 0 => V & (c & mask) == 0` Similarly: `sub(V,c) & d == 0 => V & (d & mask) == 0`"
+  },
+  {
+   "name": "doublesub",
+   "class": "RuleDoubleSub",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify chained SUBPIECE: `sub( sub(V,c), d) => sub(V, c+d)`"
+  },
+  {
+   "name": "doubleshift",
+   "class": "RuleDoubleShift",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify chained shifts INT_LEFT and INT_RIGHT INT_MULT is considered a shift if it multiplies by a constant power of 2. The shifts can combine or cancel. Combined shifts may zero out result. - `(V << c) << d => V << (c+d)` - `(V << c) >> c => V & 0xff` - `(V << c) >> d => (V & 0xffff) << (c - d)`"
+  },
+  {
+   "name": "doublearithshift",
+   "class": "RuleDoubleArithShift",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify two sequential INT_SRIGHT: `(x s>> c) s>> d => x s>> saturate(c + d)` Division optimization in particular can produce a sequence of signed right shifts. The shift amounts add up to the point where the sign bit has saturated the entire result."
+  },
+  {
+   "name": "concatshift",
+   "class": "RuleConcatShift",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_RIGHT canceling PIECE: `concat(V,W) >> c => zext(V)` Right shifts (signed and unsigned) can throw away the least significant part of a concatentation. The result is a (sign or zero) extension of the most significant part. Depending on the original shift amount, the extension may still need to be shifted."
+  },
+  {
+   "name": "leftright",
+   "class": "RuleLeftRight",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Transform canceling INT_RIGHT or INT_SRIGHT of INT_LEFT This works for both signed and unsigned right shifts. The shift amount must be a multiple of 8. `(V << c) s>> c => sext( sub(V, #0) )`"
+  },
+  {
+   "name": "shiftcompare",
+   "class": "RuleShiftCompare",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Transform shifts in comparisons: `V >> c == d => V == (d << c)` Similarly: `V << c == d => V & mask == (d >> c)` The rule works on both INT_EQUAL and INT_NOTEQUAL."
+  },
+  {
+   "name": "shift2mult",
+   "class": "RuleShift2Mult",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_LEFT to INT_MULT: `V << 2 => V * 4` This only applies if the result is involved in an arithmetic expression."
+  },
+  {
+   "name": "shiftpiece",
+   "class": "RuleShiftPiece",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert \"shift and add\" to PIECE: (zext(V) << 16) + zext(W) => concat(V,W) The add operation can be INT_ADD, INT_OR, or INT_XOR. If the extension size is bigger than the concatenation size, the concatenation can be zero extended. This also supports other special forms where a value gets concatenated with its own sign extension bits. - `(zext(V s>> 0x1f) << 0x20) + zext(V) => sext(V)` - `(zext(W s>> 0x1f) << 0x20) + X => sext(W) where W = sub(X,0)`"
+  },
+  {
+   "name": "multicollapse",
+   "class": "RuleMultiCollapse",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse MULTIEQUAL whose inputs all trace to the same value"
+  },
+  {
+   "name": "aliasupdate",
+   "class": "RuleAliasUpdate",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse INDIRECTs when there is no longer a possible alias of its output"
+  },
+  {
+   "name": "2comp2mult",
+   "class": "Rule2Comp2Mult",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Eliminate INT_2COMP: `-V => V * -1`"
+  },
+  {
+   "name": "sub2add",
+   "class": "RuleSub2Add",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Eliminate INT_SUB: `V - W => V + W * -1`"
+  },
+  {
+   "name": "carryelim",
+   "class": "RuleCarryElim",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Transform INT_CARRY using a constant: `carry(V,c) => -c <= V` There is a special case when the constant is zero: - `carry(V,0) => false`"
+  },
+  {
+   "name": "bxor2notequal",
+   "class": "RuleBxor2NotEqual",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Eliminate BOOL_XOR: `V ^^ W => V != W`"
+  },
+  {
+   "name": "less2zero",
+   "class": "RuleLess2Zero",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_LESS applied to extremal constants Forms include: - `0 < V => 0 != V` - `V < 0 => false` - `ffff < V => false` - `V < ffff` => V != ffff`"
+  },
+  {
+   "name": "lessequal2zero",
+   "class": "RuleLessEqual2Zero",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_LESSEQUAL applied to extremal constants Forms include: - `0 <= V => true` - `V <= 0 => V == 0` - `ffff <= V => ffff == V` - `V <= ffff` => true`"
+  },
+  {
+   "name": "sless2zero",
+   "class": "RuleSLess2Zero",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_SLESS applied to 0 or -1 Forms include: - `-1 s< SUB(V,hi) => -1 s< V` - `SUB(V,hi) s< 0 => V s< 0` - `-1 s< ~V => V s< 0` - `~V s< 0 => -1 s< V` - `(V & 0xf000) s< 0 => V s< 0` - `-1 s< (V & 0xf000) => -1 s< V - `CONCAT(V,W) s< 0 => V s< 0` - `-1 s< CONCAT(V,W) => -1 s> V` - `-1 s< (bool << #8*sz-1) => !bool` Note that `0 s< -X => X s< 0` is not valid if X is maximally negative. There is a second set of forms where one side of the comparison is built out of a high and low piece, where the high piece determines the sign bit: - `-1 s< (hi + lo) => -1 s< hi` - `(hi + lo) s< 0 => hi s< 0`"
+  },
+  {
+   "name": "equal2zero",
+   "class": "RuleEqual2Zero",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_EQUAL applied to 0: `0 == V + W * -1 => V == W or 0 == V + c => V == -c` The Rule also applies to INT_NOTEQUAL comparisons."
+  },
+  {
+   "name": "equal2constant",
+   "class": "RuleEqual2Constant",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_EQUAL applied to arithmetic expressions Forms include: - `V * -1 == c => V == -c` - `V + c == d => V == (d-c)` - `~V == c => V == ~c`"
+  },
+  {
+   "name": "threewaycomp",
+   "class": "RuleThreeWayCompare",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify expressions involving three-way comparisons A three-way comparison is the expression - `X = zext( V < W ) + ZEXT( V <= W ) - 1` in some permutation This gives the result (-1, 0, or 1) depending on whether V is less-than, equal, or greater-than W. This Rule looks for secondary comparisons of the three-way, such as - `X < 1` which simplifies to - `V <= W`"
+  },
+  {
+   "name": "xorcollapse",
+   "class": "RuleXorCollapse",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Eliminate INT_XOR in comparisons: `(V ^ W) == 0 => V == W` The comparison can be INT_EQUAL or INT_NOTEQUAL. This also supports the form: - `(V ^ c) == d => V == (c^d)`"
+  },
+  {
+   "name": "addmultcollapse",
+   "class": "RuleAddMultCollapse",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse constants in an additive or multiplicative expression Forms include: - `((V + c) + d) => V + (c+d)` - `((V * c) * d) => V * (c*d)` - `((V + (W + c)) + d) => (W + (c+d)) + V`"
+  },
+  {
+   "name": "collapseconstants",
+   "class": "RuleCollapseConstants",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse constant expressions"
+  },
+  {
+   "name": "transformcpool",
+   "class": "RuleTransformCpool",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Transform CPOOLREF operations by looking up the value in the constant pool If a reference into the constant pool is a constant, convert the CPOOLREF to a COPY of the constant. Otherwise just append the type id of the reference to the top."
+  },
+  {
+   "name": "propagatecopy",
+   "class": "RulePropagateCopy",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Propagate the input of a COPY to all the places that read the output"
+  },
+  {
+   "name": "zexteliminate",
+   "class": "RuleZextEliminate",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Eliminate INT_ZEXT in comparisons: `zext(V) == c => V == c` The constant Varnode changes size and must not lose any non-zero bits. Handle other variants with INT_NOTEQUAL, INT_LESS, and INT_LESSEQUAL - `zext(V) != c => V != c` - `zext(V) < c => V < c` - `zext(V) <= c => V <= c`"
+  },
+  {
+   "name": "slesstoless",
+   "class": "RuleSlessToLess",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_SLESS to INT_LESS when comparing positive values This also works converting INT_SLESSEQUAL to INT_LESSEQUAL. We use the non-zero mask to verify the sign bit is zero."
+  },
+  {
+   "name": "zextsless",
+   "class": "RuleZextSless",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Transform INT_ZEXT and INT_SLESS: `zext(V) s< c => V < c`"
+  },
+  {
+   "name": "bitundistribute",
+   "class": "RuleBitUndistribute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Undo distributed operations through INT_AND, INT_OR, and INT_XOR - `zext(V) & zext(W) => zext( V & W )` - `(V >> X) | (W >> X) => (V | W) >> X` Works with INT_ZEXT, INT_SEXT, INT_LEFT, INT_RIGHT, and INT_SRIGHT."
+  },
+  {
+   "name": "booleanundistribute",
+   "class": "RuleBooleanUndistribute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Undo distributed BOOL_AND through INT_NOTEQUAL - `A && B != A && C => A && (B != C)` - `A || B == A || C => A || (B == C)` - `A && B == A && C => !A || (B == C)`"
+  },
+  {
+   "name": "booleandedup",
+   "class": "RuleBooleanDedup",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Remove duplicate clauses in boolean expressions - `(A && B) || (A && C) => A && (B || C)` - `(A || B) && (A || C) => A || (B && C)` - `(A || B) || (!A && C) => A || (B || C)` - `(A && B) && (A && C) => A && (B && C)` - `(A || B) || (A || C) => A || (B || C)`"
+  },
+  {
+   "name": "boolzext",
+   "class": "RuleBoolZext",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify boolean expressions of the form zext(V) * -1 - `(zext(V) * -1) + 1 => zext( !V )` - `(zext(V) * -1) == -1 => V == true` - `(zext(V) * -1) != -1 => V != true` - `(zext(V) * -1) & (zext(W) * -1) => zext(V && W) * -1` - `(zext(V) * -1) | (zext(W) * -1) => zext(V || W) * -1`"
+  },
+  {
+   "name": "booleannegate",
+   "class": "RuleBooleanNegate",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify comparisons with boolean values: `V == false => !V, V == true => V` Works with both INT_EQUAL and INT_NOTEQUAL. Both sides of the comparison must be boolean values."
+  },
+  {
+   "name": "logic2bool",
+   "class": "RuleLogic2Bool",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert logical to boolean operations: `V & W => V && W, V | W => V || W` Verify that the inputs to the logical operator are booleans, then convert INT_AND to BOOL_AND, INT_OR to BOOL_OR etc."
+  },
+  {
+   "name": "subextcomm",
+   "class": "RuleSubExtComm",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Commute SUBPIECE and INT_ZEXT: `sub(zext(V),c) => zext(sub(V,c))` This is in keeping with the philosophy to push SUBPIECE back earlier in the expression. The original SUBPIECE is changed into the INT_ZEXT, but the original INT_ZEXT is not changed, a new SUBPIECE is created. There are corner cases, if the SUBPIECE doesn't hit extended bits or is ultimately unnecessary. - `sub(zext(V),c) => sub(V,C)` - `sub(zext(V),0) => zext(V)` This rule also works with INT_SEXT."
+  },
+  {
+   "name": "subcommute",
+   "class": "RuleSubCommute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Commute SUBPIECE operations with earlier operations where possible A SUBPIECE conmmutes with long and short forms of many operations. We try to push SUBPIECE earlier in the expression trees (preferring short versions of ops over long) in the hopes that the SUBPIECE will run into a constant, a INT_SEXT, or a INT_ZEXT, canceling out"
+  },
+  {
+   "name": "concatcommute",
+   "class": "RuleConcatCommute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Commute PIECE with INT_AND, INT_OR, and INT_XOR This supports forms: - `concat( V & c, W) => concat(V,W) & (c<<16 | 0xffff)` - `concat( V, W | c) => concat(V,W) | c`"
+  },
+  {
+   "name": "concatzext",
+   "class": "RuleConcatZext",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Commute PIECE with INT_ZEXT: `concat(zext(V),W) => zext(concat(V,W))`"
+  },
+  {
+   "name": "zextcommute",
+   "class": "RuleZextCommute",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Commute INT_ZEXT with INT_RIGHT: `zext(V) >> W => zext(V >> W)`"
+  },
+  {
+   "name": "zextshiftzext",
+   "class": "RuleZextShiftZext",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify multiple INT_ZEXT operations: `zext( zext(V) << c ) => zext(V) << c`"
+  },
+  {
+   "name": "shiftand",
+   "class": "RuleShiftAnd",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Eliminate any INT_AND when the bits it zeroes out are discarded by a shift This also allows for bits that aren't discarded but are already zero."
+  },
+  {
+   "name": "concatzero",
+   "class": "RuleConcatZero",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify concatenation with zero: `concat(V,0) => zext(V) << c`"
+  },
+  {
+   "name": "concatleftshift",
+   "class": "RuleConcatLeftShift",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify concatenation of extended value: `concat(V, zext(W) << c) => concat( concat(V,W), 0)`"
+  },
+  {
+   "name": "subzext",
+   "class": "RuleSubZext",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_ZEXT applied to SUBPIECE expressions This performs: - `zext( sub( V, 0) ) => V & mask` - `zext( sub( V, c) => (V >> c*8) & mask` - `zext( sub( V, c) >> d ) => (V >> (c*8+d)) & mask`"
+  },
+  {
+   "name": "subcancel",
+   "class": "RuleSubCancel",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify composition of SUBPIECE with INT_ZEXT, INT_SEXT, and INT_AND The SUBPIECE may partially or wholly cancel out the extension or INT_AND: - `sub(zext(V),0) => zext(V)` - `sub(zext(V),0) => V` - `sub(zext(V),0) => sub(V)` - `sub(V & 0xffff, 0) => sub(V)` This also supports the corner case: - `sub(zext(V),c) => 0 when c is big enough`"
+  },
+  {
+   "name": "shiftsub",
+   "class": "RuleShiftSub",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify SUBPIECE applied to INT_LEFT: `sub( V << 8*k, c) => sub(V,c-k)`"
+  },
+  {
+   "name": "humptydumpty",
+   "class": "RuleHumptyDumpty",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify break and rejoin: `concat( sub(V,c), sub(V,0) ) => V` There is also the variation: - `concat( sub(V,c), sub(V,d) ) => sub(V,d)`"
+  },
+  {
+   "name": "dumptyhump",
+   "class": "RuleDumptyHump",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify join and break apart: `sub( concat(V,W), c) => sub(W,c)` Depending on c, there are other variants: - `sub( concat(V,W), 0) => W` - `sub( concat(V,W), c) => V` - `sub( concat(V,W), c) => sub(V,c)`"
+  },
+  {
+   "name": "humptyor",
+   "class": "RuleHumptyOr",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify masked pieces INT_ORed together: `(V & ff00) | (V & 00ff) => V` This supports the more general form: - `(V & W) | (V & X) => V & (W|X)`"
+  },
+  {
+   "name": "negateidentity",
+   "class": "RuleNegateIdentity",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Apply INT_NEGATE identities: `V & ~V => #0, V | ~V -> #-1`"
+  },
+  {
+   "name": "subnormal",
+   "class": "RuleSubNormal",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Pull-back SUBPIECE through INT_RIGHT and INT_SRIGHT The form looks like: - `sub( V>>n ,c ) => sub( V, c+k/8 ) >> (n-k) where k = (n/8)*8` or - `sub( V>>n, c ) => ext( sub( V, c+k/8 ) ) if n is big`"
+  },
+  {
+   "name": "positivediv",
+   "class": "RulePositiveDiv",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Signed division of positive values is unsigned division If the sign bit of both the numerator and denominator of a signed division (or remainder) are zero, then convert to the unsigned form of the operation."
+  },
+  {
+   "name": "divtermadd",
+   "class": "RuleDivTermAdd",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify expressions associated with optimized division expressions The form looks like: - `sub(ext(V)*c,b)>>d + V -> sub( (ext(V)*(c+2^n))>>n,0)` where n = d + b*8, and the left-shift signedness (if it exists) matches the extension signedness."
+  },
+  {
+   "name": "divtermadd2",
+   "class": "RuleDivTermAdd2",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify another expression associated with optimized division With `W = sub( zext(V)*c, d)` the rule is: - `W+((V-W)>>1) => `sub( (zext(V)*(c+2^n))>>(n+1), 0)` where n = d*8. All extensions and right-shifts must be unsigned n must be equal to the size of SUBPIECE's truncation."
+  },
+  {
+   "name": "divopt",
+   "class": "RuleDivOpt",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_MULT and shift forms into INT_DIV or INT_SDIV The unsigned and signed variants are: - `sub( (zext(V)*c), d) >> e => V / (2^n/(c-1)) where n = d*8 + e` - `sub( (sext(V)*c), d) s>> e => V s/ (2^n/(c-1)) where n = d*8 + e`"
+  },
+  {
+   "name": "signform",
+   "class": "RuleSignForm",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Normalize sign extraction: `sub(sext(V),c) => V s>> 31`"
+  },
+  {
+   "name": "signform2",
+   "class": "RuleSignForm2",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Normalize sign extraction: `sub(sext(V) * small,c) s>> 31 => V s>> 31` V and small must be small enough so that there is no overflow in the INT_MULT. The SUBPIECE must be extracting the high part of the INT_MULT."
+  },
+  {
+   "name": "signdiv2",
+   "class": "RuleSignDiv2",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_SRIGHT form into INT_SDIV: `(V + -1*(V s>> 31)) s>> 1 => V s/ 2`"
+  },
+  {
+   "name": "divchain",
+   "class": "RuleDivChain",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse two consecutive divisions: `(x / c1) / c2 => x / (c1*c2)`"
+  },
+  {
+   "name": "signnearmult",
+   "class": "RuleSignNearMult",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify division form: `(V + (V s>> 0x1f)>>(32-n)) & (-1<<n) => (V s/ 2^n) * 2^n`"
+  },
+  {
+   "name": "modopt",
+   "class": "RuleModOpt",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify expressions that optimize INT_REM and INT_SREM"
+  },
+  {
+   "name": "signmod2nopt",
+   "class": "RuleSignMod2nOpt",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_SREM forms: `(V + (sign >> (64-n)) & (2^n-1)) - (sign >> (64-n) => V s% 2^n` Note: `sign = V s>> 63` The INT_AND may be performed on a truncated result and then reextended."
+  },
+  {
+   "name": "signmod2nopt2",
+   "class": "RuleSignMod2nOpt2",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_SREM form: `V - (Vadj & ~(2^n-1)) => V s% 2^n` Note: `Vadj = (V<0) ? V + 2^n-1 : V`"
+  },
+  {
+   "name": "signmod2opt",
+   "class": "RuleSignMod2Opt",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert INT_SREM form: `(V - sign)&1 + sign => V s% 2` Note: `sign = V s>> 63` The INT_AND may be performed on a truncated result and then reextended. This is a specialized form of RuleSignMod2nOpt."
+  },
+  {
+   "name": "switchsingle",
+   "class": "RuleSwitchSingle",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert BRANCHIND with only one computed destination to a BRANCH"
+  },
+  {
+   "name": "condnegate",
+   "class": "RuleCondNegate",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Flip conditions to match structuring cues Structuring control-flow introduces a preferred meaning to individual branch directions as true or false, but this may conflict with the natural meaning of the boolean calculation feeding into a CBRANCH. This Rule introduces a BOOL_NEGATE op as necessary to get the meanings to align."
+  },
+  {
+   "name": "boolnegate",
+   "class": "RuleBoolNegate",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Apply a set of identities involving BOOL_NEGATE The identities include: - `!!V => V` - `!(V == W) => V != W` - `!(V < W) => W <= V` - `!(V <= W) => W < V` - `!(V != W) => V == W` This supports signed and floating-point variants as well"
+  },
+  {
+   "name": "lessequal",
+   "class": "RuleLessEqual",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify 'less than or equal': `V < W || V == W => V <= W` Similarly: `V < W || V != W => V != W` Handle INT_SLESS variants as well."
+  },
+  {
+   "name": "lessnotequal",
+   "class": "RuleLessNotEqual",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_LESSEQUAL && INT_NOTEQUAL: `V <= W && V != W => V < W` Handle INT_SLESSEQUAL variant."
+  },
+  {
+   "name": "lessone",
+   "class": "RuleLessOne",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Transform INT_LESS of 0 or 1: `V < 1 => V == 0, V <= 0 => V == 0`"
+  },
+  {
+   "name": "rangemeld",
+   "class": "RuleRangeMeld",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Merge range conditions of the form: `V s< c, c s< V, V == c, V != c` Look for combinations of these forms based on BOOL_AND and BOOL_OR, such as \\<range1>&&\\<range2> OR \\<range1>||\\<range2> Try to union or intersect the ranges to produce a more concise expression."
+  },
+  {
+   "name": "floatrange",
+   "class": "RuleFloatRange",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Merge range conditions of the form: `V f< c, c f< V, V f== c` etc. Convert `(V f< W)||(V f== W) => V f<= W` (and similar variants)"
+  },
+  {
+   "name": "piece2zext",
+   "class": "RulePiece2Zext",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Concatenation with 0 becomes an extension: `V = concat(#0,W) => V = zext(W)`"
+  },
+  {
+   "name": "piece2sext",
+   "class": "RulePiece2Sext",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Concatenation with sign bits becomes an extension: `concat( V s>> #0x1f , V) => sext(V)`"
+  },
+  {
+   "name": "popcountboolxor",
+   "class": "RulePopcountBoolXor",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify boolean expressions that are combined through POPCOUNT Expressions involving boolean values (b1 and b2) are converted, such as: - `popcount((b1 << 6) | (b2 << 2)) & 1 => b1 ^ b2`"
+  },
+  {
+   "name": "xorswap",
+   "class": "RuleXorSwap",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify limited chains of XOR operations `V = (a ^ b) ^ a => V = b` `V = a ^ (b ^ a) => V = b`"
+  },
+  {
+   "name": "lzcountshiftbool",
+   "class": "RuleLzcountShiftBool",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify equality checks that use lzcount: `lzcount(X) >> c => X == 0` if X is 2^c bits wide Some compilers check if a value is equal to zero by checking the most significant bit in lzcount; for instance on a 32-bit system, the result of lzcount on zero would have the 5th bit set. - `lzcount(a ^ 3) >> 5 => a ^ 3 == 0 => a == 3` (by RuleXorCollapse) - `lzcount(a - 3) >> 5 => a - 3 == 0 => a == 3` (by RuleEqual2Zero)"
+  },
+  {
+   "name": "floatsign",
+   "class": "RuleFloatSign",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Convert floating-point sign bit manipulation into FLOAT_ABS or FLOAT_NEG Transform floating-point specific operations -- `x & 0x7fffffff => ABS(f)` -- 'x ^ 0x80000000 => -f` A Varnode is determined to be floating-point by participation in other floating-point operations, not based on the data-type of the Varnode."
+  },
+  {
+   "name": "orcompare",
+   "class": "RuleOrCompare",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_OR in comparisons with 0. `(V | W) == 0` => '(V == 0) && (W == 0)' `(V | W) != 0` => '(V != 0) || (W != 0)'"
+  },
+  {
+   "name": "subvar_and",
+   "class": "RuleSubvarAnd",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Perform SubVariableFlow analysis triggered by INT_AND"
+  },
+  {
+   "name": "subvar_subpiece",
+   "class": "RuleSubvarSubpiece",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Perform SubVariableFlow analysis triggered by SUBPIECE"
+  },
+  {
+   "name": "splitflow",
+   "class": "RuleSplitFlow",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Try to detect and split artificially joined Varnodes Look for SUBPIECE coming from a PIECE that has come through INDIRECTs and/or MULTIEQUAL Then: check if the input to SUBPIECE can be viewed as two independent pieces If so: split the pieces into independent data-flows"
+  },
+  {
+   "name": "ptrflow",
+   "class": "RulePtrFlow",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Mark Varnode and PcodeOp objects that are carrying or operating on pointers This is used on architectures where the data-flow for pointer values needs to be truncated. This marks the places where the truncation needs to happen. Then the SubvariableFlow actions do the actual truncation."
+  },
+  {
+   "name": "subvar_compzero",
+   "class": "RuleSubvarCompZero",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Perform SubvariableFlow analysis triggered by testing of a single bit Given a comparison (INT_EQUAL or INT_NOTEEQUAL_ to a constant, check that input has only 1 bit that can possibly be non-zero and that the constant is testing this. This then triggers the full SubvariableFlow analysis."
+  },
+  {
+   "name": "subvar_shift",
+   "class": "RuleSubvarShift",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Perform SubvariableFlow analysis triggered by INT_RIGHT If the INT_RIGHT input has only 1 bit that can possibly be non-zero and it is getting shifted into the least significant bit position, trigger the full SubvariableFlow analysis."
+  },
+  {
+   "name": "subvar_zext",
+   "class": "RuleSubvarZext",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Perform SubvariableFlow analysis triggered by INT_ZEXT"
+  },
+  {
+   "name": "subvar_sext",
+   "class": "RuleSubvarSext",
+   "group": "subvar",
+   "pool": "oppool1",
+   "doc": "Perform SubvariableFlow analysis triggered by INT_SEXT"
+  },
+  {
+   "name": "negatenegate",
+   "class": "RuleNegateNegate",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify INT_NEGATE chains: `~~V => V`"
+  },
+  {
+   "name": "conditionalmove",
+   "class": "RuleConditionalMove",
+   "group": "conditionalexe",
+   "pool": "oppool1",
+   "doc": "Simplify various conditional move situations The simplest situation is when the code looks like \\code if (boolcond) res0 = 1; else res1 = 0; res = ? res0 : res1 \\endcode which gets simplified to `res = zext(boolcond)` The other major variation looks like \\code if (boolcond) res0 = boolcond; else res1 = differentcond; res = ? res0 : res1 \\endcode which gets simplified to `res = boolcond || differentcond`"
+  },
+  {
+   "name": "orpredicate",
+   "class": "RuleOrPredicate",
+   "group": "conditionalexe",
+   "pool": "oppool1",
+   "doc": "Simplify predication constructions involving the INT_OR operator In this form of predication, two variables are set based on a condition and then ORed together. Both variables may be set to zero, or to some other value, based on the condition and the zero values are such that at least one of the variables is zero. \\code tmp1 = cond ? val1 : 0; tmp2 = cond ? 0 : val2; result = tmp1 | tmp2; \\endcode The RuleOrPredicate simplifies this to \\code if (cond) result = val1; else result = val2; \\endcode or to be precise \\code newtmp = val1 ? val2; // Using a new MULTIEQUAL result = newtmp; \\endcode In an alternate form we have \\code tmp1 = (val2 == 0) ? val1 : 0 result = tmp1 | val2; \\endcode again, one of val1 or val2 must be zero, so this gets replaced with \\code tmp1 = val1 ? val2 result = tmp1 \\endcode"
+  },
+  {
+   "name": "funcptrencoding",
+   "class": "RuleFuncPtrEncoding",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Eliminate ARM/THUMB style masking of the low order bits on function pointers NOTE: The emulation philosophy is that it really isn't eliminated but, the CALLIND operator is now dealing with it. Hence actions like ActionDeindirect that are modeling a CALLIND's behavior need to take this into account."
+  },
+  {
+   "name": "subfloat_convert",
+   "class": "RuleSubfloatConvert",
+   "group": "floatprecision",
+   "pool": "oppool1",
+   "doc": "Perform SubfloatFlow analysis triggered by FLOAT_FLOAT2FLOAT"
+  },
+  {
+   "name": "floatcast",
+   "class": "RuleFloatCast",
+   "group": "floatprecision",
+   "pool": "oppool1",
+   "doc": "Replace (casttosmall)(casttobig)V with identity or with single cast"
+  },
+  {
+   "name": "ignorenan",
+   "class": "RuleIgnoreNan",
+   "group": "floatprecision",
+   "pool": "oppool1",
+   "doc": "Remove certain NaN operations by assuming their result is always false This rule can be configured to remove either all FLOAT_NAN operations or only those that protect floating-point comparisons."
+  },
+  {
+   "name": "unsigned2float",
+   "class": "RuleUnsigned2Float",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Simplify conversion: `T = int2float((X >> 1) | X & #1); T + T => int2float( zext(X) )` Architectures like x86 can use this sequence to simulate an unsigned integer to floating-point conversion, when they don't have the conversion in hardware."
+  },
+  {
+   "name": "int2floatcollapse",
+   "class": "RuleInt2FloatCollapse",
+   "group": "analysis",
+   "pool": "oppool1",
+   "doc": "Collapse equivalent FLOAT_INT2FLOAT computations along converging data-flow paths Look for two code paths with different ways of calculating an unsigned integer to floating-point conversion, one of which is chosen by examining the most significant bit of the integer. The two paths can be collapsed into a single FLOAT_INT2FLOAT operation."
+  },
+  {
+   "name": "ptraddundo",
+   "class": "RulePtraddUndo",
+   "group": "typerecovery",
+   "pool": "oppool1",
+   "doc": "Remove PTRADD operations with mismatched data-type information It is possible for Varnodes to be assigned incorrect types in the middle of simplification. This leads to incorrect PTRADD conversions. Once the correct type is found, the PTRADD must be converted back to an INT_ADD."
+  },
+  {
+   "name": "ptrsubundo",
+   "class": "RulePtrsubUndo",
+   "group": "typerecovery",
+   "pool": "oppool1",
+   "doc": "Remove PTRSUB operations with mismatched data-type information Incorrect data-types may be assigned to Varnodes in the middle of simplification. This causes incorrect PTRSUBs, which are discovered later. This rule converts the PTRSUB back to an INT_ADD when the mistake is discovered."
+  },
+  {
+   "name": "segment",
+   "class": "RuleSegment",
+   "group": "segment",
+   "pool": "oppool1",
+   "doc": "Propagate constants through a SEGMENTOP"
+  },
+  {
+   "name": "piecepathology",
+   "class": "RulePiecePathology",
+   "group": "protorecovery",
+   "pool": "oppool1",
+   "doc": "Search for concatenations with unlikely things to inform return/parameter consumption calculation For that can read/write part of a general purpose register, a small return value can get concatenated with unrelated data when the function writes directly to part of the return register. This searches for a characteristic pathology: \\code retreg = CALL(); ... retreg = CONCAT(SUBPIECE(retreg,#4),smallval); \\endcode"
+  },
+  {
+   "name": "doubleload",
+   "class": "RuleDoubleLoad",
+   "group": "doubleload",
+   "pool": "oppool1",
+   "doc": "Collapse contiguous loads: `x = CONCAT44(*(ptr+4),*ptr) => x = *ptr`"
+  },
+  {
+   "name": "doublestore",
+   "class": "RuleDoubleStore",
+   "group": "doubleprecis",
+   "pool": "oppool1",
+   "doc": "Collapse contiguous stores: `*ptr = SUB(x,0); *(ptr + 4) = SUB(x,4) => *ptr = x`"
+  },
+  {
+   "name": "doublein",
+   "class": "RuleDoubleIn",
+   "group": "doubleprecis",
+   "pool": "oppool1",
+   "doc": "Simply a double precision operation, pushing down one level, starting from a marked double precision input. This rule starts by trying to find a pair of Varnodes that are SUBPIECE from a whole, are marked as double precision, and that are then used in some double precision operation. The various operation forms are overlayed on the data-flow until a matching one is found. The pieces of the double precision operation are then transformed into a single logical operation on the whole."
+  },
+  {
+   "name": "doubleout",
+   "class": "RuleDoubleOut",
+   "group": "doubleprecis",
+   "pool": "oppool1",
+   "doc": "Simplify a double precision operation, pulling back one level, starting from inputs to a PIECE operation"
+  },
+  {
+   "name": "pushptr",
+   "class": "RulePushPtr",
+   "group": "typerecovery",
+   "pool": "oppool2",
+   "doc": "Push a Varnode with known pointer data-type to the bottom of its additive expression This is part of the normalizing process for pointer expressions. The pointer should be added last onto the expression calculating the offset into its data-type."
+  },
+  {
+   "name": "structoffset0",
+   "class": "RuleStructOffset0",
+   "group": "typerecovery",
+   "pool": "oppool2",
+   "doc": "Convert a LOAD or STORE to the first element of a structure to a PTRSUB. Data-type propagation may indicate we have a pointer to a structure, but we really need a pointer to the first element of the structure. We can tell this is happening if we load or store too little data from the pointer, interpreting it as a pointer to the structure. This Rule then applies a PTRSUB(,0) to the pointer to drill down to the first component."
+  },
+  {
+   "name": "ptrarith",
+   "class": "RulePtrArith",
+   "group": "typerecovery",
+   "pool": "oppool2",
+   "doc": "Transform pointer arithmetic Rule for converting integer arithmetic to pointer arithmetic. A string of INT_ADDs is converted into PTRADDs and PTRSUBs. Basic algorithm: Starting with a varnode of known pointer type (with known size): - Generate list of terms added to pointer - Find all terms that are multiples of pointer size - Find all terms that are smaller than pointer size - Find sum of constants smaller than pointer size - Multiples get converted to PTRADD - Constant gets converted to nearest subfield offset - Everything else is just added back on We need to be wary of most things being in the units of the space being pointed at. Type calculations are always in bytes so we need to convert between space units and bytes."
+  },
+  {
+   "name": "loadvarnode",
+   "class": "RuleLoadVarnode",
+   "group": "stackvars",
+   "pool": "oppool2",
+   "doc": "Convert LOAD operations using a constant offset to COPY The pointer can either be a constant offset into the LOAD's specified address space, or it can be a spacebase register plus an offset, in which case it points into the spacebase register's address space."
+  },
+  {
+   "name": "storevarnode",
+   "class": "RuleStoreVarnode",
+   "group": "stackvars",
+   "pool": "oppool2",
+   "doc": "Convert STORE operations using a constant offset to COPY The pointer can either be a constant offset into the STORE's specified address space, or it can be a spacebase register plus an offset, in which case it points into the spacebase register's address space."
+  },
+  {
+   "name": "multnegone",
+   "class": "RuleMultNegOne",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Cleanup: Convert INT_2COMP from INT_MULT: `V * -1 => -V`"
+  },
+  {
+   "name": "addunsigned",
+   "class": "RuleAddUnsigned",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Cleanup: Convert INT_ADD of constants to INT_SUB: `V + 0xff... => V - 0x00...`"
+  },
+  {
+   "name": "2comp2sub",
+   "class": "Rule2Comp2Sub",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Cleanup: Convert INT_ADD back to INT_SUB: `V + -W ==> V - W`"
+  },
+  {
+   "name": "dumptyhumplate",
+   "class": "RuleDumptyHumpLate",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Simplify join and break apart based on data-types Simplify expressions like: - `sub( concat(V,W), 0) => W` - `sub( concat(V,W), c) => V` - `sub( sub(V, c), d) => SUB(V,#c+#d)` preserving the data-types and removing the SUBPIECE and PIECE operations that are discarded."
+  },
+  {
+   "name": "subright",
+   "class": "RuleSubRight",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Cleanup: Convert truncation to cast: `sub(V,c) => sub(V>>c*8,0)` Before attempting the transform, check if the SUBPIECE is really extracting a field from a structure. If so, mark the op as requiring special printing and return. If the lone descendant of the SUBPIECE is a INT_RIGHT or INT_SRIGHT, we lump that into the shift as well."
+  },
+  {
+   "name": "floatsigncleanup",
+   "class": "RuleFloatSignCleanup",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Convert floating-point sign bit manipulation into FLOAT_ABS or FLOAT_NEG A Varnode is determined to be floating-point by examining its data-type."
+  },
+  {
+   "name": "expandload",
+   "class": "RuleExpandLoad",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Convert LOAD size to match pointer data-type Change LOAD output to a larger size if used for INT_AND comparisons or if a truncation is natural"
+  },
+  {
+   "name": "ptrsubcharconstant",
+   "class": "RulePtrsubCharConstant",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Cleanup: Set-up to print string constants If a SUBPIECE refers to a global symbol, the output of the SUBPIECE is a (char *), and the address is read-only, then get rid of the SUBPIECE in favor of printing a constant string."
+  },
+  {
+   "name": "extensionpush",
+   "class": "RuleExtensionPush",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Duplicate CPUI_INT_ZEXT and CPUI_INT_SEXT operations if the result is used in multiple pointer calculations By making the extension operation part of each pointer calculation (where it is usually an implied cast), we can frequently eliminate an explicit variable that would just hold the extension."
+  },
+  {
+   "name": "piecestructure",
+   "class": "RulePieceStructure",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Concatenating structure pieces gets printed as explicit write statements Set properties so that a CONCAT expression like `v = CONCAT(CONCAT(v1,v2),CONCAT(v3,v4))` gets rendered as a sequence of separate write statements. `v.field1 = v1; v.field2 = v2; v.field3 = v3; v.field4 = v4;`"
+  },
+  {
+   "name": "andstructure",
+   "class": "RuleAndStructure",
+   "group": "cleanup",
+   "pool": "cleanup",
+   "doc": "Convert `and(x,#mask) => zext(sub(x,#c)` when the mask corresponds to a field access"
+  },
+  {
+   "name": "splitcopy",
+   "class": "RuleSplitCopy",
+   "group": "splitcopy",
+   "pool": "cleanup",
+   "doc": "Split COPY ops based on TypePartialStruct If more than one logical component of a structure or array is copied at once, rewrite the COPY operator as multiple COPYs."
+  },
+  {
+   "name": "splitload",
+   "class": "RuleSplitLoad",
+   "group": "splitpointer",
+   "pool": "cleanup",
+   "doc": "Split LOAD ops based on TypePartialStruct If more than one logical component of a structure or array is loaded at once, rewrite the LOAD operator as multiple LOADs."
+  },
+  {
+   "name": "splitstore",
+   "class": "RuleSplitStore",
+   "group": "splitpointer",
+   "pool": "cleanup",
+   "doc": "Split STORE ops based on TypePartialStruct If more than one logical component of a structure or array is stored at once, rewrite the STORE operator as multiple STOREs."
+  },
+  {
+   "name": "stringcopy",
+   "class": "RuleStringCopy",
+   "group": "constsequence",
+   "pool": "cleanup",
+   "doc": "Replace a sequence of COPY ops moving single characters with a CALLOTHER copying a whole string Given a root COPY of a constant character, search for other COPYs in the same basic block that form a sequence of characters that can be interpreted as a single string. Replace the sequence of COPYs with a single memcpy or wcsncpy user-op."
+  },
+  {
+   "name": "stringstore",
+   "class": "RuleStringStore",
+   "group": "constsequence",
+   "pool": "cleanup",
+   "doc": "Replace a sequence of STORE ops moving single characters with a CALLOTHER copying a whole string Given a root STORE of a constant character, search for other STOREs in the same basic block off of the same base pointer that form a sequence a sequence that can be interpreted as a single string. Replace the STOREs with a single strncpy or wcsncpy user-op."
+  },
+  {
+   "name": "bitfield_store",
+   "class": "RuleBitFieldStore",
+   "group": "bitfields",
+   "pool": "cleanup",
+   "doc": "Collapse bitfield insertion ending in a CPUI_STORE"
+  },
+  {
+   "name": "bitfield_out",
+   "class": "RuleBitFieldOut",
+   "group": "bitfields",
+   "pool": "cleanup",
+   "doc": "Collapse bitfield insertion ending in a write to a mapped Varnode"
+  },
+  {
+   "name": "bitfield_load",
+   "class": "RuleBitFieldLoad",
+   "group": "bitfields",
+   "pool": "cleanup",
+   "doc": "Collapse bitfield pulls starting with a CPUI_LOAD"
+  },
+  {
+   "name": "bitfield_in",
+   "class": "RuleBitFieldIn",
+   "group": "bitfields",
+   "pool": "cleanup",
+   "doc": "Collapse bitfield pulls starting with mapped Varnodes"
+  },
+  {
+   "name": "pull_absorb",
+   "class": "RulePullAbsorb",
+   "group": "bitfields",
+   "pool": "cleanup",
+   "doc": "Simplify expressions explicitly using ZPULL and SPULL p-code ops"
+  },
+  {
+   "name": "insert_absorb",
+   "class": "RuleInsertAbsorb",
+   "group": "bitfields",
+   "pool": "cleanup",
+   "doc": "Simplify expressions explicitly using the INSERT p-code op"
+  }
+ ],
+ "actions": [
+  {
+   "name": "start",
+   "class": "ActionStart",
+   "group": "base",
+   "doc": "Gather raw p-code for a function."
+  },
+  {
+   "name": "constbase",
+   "class": "ActionConstbase",
+   "group": "base",
+   "doc": "Search for input Varnodes that have been officially provided constant values. This class injects p-code at the beginning of the function if there is an official uponentry injection specified for the prototype model or if there are tracked registers for which the user has provided a constant value for."
+  },
+  {
+   "name": "normalizesetup",
+   "class": "ActionNormalizeSetup",
+   "group": "normalanalysis",
+   "doc": "Prepare function prototypes for \"normalize\" simplification. The \"normalize\" simplification style has the fundamental requirement that the input parameter types must not be locked, as locking can cause changes in the data-flow that \"normalize\" is trying to normalize, because: 1) The decompiler views locking as useful aliasing information 2) Locking forces varnodes to exist up-front, which can affect subflow analysis 3) ... probably other differences This action removes any input symbols on the function, locked or otherwise, Similarly there should be no lock on the output and no lock on the prototype model"
+  },
+  {
+   "name": "defaultparams",
+   "class": "ActionDefaultParams",
+   "group": "base",
+   "doc": "Find a prototype for each sub-function This loads prototype information, if it exists for each sub-function. If no explicit prototype exists, a default is selected. If the prototype model specifies uponreturn injection, the p-code is injected at this time."
+  },
+  {
+   "name": "extrapopsetup",
+   "class": "ActionExtraPopSetup",
+   "group": "base",
+   "doc": "Define formal link between stack-pointer values before and after sub-function calls. Change to the stack-pointer across a sub-function is called extrapop. This class makes sure there is p-code relationship between the Varnode coming into a sub-function and the Varnode coming out. If the extrapop is known, the p-code will be a CPUI_COPY or CPUI_ADD. If it is unknown, a CPUI_INDIRECT will be inserted that gets filled in by ActionStackPtrFlow."
+  },
+  {
+   "name": "prototypetypes",
+   "class": "ActionPrototypeTypes",
+   "group": "protorecovery",
+   "doc": "Lay down locked input and output data-type information. Build forced input/output Varnodes and extend them as appropriate. Set types on output forced Varnodes (input types are set automatically by the database). Initialize output recovery process."
+  },
+  {
+   "name": "funclink",
+   "class": "ActionFuncLink",
+   "group": "protorecovery",
+   "doc": "Prepare for data-flow analysis of function parameters If exact prototypes are known for sub-functions, insert the appropriate Varnodes to match the parameters. If not known, prepare the sub-function for the parameter recovery process."
+  },
+  {
+   "name": "funclink_outonly",
+   "class": "ActionFuncLinkOutOnly",
+   "group": "noproto",
+   "doc": "Prepare for data-flow analysis of function parameters, when recovery isn't required. If the \"protorecovery\" action group is not enabled, this Action probably should be. It sets up only the potential sub-function outputs (not the inputs) otherwise local uses of the output registers may be incorrectly heritaged, screwing up the local analysis (i.e. for jump-tables) even though we don't care about the function inputs."
+  },
+  {
+   "name": "unreachable",
+   "class": "ActionUnreachable",
+   "group": "base",
+   "doc": "Remove unreachable blocks"
+  },
+  {
+   "name": "varnodeprops",
+   "class": "ActionVarnodeProps",
+   "group": "base",
+   "doc": "Transform based on Varnode properties, such as read-only and volatile This performs various transforms that are based on Varnode properties. - Read-only Varnodes are converted to the underlying constant - Volatile Varnodes are converted read/write functions - Varnodes whose values are not consumed are replaced with constant 0 Varnodes"
+  },
+  {
+   "name": "heritage",
+   "class": "ActionHeritage",
+   "group": "base",
+   "doc": "Build Static Single Assignment (SSA) representation for function"
+  },
+  {
+   "name": "paramdouble",
+   "class": "ActionParamDouble",
+   "group": "protorecovery",
+   "doc": "Deal with situations that look like double precision parameters Check each sub-function for parameter concatenation situations: - if the sub-function is in the middle of parameter recovery, check if the CONCAT is an artifact of the heritage process and arbitrarily grouping parameters together. - if the CONCAT is correct, producing a locked double precision parameter, make sure the pieces are properly labeled."
+  },
+  {
+   "name": "segmentize",
+   "class": "ActionSegmentize",
+   "group": "base",
+   "doc": "Make sure pointers into segmented spaces have the correct form. Convert user-defined ops defined as segment p-code ops by a cspec tag into the internal CPUI_SEGMENTOP"
+  },
+  {
+   "name": "internalstorage",
+   "class": "ActionInternalStorage",
+   "group": "base",
+   "doc": "Check for constants getting written to the stack from internal storage registers The constant is internal to the compiler and its storage location on the stack should not be addressable."
+  },
+  {
+   "name": "forcegoto",
+   "class": "ActionForceGoto",
+   "group": "blockrecovery",
+   "doc": "Apply any overridden forced gotos"
+  },
+  {
+   "name": "directwrite",
+   "class": "ActionDirectWrite",
+   "group": "protorecovery_a",
+   "doc": "Mark Varnodes built out of legal parameters Label a varnode with the directwrite attribute if: that varnode can trace at least part of its data-flow ancestry to legal inputs, where legal inputs include: globals, spacebase registers, and normal function parameters. The directwrite attribute is set on these inputs initially and then propagated to other varnodes through all other ops except CPUI_INDIRECT. The attribute propagates through CPUI_INDIRECT depending on the setting of -propagateIndirect-. For normal decompilation, propagation through CPUI_INDIRECTs is important for stack and other high-level addrtied variables that need to hold their value over ranges where they are not accessed directly. But propagation adds unnecessary clutter for normalization style analysis."
+  },
+  {
+   "name": "directwrite",
+   "class": "ActionDirectWrite",
+   "group": "protorecovery_b",
+   "doc": "Mark Varnodes built out of legal parameters Label a varnode with the directwrite attribute if: that varnode can trace at least part of its data-flow ancestry to legal inputs, where legal inputs include: globals, spacebase registers, and normal function parameters. The directwrite attribute is set on these inputs initially and then propagated to other varnodes through all other ops except CPUI_INDIRECT. The attribute propagates through CPUI_INDIRECT depending on the setting of -propagateIndirect-. For normal decompilation, propagation through CPUI_INDIRECTs is important for stack and other high-level addrtied variables that need to hold their value over ranges where they are not accessed directly. But propagation adds unnecessary clutter for normalization style analysis."
+  },
+  {
+   "name": "activeparam",
+   "class": "ActionActiveParam",
+   "group": "protorecovery",
+   "doc": "Determine active parameters to sub-functions This is the final stage of the parameter recovery process, when a prototype for a sub-function is not explicitly known. Putative input Varnode parameters are collected by the Heritage process. This class determines which of these Varnodes are being used as parameters. This needs to be called after ActionHeritage and after ActionDirectWrite but before any simplification or copy propagation has been performed."
+  },
+  {
+   "name": "returnrecovery",
+   "class": "ActionReturnRecovery",
+   "group": "protorecovery",
+   "doc": "Determine data-flow holding the return value of the function."
+  },
+  {
+   "name": "restrictlocal",
+   "class": "ActionRestrictLocal",
+   "group": "localrecovery",
+   "doc": "Restrict possible range of local variables Mark what we know of parameters and unaffected stores so that they cannot be treated as local variables."
+  },
+  {
+   "name": "deadcode",
+   "class": "ActionDeadCode",
+   "group": "deadcode",
+   "doc": "Dead code removal. Eliminate dead p-code ops This is a very fine grained algorithm, it detects usage of individual bits within the Varnode, not just use of the Varnode itself. Each Varnode has a consumed word, which indicates if a bit in the Varnode is being used, and it has two flags layed out as follows: - Varnode::lisconsume = varnode is in the working list - Varnode::vacconsume = vacuously used bit there is a path from the varnode through assignment op outputs down to a varnode that is used The algorithm works by back propagating the consumed value up from the output of the op to its inputs, starting with a set of seed Varnodes which are marked as completely used (function inputs, branch conditions, ...) For each propagation the particular op being passed through can transform the \"bit usage\" vector of the output to obtain the input."
+  },
+  {
+   "name": "dynamicmapping",
+   "class": "ActionDynamicMapping",
+   "group": "dynamic",
+   "doc": "Attach dynamically mapped symbols to Varnodes in time for data-type propagation"
+  },
+  {
+   "name": "spacebase",
+   "class": "ActionSpacebase",
+   "group": "base",
+   "doc": "Mark Varnode objects that hold stack-pointer values and set-up special data-type"
+  },
+  {
+   "name": "nonzeromask",
+   "class": "ActionNonzeroMask",
+   "group": "analysis",
+   "doc": "Calculate the non-zero mask property on all Varnode objects."
+  },
+  {
+   "name": "infertypes",
+   "class": "ActionInferTypes",
+   "group": "typerecovery",
+   "doc": "Infer and propagate data-types. Atomic data-types are ordered from most specified to least specified. This is extended rescursively to an ordering on composite data-types via Datatype::typeOrder(). A local data-type is calculated for each Varnode by looking at the data-types expected by the PcodeOps it is directly involved in (as input or output). Every Varnode has 1 chance to propagate its information throughout the graph along COPY,LOAD,STORE,ADD,MULTIEQUAL,and INDIRECT edges. The propagation is done with a depth first search along propagating edges. If the propagated data-type is the same, less than, or if the varnode had been propagated through already, that branch is trimmed. Every edge can theoretically get traversed once, i.e. the search allows the type to propagate through a looping edge, but immediately truncates. This is probably quadratic in the worst case, if each Varnode has a higher type and propagates it to the entire graph. But it is linear in practice, because there are generally only two or three levels of type, so only one or two Varnodes are likely to propagate widely within a component, and the others get truncated immediately. An initial sort on the data-type level of the Varnodes, so that the highest-level types are propagated first, would probably fix the worst-case, but this seems unnecessary. Complications: TYPE_SPACEBASE is a problem because we have to make sure that it doesn't propagate. Also, offsets off of pointers to TYPE_SPACEBASE look up the data-type in the local map. Then ActionRestructure uses data-type information recovered by this algorithm to reconstruct the local map. This causes a feedback loop which allows type information recovered about mapped Varnodes to be propagated to pointer Varnodes which point to the mapped object. Unfortunately under rare circumstances, this feedback-loop does not converge for some reason. Rather than hunt this down, I've put an arbitrary iteration limit on the data-type propagation algorithm, which reports a warning if the limit is reached and then aborts additional propagation so that decompiling can terminate."
+  },
+  {
+   "name": "restructure_varnode",
+   "class": "ActionRestructureVarnode",
+   "group": "localrecovery",
+   "doc": "Create symbols that map out the local stack-frame for the function. This produces on intermediate view of symbols on the stack."
+  },
+  {
+   "name": "lanedivide",
+   "class": "ActionLaneDivide",
+   "group": "base",
+   "doc": "Find Varnodes with a vectorized lane scheme and attempt to split the lanes The Architecture lists (vector) registers that may be used to perform parallelized operations on lanes within the register. This action looks for these registers as Varnodes, determines if a particular lane scheme makes sense in terms of the function's data-flow, and then rewrites the data-flow so that the lanes become explicit Varnodes."
+  },
+  {
+   "name": "multicse",
+   "class": "ActionMultiCse",
+   "group": "analysis",
+   "doc": "Perform Common Sub-expression Elimination on CPUI_MULTIEQUAL ops"
+  },
+  {
+   "name": "shadowvar",
+   "class": "ActionShadowVar",
+   "group": "analysis",
+   "doc": "Check for one CPUI_MULTIEQUAL input set defining more than one Varnode"
+  },
+  {
+   "name": "deindirect",
+   "class": "ActionDeindirect",
+   "group": "deindirect",
+   "doc": "Eliminate locally constant indirect calls"
+  },
+  {
+   "name": "stackptrflow",
+   "class": "ActionStackPtrFlow",
+   "group": "stackptrflow",
+   "doc": "Analyze change to the stack pointer across sub-function calls."
+  },
+  {
+   "name": "redundbranch",
+   "class": "ActionRedundBranch",
+   "group": "deadcontrolflow",
+   "doc": "Get rid of redundant branches: duplicate edges between the same input and output block"
+  },
+  {
+   "name": "blockstructure",
+   "class": "ActionBlockStructure",
+   "group": "blockrecovery",
+   "doc": "Structure control-flow using standard high-level code constructs."
+  },
+  {
+   "name": "constantptr",
+   "class": "ActionConstantPtr",
+   "group": "typerecovery",
+   "doc": "Check for constants, with pointer type, that correspond to global symbols"
+  },
+  {
+   "name": "determinedbranch",
+   "class": "ActionDeterminedBranch",
+   "group": "unreachable",
+   "doc": "Remove conditional branches if the condition is constant"
+  },
+  {
+   "name": "unreachable",
+   "class": "ActionUnreachable",
+   "group": "unreachable",
+   "doc": "Remove unreachable blocks"
+  },
+  {
+   "name": "nodejoin",
+   "class": "ActionNodeJoin",
+   "group": "nodejoin",
+   "doc": "Look for conditional branch expressions that have been split and rejoin them"
+  },
+  {
+   "name": "conditionalexe",
+   "class": "ActionConditionalExe",
+   "group": "conditionalexe",
+   "doc": "Search for and remove various forms of redundant CBRANCH operations This action wraps the analysis performed by ConditionalExecution to simplify control-flow that repeatedly branches on the same (or slightly modified) boolean expression."
+  },
+  {
+   "name": "condconst",
+   "class": "ActionConditionalConst",
+   "group": "analysis",
+   "doc": "Propagate conditional constants"
+  },
+  {
+   "name": "likelytrash",
+   "class": "ActionLikelyTrash",
+   "group": "protorecovery",
+   "doc": "Get rid of registers with trash values. Register locations called likely trash are read as a side-effect of some instruction the compiler was using. The canonical example in x86 code is the PUSH ECX which compilers use to create space on the stack without caring about what's in ECX. Even though the decompiler can see that the read ECX value is never getting used directly by the function, because the value is getting copied to the stack, the decompiler frequently can't tell if the value has been aliased across sub-function calls. By marking the ECX register as likely \\ trash the decompiler will assume that, unless there is a direct read of the incoming ECX, none of subfunctions alias the stack location where ECX was stored. This allows the spurious references to the register to be removed."
+  },
+  {
+   "name": "directwrite",
+   "class": "ActionDirectWrite",
+   "group": "protorecovery_a",
+   "doc": "Mark Varnodes built out of legal parameters Label a varnode with the directwrite attribute if: that varnode can trace at least part of its data-flow ancestry to legal inputs, where legal inputs include: globals, spacebase registers, and normal function parameters. The directwrite attribute is set on these inputs initially and then propagated to other varnodes through all other ops except CPUI_INDIRECT. The attribute propagates through CPUI_INDIRECT depending on the setting of -propagateIndirect-. For normal decompilation, propagation through CPUI_INDIRECTs is important for stack and other high-level addrtied variables that need to hold their value over ranges where they are not accessed directly. But propagation adds unnecessary clutter for normalization style analysis."
+  },
+  {
+   "name": "directwrite",
+   "class": "ActionDirectWrite",
+   "group": "protorecovery_b",
+   "doc": "Mark Varnodes built out of legal parameters Label a varnode with the directwrite attribute if: that varnode can trace at least part of its data-flow ancestry to legal inputs, where legal inputs include: globals, spacebase registers, and normal function parameters. The directwrite attribute is set on these inputs initially and then propagated to other varnodes through all other ops except CPUI_INDIRECT. The attribute propagates through CPUI_INDIRECT depending on the setting of -propagateIndirect-. For normal decompilation, propagation through CPUI_INDIRECTs is important for stack and other high-level addrtied variables that need to hold their value over ranges where they are not accessed directly. But propagation adds unnecessary clutter for normalization style analysis."
+  },
+  {
+   "name": "deadcode",
+   "class": "ActionDeadCode",
+   "group": "deadcode",
+   "doc": "Dead code removal. Eliminate dead p-code ops This is a very fine grained algorithm, it detects usage of individual bits within the Varnode, not just use of the Varnode itself. Each Varnode has a consumed word, which indicates if a bit in the Varnode is being used, and it has two flags layed out as follows: - Varnode::lisconsume = varnode is in the working list - Varnode::vacconsume = vacuously used bit there is a path from the varnode through assignment op outputs down to a varnode that is used The algorithm works by back propagating the consumed value up from the output of the op to its inputs, starting with a set of seed Varnodes which are marked as completely used (function inputs, branch conditions, ...) For each propagation the particular op being passed through can transform the \"bit usage\" vector of the output to obtain the input."
+  },
+  {
+   "name": "donothing",
+   "class": "ActionDoNothing",
+   "group": "deadcontrolflow",
+   "doc": "Remove blocks that do nothing"
+  },
+  {
+   "name": "switchnorm",
+   "class": "ActionSwitchNorm",
+   "group": "switchnorm",
+   "doc": "Normalize jump-table construction. This involves folding switch variable normalization and the guard instructions into the switch action. The case labels are also calculated based on the normalization."
+  },
+  {
+   "name": "returnsplit",
+   "class": "ActionReturnSplit",
+   "group": "returnsplit",
+   "doc": "Split the epilog code of the function Introduce RETURN operations corresponding to individual branches flowing to the epilog."
+  },
+  {
+   "name": "unjustparams",
+   "class": "ActionUnjustifiedParams",
+   "group": "protorecovery",
+   "doc": "Adjust improperly justified parameters Scan through all inputs, find Varnodes that look like improperly justified input parameters create a new full input, and change the old partial input to be formed as a CPUI_SUBPIECE of the full input"
+  },
+  {
+   "name": "starttypes",
+   "class": "ActionStartTypes",
+   "group": "typerecovery",
+   "doc": "Allow type recovery to start happening The presence of this Action causes the function to be marked that data-type analysis will be performed. Then when this action is applied during analysis, the function is marked that data-type analysis has started."
+  },
+  {
+   "name": "activereturn",
+   "class": "ActionActiveReturn",
+   "group": "protorecovery",
+   "doc": "Determine which sub-functions have active output Varnodes This is analogous to ActionActiveParam but for sub-function return values."
+  },
+  {
+   "name": "mapped_local_sync",
+   "class": "ActionMappedLocalSync",
+   "group": "localrecovery",
+   "doc": "Do final synchronization of symbols in the local scope with Varnodes Push data-types from the last local scope restructuring onto Varnodes"
+  },
+  {
+   "name": "startcleanup",
+   "class": "ActionStartCleanUp",
+   "group": "cleanup",
+   "doc": "Start clean up after main transform phase"
+  },
+  {
+   "name": "prefercomplement",
+   "class": "ActionPreferComplement",
+   "group": "blockrecovery",
+   "doc": "Attempt to normalize symmetric block structures. This is used in conjunction with the action ActionBlockStructure to make the most natural choice, when there is a choice in how code is structured. This uses the preferComplement() method on structured FlowBlocks to choose between symmetric structurings, such as an if/else where the true and false blocks can be swapped."
+  },
+  {
+   "name": "structuretransform",
+   "class": "ActionStructureTransform",
+   "group": "blockrecovery",
+   "doc": "Give each control-flow structure an opportunity to make a final transform This is currently used to set up for loops via BlockWhileDo"
+  },
+  {
+   "name": "normalizebranches",
+   "class": "ActionNormalizeBranches",
+   "group": "normalizebranches",
+   "doc": "Flip conditional control-flow so that preferred comparison operators are used This is used as an alternative to the standard algorithm that structures control-flow, when normalization of the data-flow is important but structured source code doesn't need to be emitted."
+  },
+  {
+   "name": "assignhigh",
+   "class": "ActionAssignHigh",
+   "group": "merge",
+   "doc": "Assign initial high-level HighVariable objects to each Varnode"
+  },
+  {
+   "name": "mergerequired",
+   "class": "ActionMergeRequired",
+   "group": "merge",
+   "doc": "Make required Varnode merges as dictated by CPUI_MULTIEQUAL, CPUI_INDIRECT, and addrtied property"
+  },
+  {
+   "name": "markexplicit",
+   "class": "ActionMarkExplicit",
+   "group": "merge",
+   "doc": "Find explicit Varnodes: Varnodes that have an explicit token representing them in the output In the final output of the syntax tree as source code, all variables are characterized as either - explicit, having a specific identifier in the source code, or - implied, an intermediate result of an expression with no specific identifier This Action does preliminary scanning of Varnodes to determine which should be explicit in the final output. Basically, if there is symbol information associated, the possibility of aliasing, or if there are too many reads of a Varnode, it should be considered explicit."
+  },
+  {
+   "name": "markimplied",
+   "class": "ActionMarkImplied",
+   "group": "merge",
+   "doc": "Mark all the implied Varnode objects, which will have no explicit token in the output"
+  },
+  {
+   "name": "mergemultientry",
+   "class": "ActionMergeMultiEntry",
+   "group": "merge",
+   "doc": "Try to merge Varnodes specified by Symbols with multiple SymbolEntrys"
+  },
+  {
+   "name": "mergecopy",
+   "class": "ActionMergeCopy",
+   "group": "merge",
+   "doc": "Try to merge the input and output Varnodes of a CPUI_COPY op"
+  },
+  {
+   "name": "dominantcopy",
+   "class": "ActionDominantCopy",
+   "group": "merge",
+   "doc": "Replace COPYs from the same source with a single dominant COPY"
+  },
+  {
+   "name": "dynamicsymbols",
+   "class": "ActionDynamicSymbols",
+   "group": "dynamic",
+   "doc": "Make final attachments of dynamically mapped symbols to Varnodes"
+  },
+  {
+   "name": "markindirectonly",
+   "class": "ActionMarkIndirectOnly",
+   "group": "merge",
+   "doc": "Mark illegal Varnode inputs used only in CPUI_INDIRECT ops"
+  },
+  {
+   "name": "mergeadjacent",
+   "class": "ActionMergeAdjacent",
+   "group": "merge",
+   "doc": "Try to merge an op's input Varnode to its output, if they are at the same storage location."
+  },
+  {
+   "name": "mergetype",
+   "class": "ActionMergeType",
+   "group": "merge",
+   "doc": "Try to merge Varnodes of the same type (if they don't hold different values at the same time)"
+  },
+  {
+   "name": "hideshadow",
+   "class": "ActionHideShadow",
+   "group": "merge",
+   "doc": "Locate shadow Varnodes and adjust them so they are hidden A shadow Varnode is an internal copy of another Varnode that a compiler produces but that really isn't a separate variable. In practice, a Varnode and its shadow get grouped into the same HighVariable, then without this Action the decompiler output shows duplicate COPY statements. This Action alters the defining op of the shadow so that the duplicate statement doesn't print."
+  },
+  {
+   "name": "copymarker",
+   "class": "ActionCopyMarker",
+   "group": "merge",
+   "doc": "Mark COPY operations between Varnodes representing the object as non-printing"
+  },
+  {
+   "name": "latedonothing",
+   "class": "ActionLateDoNothing",
+   "group": "blockrecovery",
+   "doc": "Remove blocks that do nothing after variable merging has occurred"
+  },
+  {
+   "name": "blockstructure",
+   "class": "ActionBlockStructure",
+   "group": "blockrecovery",
+   "doc": "Structure control-flow using standard high-level code constructs."
+  },
+  {
+   "name": "prefercomplement",
+   "class": "ActionPreferComplement",
+   "group": "blockrecovery",
+   "doc": "Attempt to normalize symmetric block structures. This is used in conjunction with the action ActionBlockStructure to make the most natural choice, when there is a choice in how code is structured. This uses the preferComplement() method on structured FlowBlocks to choose between symmetric structurings, such as an if/else where the true and false blocks can be swapped."
+  },
+  {
+   "name": "structuretransform",
+   "class": "ActionStructureTransform",
+   "group": "blockrecovery",
+   "doc": "Give each control-flow structure an opportunity to make a final transform This is currently used to set up for loops via BlockWhileDo"
+  },
+  {
+   "name": "outputprototype",
+   "class": "ActionOutputPrototype",
+   "group": "localrecovery",
+   "doc": "Set the (already) recovered output data-type as a formal part of the prototype"
+  },
+  {
+   "name": "inputprototype",
+   "class": "ActionInputPrototype",
+   "group": "fixateproto",
+   "doc": "Calculate the prototype for the function. If the prototype wasn't originally known, the discovered input Varnodes are analyzed to determine a prototype based on the prototype model."
+  },
+  {
+   "name": "mapglobals",
+   "class": "ActionMapGlobals",
+   "group": "fixateglobals",
+   "doc": "Create symbols for any discovered global variables in the function."
+  },
+  {
+   "name": "dynamicsymbols",
+   "class": "ActionDynamicSymbols",
+   "group": "dynamic",
+   "doc": "Make final attachments of dynamically mapped symbols to Varnodes"
+  },
+  {
+   "name": "namevars",
+   "class": "ActionNameVars",
+   "group": "merge",
+   "doc": "Choose names for all high-level variables (HighVariables)"
+  },
+  {
+   "name": "setcasts",
+   "class": "ActionSetCasts",
+   "group": "casts",
+   "doc": "Fill-in CPUI_CAST p-code ops as required by the casting strategy Setting the casts is complicated by type inference and implied variables. By the time this Action is run, the type inference algorithm has labeled every Varnode with what it thinks the type should be. This casting algorithm tries to get the code to legally match this inference result by adding casts. Following the data flow, it tries the best it can to get each token to match the inferred type. For implied variables, the type is completely determined by the syntax of the output language, so implied casts won't work in this case. For most of these cases, the algorithm just changes the type to that dictated by syntax and gets back on track at the next explicit variable in the flow. It tries to avoid losing pointer types however because any CPUI_PTRADD mst have a pointer input. In this case, it casts to the necessary pointer type immediately."
+  },
+  {
+   "name": "finalstructure",
+   "class": "ActionFinalStructure",
+   "group": "blockrecovery",
+   "doc": "Perform final organization of the control-flow structure Label unstructured edges, order switch cases, and order disjoint components of the control-flow"
+  },
+  {
+   "name": "prototypewarnings",
+   "class": "ActionPrototypeWarnings",
+   "group": "protorecovery",
+   "doc": "Add warnings for prototypes that aren't modeled properly"
+  },
+  {
+   "name": "stop",
+   "class": "ActionStop",
+   "group": "base",
+   "doc": "Do any post-processing after decompilation"
+  }
+ ],
+ "roots": {
+  "decompile": [
+   "base",
+   "protorecovery",
+   "protorecovery_a",
+   "deindirect",
+   "localrecovery",
+   "deadcode",
+   "typerecovery",
+   "stackptrflow",
+   "blockrecovery",
+   "stackvars",
+   "deadcontrolflow",
+   "switchnorm",
+   "cleanup",
+   "splitcopy",
+   "splitpointer",
+   "merge",
+   "dynamic",
+   "casts",
+   "analysis",
+   "fixateglobals",
+   "fixateproto",
+   "constsequence",
+   "bitfields",
+   "segment",
+   "returnsplit",
+   "nodejoin",
+   "doubleload",
+   "doubleprecis",
+   "unreachable",
+   "subvar",
+   "floatprecision",
+   "conditionalexe"
+  ],
+  "jumptable": [
+   "base",
+   "noproto",
+   "localrecovery",
+   "deadcode",
+   "stackptrflow",
+   "stackvars",
+   "analysis",
+   "segment",
+   "subvar",
+   "normalizebranches",
+   "conditionalexe"
+  ],
+  "normalize": [
+   "base",
+   "protorecovery",
+   "protorecovery_b",
+   "deindirect",
+   "localrecovery",
+   "deadcode",
+   "stackptrflow",
+   "normalanalysis",
+   "stackvars",
+   "deadcontrolflow",
+   "analysis",
+   "fixateproto",
+   "nodejoin",
+   "unreachable",
+   "subvar",
+   "floatprecision",
+   "normalizebranches",
+   "conditionalexe"
+  ],
+  "paramid": [
+   "base",
+   "protorecovery",
+   "protorecovery_b",
+   "deindirect",
+   "localrecovery",
+   "deadcode",
+   "typerecovery",
+   "stackptrflow",
+   "siganalysis",
+   "stackvars",
+   "deadcontrolflow",
+   "analysis",
+   "fixateproto",
+   "unreachable",
+   "subvar",
+   "floatprecision",
+   "conditionalexe"
+  ],
+  "register": [
+   "base",
+   "analysis",
+   "subvar"
+  ],
+  "firstpass": [
+   "base"
+  ]
+ }
+}

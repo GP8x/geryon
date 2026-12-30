@@ -1,0 +1,98 @@
+add_library(geryon_loaders
+  src/binary.cc
+  src/coff/coff_loader.cc
+  src/container.cc
+  src/archive_container.cc
+  src/elf/elf_builder.cc
+  src/elf/elf_extension.cc
+  src/elf/elf_gotplt.cc
+  src/elf/elf_info.cc
+  src/elf/elf_loader.cc
+  src/elf/elf_markup.cc
+  src/elf/elf_relocation.cc
+  src/elf/elf_symbols.cc
+  src/elf/ext_aarch64.cc
+  src/elf/ext_arm.cc
+  src/elf/ext_avr8.cc
+  src/elf/ext_ebpf.cc
+  src/elf/ext_hcs12x.cc
+  src/elf/ext_hexagon.cc
+  src/elf/ext_mips.cc
+  src/elf/ext_msp430.cc
+  src/elf/ext_pic30.cc
+  src/elf/ext_ppc.cc
+  src/elf/ext_ppc64.cc
+  src/elf/ext_riscv.cc
+  src/elf/ext_x86.cc
+  src/elf/reloc_aarch64.cc
+  src/elf/reloc_arm.cc
+  src/elf/reloc_avr32.cc
+  src/elf/reloc_avr8.cc
+  src/elf/reloc_ebpf.cc
+  src/elf/reloc_hexagon.cc
+  src/elf/reloc_loongarch.cc
+  src/elf/reloc_mips.cc
+  src/elf/reloc_msp430.cc
+  src/elf/reloc_nds32.cc
+  src/elf/reloc_pic30.cc
+  src/elf/reloc_ppc.cc
+  src/elf/reloc_ppc64.cc
+  src/elf/reloc_riscv.cc
+  src/elf/reloc_sh.cc
+  src/elf/reloc_sparc.cc
+  src/elf/reloc_tricore.cc
+  src/elf/reloc_x86.cc
+  src/elf/reloc_xtensa.cc
+  src/macho/dyld_cache.cc
+  src/macho/dyld_fs.cc
+  src/macho/left_to_ghidra.cc
+  src/macho/macho_loader.cc
+  src/pe/cli.cc
+  src/pe/cli_sig.cc
+  src/pe/compiler_opinion.cc
+  src/pe/demangle.cc
+  src/pe/dvrt.cc
+  src/pe/pe_debug.cc
+  src/pe/pe_loader.cc
+  src/def.cc
+  src/dump/minidump.cc
+  src/dos/com.cc
+  src/dos/mz.cc
+  src/dos/ne.cc
+  src/golang.cc
+  src/hex.cc
+  src/language.cc
+  src/loader.cc
+  src/map.cc
+  src/registry.cc
+  src/text.cc
+  src/xml/bookmarks.cc
+  src/xml/code.cc
+  src/xml/comments.cc
+  src/xml/data_types.cc
+  src/xml/debug_xml.cc
+  src/xml/defined_data.cc
+  src/xml/entry_points.cc
+  src/xml/equates.cc
+  src/xml/functions.cc
+  src/xml/markup.cc
+  src/xml/memory_map.cc
+  src/xml/program_trees.cc
+  src/xml/program_xml.cc
+  src/xml/properties.cc
+  src/xml/register_values.cc
+  src/xml/relocations.cc
+  src/xml/symbols.cc
+  src/xml/xml_address.cc
+  src/xml/xml_document.cc
+  src/xml/xml_loader.cc
+  src/xml/xml_types.cc
+  src/xml/xml_values.cc)
+add_library(geryon::loaders ALIAS geryon_loaders)
+target_include_directories(geryon_loaders PUBLIC include PRIVATE src)
+# Loaders read files and the install, never a program: no db, edit or project here.
+target_link_libraries(geryon_loaders PUBLIC geryon::base geryon::changeset geryon::formats geryon::compat geryon::lang geryon::program PRIVATE geryon::demangle ZLIB::ZLIB LibLZMA::LibLZMA EXPAT::EXPAT LibArchive::LibArchive)
+geryon_target_defaults(geryon_loaders)
+# The loaders are Ghidra's Java ported, whose int and long arithmetic wraps: so does theirs, and an
+# overflow is no undefined behavior to report (the whole-load fuzzers found the first).
+target_compile_options(geryon_loaders PRIVATE -fwrapv $<$<BOOL:${GERYON_SANITIZE}>:-fno-sanitize=signed-integer-overflow>)

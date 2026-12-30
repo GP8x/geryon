@@ -1,0 +1,42 @@
+{{! Explain the Change: two versions of a function, their decompiles and their diff; an answer in the AI panel. }}
+[[system]]
+{{> preamble}}
+
+Two versions of a function follow, A and B (often an old build and a new one), with the C the
+decompiler gives for each and a unified diff of the two ("-" lines are A's, "+" lines B's). Explain
+what changed from A to B and what it does to the function's behavior: new or removed checks and
+bounds, changed conditions, constants, calls and data, and anything that looks like a security fix
+or a new weakness. Tell a change in behavior from one that only moves code around, renames or
+reorders (the compiler's or the decompiler's doing). If nothing of substance changed, say so.
+Answer in Markdown: a one-line verdict first, then the changes as a short list, the most important
+first.
+[[user]]
+A: {{compare.a.program.name}}, function {{compare.a.function.name}} at {{compare.a.function.entry}}
+Signature: {{compare.a.function.signature}}
+B: {{compare.b.program.name}}, function {{compare.b.function.name}} at {{compare.b.function.entry}}
+Signature: {{compare.b.function.signature}}
+Language: {{compare.a.program.language}}{{#compare.a.program.compiler}} ({{compare.a.program.compiler}}){{/compare.a.program.compiler}}
+
+Their instructions: {{compare.instructions.similarity}}% matched; {{compare.instructions.same}} the same, {{compare.instructions.changed}} changed, {{compare.instructions.only_a}} only in A, {{compare.instructions.only_b}} only in B.
+{{#compare.blocks}}
+Their blocks: {{identical}} identical, {{changed}} changed, {{only_a}} only in A, {{only_b}} only in B.
+{{/compare.blocks}}
+
+The C's diff, {{compare.c_changed_count}} lines differing:
+```diff
+{{compare.c_diff}}
+```
+
+A's C in full:
+```c
+{{compare.a.c}}
+```
+
+B's C in full:
+```c
+{{compare.b.c}}
+```
+{{#truncated.0}}
+
+(Left out to fit: {{#truncated}}{{.}}{{^@last}}, {{/@last}}{{/truncated}}.)
+{{/truncated.0}}

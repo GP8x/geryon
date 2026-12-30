@@ -1,0 +1,73 @@
+/* Resources of each kind the PE loader labels, for WindowsResourceReference (the winres
+ * family). icon.ico, cursor.cur, bitmap.bmp and sound.wav are written by media.py. */
+#include <windows.h>
+#include "winres_ids.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_APP ICON "icon.ico"
+IDC_POINTER CURSOR "cursor.cur"
+IDB_LOGO BITMAP "bitmap.bmp"
+IDR_SOUND WAVE "sound.wav"
+IDR_DATA RCDATA { "resource data\0", 0x1234, 0x56789abcL }
+SAMPLE RCDATA { "named data\0" }
+
+IDM_SMALL MENU
+{
+  MENUITEM "&Go", 1004
+}
+
+IDM_MAIN MENU
+{
+  POPUP "&File"
+  {
+    MENUITEM "&Open", 1001
+    MENUITEM SEPARATOR
+    MENUITEM "E&xit", 1002
+  }
+  MENUITEM "&Help", 1003
+}
+
+IDA_KEYS ACCELERATORS
+{
+  "O", 1001, VIRTKEY, CONTROL
+  VK_F1, 1003, VIRTKEY
+}
+
+IDD_MAIN DIALOGEX 0, 0, 200, 80
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Resources"
+FONT 8, "MS Shell Dlg"
+{
+  LTEXT "Resource references", -1, 8, 8, 180, 10
+  DEFPUSHBUTTON "OK", IDOK, 140, 56, 50, 14
+}
+
+IDD_ABOUT DIALOG 0, 0, 160, 60
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "About"
+FONT 8, "MS Shell Dlg"
+{
+  CTEXT "winres", -1, 8, 8, 144, 10
+  PUSHBUTTON "Close", IDCANCEL, 55, 38, 50, 14
+}
+
+STRINGTABLE
+{
+  IDS_FIRST, "First"
+  2, "Two"
+  IDS_LOCAL_A, "Chosen A"
+  IDS_MASKED, "Masked"
+  IDS_THUNK, "Through a thunk"
+  IDS_ESCAPED, "Escaped"
+  IDS_LOCAL_B, "Chosen B"
+  15, "Last of the first table"
+  IDS_SECOND_TABLE, "Second table"
+  IDS_WRAPPED, "Wrapped"
+  IDS_NESTED, "Nested"
+  31, "Last of the second table"
+  IDS_TABLE_BOUNDARY, "Third table"
+  IDS_PROMPT, "Prompt"
+  IDS_HUNDRED, "One hundred"
+  IDS_DIALOG_TITLE, "Dialog title"
+}

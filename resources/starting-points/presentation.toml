@@ -1,0 +1,40 @@
+# Presentation: for a projector or a screen share: large type, a light theme, fewer pop-ups.
+# A starting point: opened through the import preview, where each change is shown and ticked.
+
+[listing.layout]
+preset = "ghidra"
+
+[editing]
+style = "cursor"
+
+[decompiler.display.braces]
+function = "skip"
+if_else = "same"
+loop = "same"
+switch = "same"
+
+[decompiler.display]
+indent = 2
+line_width = 100
+
+[decompiler]
+minimap = false
+
+[appearance.code_font]
+size = 14.0
+
+[appearance.ui_font]
+size = 13.0
+
+[appearance]
+density = "comfortable"
+theme = "paper"
+
+[windows]
+decompiler_beside_listing = true
+
+[graph.view]
+satellite = true
+
+[listing.hover]
+delay = "1000ms"

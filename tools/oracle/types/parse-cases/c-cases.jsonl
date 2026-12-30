@@ -1,0 +1,15 @@
+{"name": "c-basic", "files": ["c/basic.h"]}
+{"name": "c-basic-x64", "files": ["c/basic.h"], "language": "x86:LE:64:default", "compiler": "gcc"}
+{"name": "c-decls", "files": ["c/decls.h"]}
+{"name": "c-decls-win64", "files": ["c/decls.h"], "language": "x86:LE:64:default", "compiler": "windows"}
+{"name": "c-structs", "files": ["c/structs.h"]}
+{"name": "c-structs-x64", "files": ["c/structs.h"], "language": "x86:LE:64:default", "compiler": "gcc"}
+{"name": "c-structs-win64", "files": ["c/structs.h"], "language": "x86:LE:64:default", "compiler": "windows"}
+{"name": "c-enums", "files": ["c/enums.h"]}
+{"name": "c-funcs", "files": ["c/funcs.h"]}
+{"name": "c-funcs-win32", "files": ["c/funcs.h"], "language": "x86:LE:32:default", "compiler": "windows"}
+{"name": "c-exprs", "files": ["c/exprs.h"]}
+{"name": "c-error", "files": ["c/error.h"]}
+{"name": "c-deleted", "files": ["c/deleted.h"]}
+{"name": "c-nofiles", "files": ["c/not-there.h"]}
+{"name": "c-pragma-options", "files": ["c/pragma_options.h"]}

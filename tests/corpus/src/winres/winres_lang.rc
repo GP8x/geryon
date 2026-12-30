@@ -1,0 +1,33 @@
+/* String tables in languages whose hex ids the script misreads (the winres family): French
+ * (40c) reads as table 0x1c, and Canadian French (c0c) as nothing, which ends the script there. */
+#include <windows.h>
+
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH
+STRINGTABLE
+{
+  1, "Un"
+  2, "Deux"
+}
+
+101 DIALOG 0, 0, 160, 60
+STYLE DS_MODALFRAME | WS_POPUP | WS_CAPTION
+CAPTION "Langue"
+FONT 8, "MS Shell Dlg"
+{
+  PUSHBUTTON "Fermer", IDCANCEL, 55, 38, 50, 14
+}
+
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH_CANADIAN
+STRINGTABLE
+{
+  1, "Un (Canada)"
+}
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+STRINGTABLE
+{
+  17, "Seventeen"
+  18, "Eighteen"
+}
+
+140 WAVE "sound.wav"

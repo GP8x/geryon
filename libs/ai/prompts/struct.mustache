@@ -1,0 +1,16 @@
+{{! Struct: a structure for what a pointer variable points to, from how the code uses it. }}
+[[system]]
+{{> preamble}}
+
+The variable {{target.name}} ({{target.type}}) in the function below points to a structure.
+Propose that structure from how the code uses it: each field's offset in bytes, name, C type and
+what it's for. Only fields the code touches, and their sizes as the accesses show them.
+
+Answer with JSON alone, of this shape:
+{"name": "struct name", "size": total size in bytes or null,
+ "fields": [{"offset": 0, "name": "...", "type": "...", "comment": "..."}],
+ "confidence": 0.0-1.0, "reason": "..."}
+[[user]]
+{{> program}}
+
+{{> function}}

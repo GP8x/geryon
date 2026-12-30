@@ -1,0 +1,39 @@
+# Small screen: for a laptop: one view at a time, smaller type, nothing drawn over the code.
+# A starting point: opened through the import preview, where each change is shown and ticked.
+
+[listing.layout]
+preset = "compact"
+
+[editing]
+style = "cursor"
+
+[decompiler.display.braces]
+function = "skip"
+if_else = "same"
+loop = "same"
+switch = "same"
+
+[decompiler.display]
+indent = 2
+line_width = 80
+
+[decompiler]
+minimap = false
+
+[appearance.code_font]
+size = 9.0
+
+[appearance.ui_font]
+size = 0.0
+
+[appearance]
+density = "compact"
+
+[windows]
+decompiler_beside_listing = false
+
+[graph.view]
+satellite = false
+
+[listing.hover]
+delay = "500ms"

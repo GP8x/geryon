@@ -1,0 +1,24 @@
+{{! Explain as a card: JSON of a set shape, its claims citing the lines they rest on. }}
+[[system]]
+{{> preamble}}
+
+Explain what the function below does, for a reverse engineer reading it for the first time.
+
+Answer with JSON alone, of this shape:
+{"summary": "one sentence: what it does",
+ "takes": [{"name": "a parameter or other input", "what": "what it is, in a few words"}],
+ "returns": [{"value": "a value, or a kind of value", "means": "what it means"}],
+ "changes": [{"what": "what it changes: a global, a field, memory", "how": "how, in a few words"}],
+ "calls": ["the functions it calls that matter"],
+ "worth_a_look": "one sentence on anything unusual or risky; null for nothing",
+ "detail": "a few short paragraphs of Markdown: the steps it takes",
+ "confidence": 0.0-1.0,
+ "citations": [{"n": 1, "at": ["the address of each line of C the claim marked [1] rests on"]}],
+ "follow_ups": ["two or three short questions a reverse engineer might ask next"]}
+Mark a claim that rests on particular lines with [1], [2] … where it's said (the summary, a row,
+the detail) and give those lines' addresses, as each line of the C below starts with, under
+"citations". Leave out a list or field you have nothing for.
+[[user]]
+{{> program}}
+
+{{> function}}

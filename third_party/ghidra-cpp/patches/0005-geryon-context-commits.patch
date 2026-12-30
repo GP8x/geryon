@@ -1,0 +1,53 @@
+--- a/context.hh	2026-10-31 22:45:35.032011468 +0000
++++ b/context.hh	2026-10-31 22:45:35.039155134 +0000
+@@ -139,6 +139,15 @@
+   void addCommit(TripleSymbol *sym,int4 num,uintm mask,bool flow,ConstructState *point);	///< Add a formal SLEIGH context change command
+   void clearCommits(void) { contextcommit.clear(); }			///< Clear all context commits
+   void applyCommits(void);						///< Apply any pending commits to the context cache
++  /// \brief A context change an instruction asks for: where, and which bits of which word
++  struct Commit {
++    Address addr;		///< The address it takes effect at
++    int4 num;			///< The context word
++    uintm mask;			///< The bits it sets
++    uintm value;		///< What they're set to, in place
++    bool flow;			///< True if it flows on from there
++  };
++  void listCommits(vector<Commit> &res);				///< The pending commits, for a caller that keeps context itself
+   const Address &getAddr(void) const { return addr; }			///< Get the starting address of the current instruction
+   const Address &getNaddr(void) const { return naddr; }			///< Get the address of the next instruction
+   const Address &getN2addr(void) const;					///< Get the address of the instruction after the next
+--- a/context.cc	2026-10-31 22:45:35.032035290 +0000
++++ b/context.cc	2026-10-31 22:45:35.039193323 +0000
+@@ -208,6 +208,32 @@
+   set.flow = flow;
+ }
+ 
++void ParserContext::listCommits(vector<Commit> &res)
++
++{
++  ParserWalker walker(this);
++  walker.baseState();
++  for(vector<ContextSet>::iterator iter=contextcommit.begin();iter!=contextcommit.end();++iter) {
++    TripleSymbol *sym = (*iter).sym;
++    Address commitaddr;
++    if (sym->getType() == SleighSymbol::operand_symbol) {
++      int4 i = ((OperandSymbol *)sym)->getIndex();
++      FixedHandle &h((*iter).point->resolve[i]->hand);
++      commitaddr = Address(h.space,h.offset_offset);
++    }
++    else {
++      FixedHandle hand;
++      sym->getFixedHandle(hand,walker);
++      commitaddr = Address(hand.space,hand.offset_offset);
++    }
++    if (commitaddr.isConstant()) {
++      uintb newoff = AddrSpace::addressToByte(commitaddr.getOffset(),addr.getSpace()->getWordSize());
++      commitaddr = Address(addr.getSpace(),newoff);
++    }
++    res.push_back({commitaddr,(*iter).num,(*iter).mask,(*iter).value,(*iter).flow});
++  }
++}
++
+ void ParserContext::applyCommits(void)
+ 
+ {

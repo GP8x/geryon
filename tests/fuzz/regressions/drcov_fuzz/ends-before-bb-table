@@ -1,0 +1,5 @@
+DRCOV VERSION: 2
+DRCOV FLAVOR: drcov
+Module Table: version 2, count 1
+Columns: id, base, end, entry, path
+ 0, 0x400000, 0x401000, 0x400100, /tmp/a.out

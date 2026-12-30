@@ -1,0 +1,109 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 28, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "dev",
+      "displayName": "Development (GCC, debug)",
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "release",
+      "displayName": "Release (optimized, debug info)",
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+    },
+    {
+      "name": "package",
+      "displayName": "Debian packages (cpack): optimized, no tests, no debug information",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_FLAGS_RELEASE": "-O2 -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELEASE": "-O2 -DNDEBUG",
+        "GERYON_BUILD_TESTS": "OFF",
+        "GERYON_PACKAGE": "ON"
+      }
+    },
+    {
+      "name": "asan",
+      "displayName": "AddressSanitizer + UBSan",
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "GERYON_SANITIZE": "address;undefined" }
+    },
+    {
+      "name": "ubsan",
+      "displayName": "UndefinedBehaviorSanitizer",
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "GERYON_SANITIZE": "undefined" }
+    },
+    {
+      "name": "tsan",
+      "displayName": "ThreadSanitizer",
+      "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo", "GERYON_SANITIZE": "thread" }
+    },
+    {
+      "name": "fuzz",
+      "displayName": "Fuzzing (clang, libFuzzer + ASan)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+        "CMAKE_C_COMPILER": "clang",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "GERYON_SANITIZE": "address;undefined;fuzzer-no-link",
+        "GERYON_BUILD_GUI": "OFF"
+      }
+    },
+    {
+      "name": "gcc13-compat",
+      "displayName": "GCC 13 (the Ubuntu 24.04 baseline compiler)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "gcc-13",
+        "CMAKE_CXX_COMPILER": "g++-13"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "dev", "configurePreset": "dev" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "asan", "configurePreset": "asan" },
+    { "name": "ubsan", "configurePreset": "ubsan" },
+    { "name": "tsan", "configurePreset": "tsan" },
+    { "name": "fuzz", "configurePreset": "fuzz" },
+    { "name": "gcc13-compat", "configurePreset": "gcc13-compat" }
+  ],
+  "testPresets": [
+    {
+      "name": "base-test",
+      "hidden": true,
+      "output": { "outputOnFailure": true },
+      "filter": { "exclude": { "label": "oracle" } }
+    },
+    { "name": "dev", "inherits": "base-test", "configurePreset": "dev" },
+    { "name": "release", "inherits": "base-test", "configurePreset": "release" },
+    { "name": "asan", "inherits": "base-test", "configurePreset": "asan" },
+    { "name": "ubsan", "inherits": "base-test", "configurePreset": "ubsan" },
+    { "name": "tsan", "inherits": "base-test", "configurePreset": "tsan" },
+    { "name": "gcc13-compat", "inherits": "base-test", "configurePreset": "gcc13-compat" },
+    {
+      "name": "oracle",
+      "configurePreset": "dev",
+      "output": { "outputOnFailure": true },
+      "execution": { "jobs": 1 },
+      "filter": { "include": { "label": "oracle" } }
+    }
+  ]
+}

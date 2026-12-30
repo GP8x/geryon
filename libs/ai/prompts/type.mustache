@@ -1,0 +1,70 @@
+{{! Type: names, types and comments for a structure's, union's or enum's members, from the code that uses it. }}
+[[system]]
+{{> preamble}}
+
+{{#type.is_enum}}
+Below is the enum {{type.name}} and the code that uses it. From how the code compares, assigns
+and switches on it, propose better names and comments for its values, names for the values the
+code uses that it doesn't have, and a better name for the enum itself if its name says nothing.
+
+Answer with JSON alone, of this shape:
+{"name": "the enum's name, or null to keep it",
+ "values": [{"value": 0, "name": "...", "comment": "... or null", "confidence": 0.0-1.0, "reason": "..."}],
+ "confidence": 0.0-1.0, "reason": "..."}
+A value the enum has is renamed; one it hasn't is added. Only propose what the code supports.
+{{/type.is_enum}}
+{{^type.is_enum}}
+Below is the {{type.kind}} {{type.name}} and the code that uses it. From how the code reads and
+writes it, propose a better name, C type and comment for each member{{^type.is_union}}, fields in the
+undefined bytes the code reads or writes{{/type.is_union}}, and a better name for the {{type.kind}}
+itself if its name says nothing. Use types the program already has or standard C types. Only
+propose what the code supports, and leave out what you'd keep as it is.
+
+Answer with JSON alone, of this shape:
+{"name": "the {{type.kind}}'s name, or null to keep it",
+ "members": [{ {{#type.is_union}}"ordinal": 0{{/type.is_union}}{{^type.is_union}}"offset": 0{{/type.is_union}}, "name": "...", "type": "C type, or null to keep it", "comment": "... or null", "confidence": 0.0-1.0, "reason": "..."}],
+ "confidence": 0.0-1.0, "reason": "..."}
+{{#type.is_union}}
+A member is named by its ordinal, from 0 in the order the union lists them.
+{{/type.is_union}}
+{{^type.is_union}}
+A member is named by its offset in bytes: one at a member's offset changes that member, one in
+undefined bytes is a new field there.
+{{/type.is_union}}
+{{/type.is_enum}}
+A reason is one short sentence.
+[[user]]
+{{#program.name}}
+{{> program}}
+
+{{/program.name}}
+The {{type.kind}} {{type.path}}, {{type.length}} bytes:
+```c
+{{type.c}}
+```
+{{#unseen_values.0}}
+
+Values the code uses that the enum hasn't: {{#unseen_values}}{{.}}{{^@last}}, {{/@last}}{{/unseen_values}}
+{{/unseen_values.0}}
+{{#functions.0}}
+
+The code using it, each function's lines around its uses (numbered):
+{{/functions.0}}
+{{#functions}}
+
+{{name}}{{#signature}}: {{signature}}{{/signature}}
+```c
+{{code}}
+```
+{{#accesses}}
+- {{#line}}line {{line}}: {{/line}}{{what}}
+{{/accesses}}
+{{/functions}}
+{{^functions.0}}
+
+No code using it was found.
+{{/functions.0}}
+{{#truncated.0}}
+
+(Left out to fit: {{#truncated}}{{.}}{{^@last}}, {{/@last}}{{/truncated}}.)
+{{/truncated.0}}

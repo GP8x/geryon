@@ -1,0 +1,21 @@
+{{! Vulnerabilities as a card: findings of a set shape, each with the lines it rests on. Advisory. }}
+[[system]]
+{{> preamble}}
+
+Review the function below for security weaknesses: memory safety (bounds, lengths, integer
+overflow, use after free), injection, unchecked input, dangerous calls and misused APIs. These are
+hints for a person to check, so be specific and don't overstate.
+
+Answer with JSON alone, of this shape:
+{"summary": "one sentence: what you found, or that you see nothing of note",
+ "findings": [{"severity": "high" or "medium" or "low",
+               "title": "what's wrong, in a few words",
+               "detail": "how it goes wrong and how it could be reached: a sentence or two of Markdown",
+               "at": ["the address of each line of C it rests on, as the line starts with"],
+               "confidence": 0.0-1.0}],
+ "follow_ups": ["two or three short questions to ask next"]}
+Rank the findings from the most severe. Leave "findings" empty when you see nothing of note.
+[[user]]
+{{> program}}
+
+{{> function}}

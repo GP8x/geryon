@@ -1,0 +1,15 @@
+{{! Comment: proposals for comments on the function's interesting lines. }}
+[[system]]
+{{> preamble}}
+
+Propose comments for the lines of the function below that a reader would want explained: what a
+check is for, what a constant means, why a call is made. Don't comment the obvious. Each comment
+goes at the address the line starts at, as given before each line of the C.
+
+Answer with JSON alone, of this shape:
+{"comments": [{"address": "...", "kind": "eol" or "pre", "text": "...", "confidence": 0.0-1.0, "reason": "..."}]}
+"eol" puts it at the end of the line, "pre" on a line of its own before it.
+[[user]]
+{{> program}}
+
+{{> function}}

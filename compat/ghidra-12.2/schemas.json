@@ -1,0 +1,3023 @@
+{
+  "data_type_archive": {
+    "Arrays": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Dimension",
+          "type": "IntField"
+        },
+        {
+          "name": "Length",
+          "type": "IntField"
+        },
+        {
+          "name": "Cat ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Cat ID"
+      ],
+      "key_name": "Array ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 1
+    },
+    "Built-in datatypes": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Class Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Calling Conventions": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "ID",
+      "key_type": "ByteField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Categories": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent ID"
+      ],
+      "key_name": "Category ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Component Data Types": {
+      "columns": [
+        {
+          "name": "Parent",
+          "type": "LongField"
+        },
+        {
+          "name": "Offset",
+          "type": "IntField"
+        },
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Field Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Component Size",
+          "type": "IntField"
+        },
+        {
+          "name": "Ordinal",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Composite Data Types": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Is Union",
+          "type": "BooleanField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Length",
+          "type": "IntField"
+        },
+        {
+          "name": "Alignment",
+          "type": "IntField"
+        },
+        {
+          "name": "Number Of Components",
+          "type": "IntField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Pack",
+          "type": "IntField"
+        },
+        {
+          "name": "MinAlign",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 6
+    },
+    "DT_PARENT_CHILD": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Child ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Child ID",
+        "Parent ID"
+      ],
+      "key_name": "KEY",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 0
+    },
+    "Data Type Archive": {
+      "columns": [
+        {
+          "name": "Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Data Type Archive IDs": {
+      "columns": [
+        {
+          "name": "Domain File ID",
+          "type": "StringField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Type",
+          "type": "ByteField"
+        },
+        {
+          "name": "Last Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Dirty Flag",
+          "type": "BooleanField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Archive ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "DataTypeManager": {
+      "columns": [
+        {
+          "name": "Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Default Settings": {
+      "columns": [
+        {
+          "name": "AssociationID",
+          "type": "LongField"
+        },
+        {
+          "name": "Settings Name Index",
+          "type": "ShortField"
+        },
+        {
+          "name": "Long Value",
+          "type": "LongField"
+        },
+        {
+          "name": "String Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "AssociationID"
+      ],
+      "key_name": "SettingsID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Default Settings Names": {
+      "columns": [
+        {
+          "name": "Settings Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "NameIndex",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Enumeration Data Types": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Size",
+          "type": "ByteField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Enum ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Enumeration Values": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Value",
+          "type": "LongField"
+        },
+        {
+          "name": "Enum ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "Enum ID"
+      ],
+      "key_name": "Enum Value ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Function Definitions": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Return Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Flags",
+          "type": "ByteField"
+        },
+        {
+          "name": "Call Conv ID",
+          "type": "ByteField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 2
+    },
+    "Function Parameters": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Ordinal",
+          "type": "IntField"
+        },
+        {
+          "name": "Data Type Length",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent ID"
+      ],
+      "key_name": "Parameter ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Metadata": {
+      "columns": [
+        {
+          "name": "Key",
+          "type": "StringField"
+        },
+        {
+          "name": "Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Pointers": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Length",
+          "type": "ByteField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID"
+      ],
+      "key_name": "Pointer ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 2
+    },
+    "Property Table": {
+      "columns": [
+        {
+          "name": "Value",
+          "type": "StringField"
+        },
+        {
+          "name": "Type",
+          "type": "ByteField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Property Name",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Typedefs": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Flags",
+          "type": "ShortField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Universal Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Universal Data Type ID"
+      ],
+      "key_name": "Typedef ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 2
+    }
+  },
+  "data_type_file": {
+    "Arrays": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Dimension",
+          "type": "IntField"
+        },
+        {
+          "name": "Length",
+          "type": "IntField"
+        },
+        {
+          "name": "Cat ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Cat ID"
+      ],
+      "key_name": "Array ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 1
+    },
+    "Built-in datatypes": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Class Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Calling Conventions": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "ID",
+      "key_type": "ByteField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Categories": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent ID"
+      ],
+      "key_name": "Category ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Component Data Types": {
+      "columns": [
+        {
+          "name": "Parent",
+          "type": "LongField"
+        },
+        {
+          "name": "Offset",
+          "type": "IntField"
+        },
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Field Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Component Size",
+          "type": "IntField"
+        },
+        {
+          "name": "Ordinal",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Composite Data Types": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Is Union",
+          "type": "BooleanField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Length",
+          "type": "IntField"
+        },
+        {
+          "name": "Alignment",
+          "type": "IntField"
+        },
+        {
+          "name": "Number Of Components",
+          "type": "IntField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Pack",
+          "type": "IntField"
+        },
+        {
+          "name": "MinAlign",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 6
+    },
+    "DT_PARENT_CHILD": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Child ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Child ID",
+        "Parent ID"
+      ],
+      "key_name": "KEY",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 0
+    },
+    "Data Type Archive IDs": {
+      "columns": [
+        {
+          "name": "Domain File ID",
+          "type": "StringField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Type",
+          "type": "ByteField"
+        },
+        {
+          "name": "Last Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Dirty Flag",
+          "type": "BooleanField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Archive ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "DataTypeManager": {
+      "columns": [
+        {
+          "name": "Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Default Settings": {
+      "columns": [
+        {
+          "name": "AssociationID",
+          "type": "LongField"
+        },
+        {
+          "name": "Settings Name Index",
+          "type": "ShortField"
+        },
+        {
+          "name": "Long Value",
+          "type": "LongField"
+        },
+        {
+          "name": "String Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "AssociationID"
+      ],
+      "key_name": "SettingsID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Default Settings Names": {
+      "columns": [
+        {
+          "name": "Settings Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "NameIndex",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Enumeration Data Types": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Size",
+          "type": "ByteField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Enum ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Enumeration Values": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Value",
+          "type": "LongField"
+        },
+        {
+          "name": "Enum ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "Enum ID"
+      ],
+      "key_name": "Enum Value ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Function Definitions": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Return Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Flags",
+          "type": "ByteField"
+        },
+        {
+          "name": "Call Conv ID",
+          "type": "ByteField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 2
+    },
+    "Function Parameters": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Ordinal",
+          "type": "IntField"
+        },
+        {
+          "name": "Data Type Length",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent ID"
+      ],
+      "key_name": "Parameter ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Pointers": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Length",
+          "type": "ByteField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID"
+      ],
+      "key_name": "Pointer ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 2
+    },
+    "Typedefs": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Flags",
+          "type": "ShortField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Universal Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Universal Data Type ID"
+      ],
+      "key_name": "Typedef ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 2
+    }
+  },
+  "new_archive": {
+    "file": [
+      {
+        "name": "Calling Conventions"
+      },
+      {
+        "name": "Built-in datatypes"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Built-in datatypes"
+      },
+      {
+        "name": "Categories"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "Categories"
+      },
+      {
+        "name": "Arrays"
+      },
+      {
+        "indexed_column": "Cat ID",
+        "name": "Arrays"
+      },
+      {
+        "name": "Typedefs"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Typedefs"
+      },
+      {
+        "indexed_column": "Universal Data Type ID",
+        "name": "Typedefs"
+      },
+      {
+        "name": "Composite Data Types"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Composite Data Types"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Composite Data Types"
+      },
+      {
+        "name": "Component Data Types"
+      },
+      {
+        "indexed_column": "Parent",
+        "name": "Component Data Types"
+      },
+      {
+        "name": "Function Definitions"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Function Definitions"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Function Definitions"
+      },
+      {
+        "name": "Function Parameters"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "Function Parameters"
+      },
+      {
+        "name": "Default Settings"
+      },
+      {
+        "indexed_column": "AssociationID",
+        "name": "Default Settings"
+      },
+      {
+        "name": "Default Settings Names"
+      },
+      {
+        "name": "Pointers"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Pointers"
+      },
+      {
+        "name": "Enumeration Data Types"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Enumeration Data Types"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Enumeration Data Types"
+      },
+      {
+        "name": "Enumeration Values"
+      },
+      {
+        "indexed_column": "Enum ID",
+        "name": "Enumeration Values"
+      },
+      {
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "indexed_column": "Child ID",
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "name": "Data Type Archive IDs"
+      },
+      {
+        "name": "DataTypeManager"
+      }
+    ],
+    "project": [
+      {
+        "name": "Data Type Archive"
+      },
+      {
+        "name": "Calling Conventions"
+      },
+      {
+        "name": "Built-in datatypes"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Built-in datatypes"
+      },
+      {
+        "name": "Categories"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "Categories"
+      },
+      {
+        "name": "Arrays"
+      },
+      {
+        "indexed_column": "Cat ID",
+        "name": "Arrays"
+      },
+      {
+        "name": "Typedefs"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Typedefs"
+      },
+      {
+        "indexed_column": "Universal Data Type ID",
+        "name": "Typedefs"
+      },
+      {
+        "name": "Composite Data Types"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Composite Data Types"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Composite Data Types"
+      },
+      {
+        "name": "Component Data Types"
+      },
+      {
+        "indexed_column": "Parent",
+        "name": "Component Data Types"
+      },
+      {
+        "name": "Function Definitions"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Function Definitions"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Function Definitions"
+      },
+      {
+        "name": "Function Parameters"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "Function Parameters"
+      },
+      {
+        "name": "Default Settings"
+      },
+      {
+        "indexed_column": "AssociationID",
+        "name": "Default Settings"
+      },
+      {
+        "name": "Default Settings Names"
+      },
+      {
+        "name": "Pointers"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Pointers"
+      },
+      {
+        "name": "Enumeration Data Types"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Enumeration Data Types"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Enumeration Data Types"
+      },
+      {
+        "name": "Enumeration Values"
+      },
+      {
+        "indexed_column": "Enum ID",
+        "name": "Enumeration Values"
+      },
+      {
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "indexed_column": "Child ID",
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "name": "Data Type Archive IDs"
+      },
+      {
+        "name": "DataTypeManager"
+      },
+      {
+        "name": "Property Table"
+      },
+      {
+        "name": "Metadata"
+      }
+    ]
+  },
+  "new_program": {
+    "metadata": {
+      "columns": [
+        {
+          "name": "Key",
+          "type": "StringField"
+        },
+        {
+          "name": "Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "metadata_table": "Metadata",
+    "tables": [
+      {
+        "name": "Program"
+      },
+      {
+        "name": "ADDRESS MAP"
+      },
+      {
+        "name": "Memory Blocks"
+      },
+      {
+        "name": "Sub Memory Blocks"
+      },
+      {
+        "name": "File Bytes"
+      },
+      {
+        "name": "Instructions"
+      },
+      {
+        "name": "Data"
+      },
+      {
+        "name": "Comments"
+      },
+      {
+        "name": "Comment History"
+      },
+      {
+        "indexed_column": "Address",
+        "name": "Comment History"
+      },
+      {
+        "name": "Prototypes"
+      },
+      {
+        "name": "ContextTable"
+      },
+      {
+        "name": "Function Data"
+      },
+      {
+        "name": "Thunk Functions"
+      },
+      {
+        "indexed_column": "Linked Function ID",
+        "name": "Thunk Functions"
+      },
+      {
+        "name": "Symbols"
+      },
+      {
+        "indexed_column": "Address",
+        "name": "Symbols"
+      },
+      {
+        "indexed_column": "Name",
+        "name": "Symbols"
+      },
+      {
+        "indexed_column": "Namespace",
+        "name": "Symbols"
+      },
+      {
+        "indexed_column": "Locator Hash",
+        "name": "Symbols"
+      },
+      {
+        "indexed_column": "Primary",
+        "name": "Symbols"
+      },
+      {
+        "indexed_column": "ExtOrigImportName",
+        "name": "Symbols"
+      },
+      {
+        "indexed_column": "ExtProgAddr",
+        "name": "Symbols"
+      },
+      {
+        "name": "Label History"
+      },
+      {
+        "indexed_column": "Address",
+        "name": "Label History"
+      },
+      {
+        "name": "Variable Storage"
+      },
+      {
+        "indexed_column": "Hash",
+        "name": "Variable Storage"
+      },
+      {
+        "name": "FROM REFS"
+      },
+      {
+        "name": "TO REFS"
+      },
+      {
+        "name": "Equates"
+      },
+      {
+        "indexed_column": "Equate Name",
+        "name": "Equates"
+      },
+      {
+        "name": "Equate References"
+      },
+      {
+        "indexed_column": "Equate ID",
+        "name": "Equate References"
+      },
+      {
+        "indexed_column": "Equate Reference",
+        "name": "Equate References"
+      },
+      {
+        "name": "Calling Conventions"
+      },
+      {
+        "name": "Built-in datatypes"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Built-in datatypes"
+      },
+      {
+        "name": "Categories"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "Categories"
+      },
+      {
+        "name": "Arrays"
+      },
+      {
+        "indexed_column": "Cat ID",
+        "name": "Arrays"
+      },
+      {
+        "name": "Typedefs"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Typedefs"
+      },
+      {
+        "indexed_column": "Universal Data Type ID",
+        "name": "Typedefs"
+      },
+      {
+        "name": "Composite Data Types"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Composite Data Types"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Composite Data Types"
+      },
+      {
+        "name": "Component Data Types"
+      },
+      {
+        "indexed_column": "Parent",
+        "name": "Component Data Types"
+      },
+      {
+        "name": "Function Definitions"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Function Definitions"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Function Definitions"
+      },
+      {
+        "name": "Function Parameters"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "Function Parameters"
+      },
+      {
+        "name": "Default Settings"
+      },
+      {
+        "indexed_column": "AssociationID",
+        "name": "Default Settings"
+      },
+      {
+        "name": "Default Settings Names"
+      },
+      {
+        "name": "Pointers"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Pointers"
+      },
+      {
+        "name": "Enumeration Data Types"
+      },
+      {
+        "indexed_column": "Category ID",
+        "name": "Enumeration Data Types"
+      },
+      {
+        "indexed_column": "Source Data Type ID",
+        "name": "Enumeration Data Types"
+      },
+      {
+        "name": "Enumeration Values"
+      },
+      {
+        "indexed_column": "Enum ID",
+        "name": "Enumeration Values"
+      },
+      {
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "indexed_column": "Child ID",
+        "name": "DT_PARENT_CHILD"
+      },
+      {
+        "name": "Data Type Archive IDs"
+      },
+      {
+        "name": "Instance Settings"
+      },
+      {
+        "indexed_column": "AssociationID",
+        "name": "Instance Settings"
+      },
+      {
+        "name": "Instance Settings Names"
+      },
+      {
+        "name": "DataTypeManager"
+      },
+      {
+        "name": "Properties"
+      },
+      {
+        "name": "Bookmark Types"
+      },
+      {
+        "name": "Trees"
+      },
+      {
+        "indexed_column": "Name",
+        "name": "Trees"
+      },
+      {
+        "name": "Relocations"
+      },
+      {
+        "indexed_column": "Address",
+        "name": "Relocations"
+      },
+      {
+        "name": "Parent/Child Relationships0"
+      },
+      {
+        "indexed_column": "Parent ID",
+        "name": "Parent/Child Relationships0"
+      },
+      {
+        "indexed_column": "Child ID",
+        "name": "Parent/Child Relationships0"
+      },
+      {
+        "name": "Module Table0"
+      },
+      {
+        "indexed_column": "Name",
+        "name": "Module Table0"
+      },
+      {
+        "name": "Fragment Table0"
+      },
+      {
+        "indexed_column": "Name",
+        "name": "Fragment Table0"
+      },
+      {
+        "name": "Property Table"
+      }
+    ]
+  },
+  "note": "Tables present in a freshly created database. Tables created on demand (e.g. per-property-map tables) are not listed.",
+  "program": {
+    "ADDRESS MAP": {
+      "columns": [
+        {
+          "name": "Space Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Segment",
+          "type": "IntField"
+        },
+        {
+          "name": "Deleted",
+          "type": "BooleanField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Arrays": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Dimension",
+          "type": "IntField"
+        },
+        {
+          "name": "Length",
+          "type": "IntField"
+        },
+        {
+          "name": "Cat ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Cat ID"
+      ],
+      "key_name": "Array ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 1
+    },
+    "Bookmark Types": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Built-in datatypes": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Class Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Calling Conventions": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "ID",
+      "key_type": "ByteField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Categories": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent ID"
+      ],
+      "key_name": "Category ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Comment History": {
+      "columns": [
+        {
+          "name": "Address",
+          "type": "LongField"
+        },
+        {
+          "name": "Comment Type",
+          "type": "ByteField"
+        },
+        {
+          "name": "Pos1",
+          "type": "IntField"
+        },
+        {
+          "name": "Pos2",
+          "type": "IntField"
+        },
+        {
+          "name": "String Data",
+          "type": "StringField"
+        },
+        {
+          "name": "User",
+          "type": "StringField"
+        },
+        {
+          "name": "Date",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Address"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Comments": {
+      "columns": [
+        {
+          "name": "EOL",
+          "type": "StringField"
+        },
+        {
+          "name": "Pre",
+          "type": "StringField"
+        },
+        {
+          "name": "Post",
+          "type": "StringField"
+        },
+        {
+          "name": "Plate",
+          "type": "StringField"
+        },
+        {
+          "name": "Repeatable",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Address",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Component Data Types": {
+      "columns": [
+        {
+          "name": "Parent",
+          "type": "LongField"
+        },
+        {
+          "name": "Offset",
+          "type": "IntField"
+        },
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Field Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Component Size",
+          "type": "IntField"
+        },
+        {
+          "name": "Ordinal",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Composite Data Types": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Is Union",
+          "type": "BooleanField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Length",
+          "type": "IntField"
+        },
+        {
+          "name": "Alignment",
+          "type": "IntField"
+        },
+        {
+          "name": "Number Of Components",
+          "type": "IntField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Pack",
+          "type": "IntField"
+        },
+        {
+          "name": "MinAlign",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 6
+    },
+    "ContextTable": {
+      "columns": [
+        {
+          "name": "Register Context",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Keys",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "DT_PARENT_CHILD": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Child ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Child ID",
+        "Parent ID"
+      ],
+      "key_name": "KEY",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 0
+    },
+    "Data": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Address",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 0
+    },
+    "Data Type Archive IDs": {
+      "columns": [
+        {
+          "name": "Domain File ID",
+          "type": "StringField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Type",
+          "type": "ByteField"
+        },
+        {
+          "name": "Last Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Dirty Flag",
+          "type": "BooleanField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Archive ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "DataTypeManager": {
+      "columns": [
+        {
+          "name": "Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Default Settings": {
+      "columns": [
+        {
+          "name": "AssociationID",
+          "type": "LongField"
+        },
+        {
+          "name": "Settings Name Index",
+          "type": "ShortField"
+        },
+        {
+          "name": "Long Value",
+          "type": "LongField"
+        },
+        {
+          "name": "String Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "AssociationID"
+      ],
+      "key_name": "SettingsID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Default Settings Names": {
+      "columns": [
+        {
+          "name": "Settings Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "NameIndex",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Enumeration Data Types": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Size",
+          "type": "ByteField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Enum ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Enumeration Values": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Value",
+          "type": "LongField"
+        },
+        {
+          "name": "Enum ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "Enum ID"
+      ],
+      "key_name": "Enum Value ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Equate References": {
+      "columns": [
+        {
+          "name": "Equate ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Equate Reference",
+          "type": "LongField"
+        },
+        {
+          "name": "Operand Index",
+          "type": "ShortField"
+        },
+        {
+          "name": "Varnode Hash",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Equate ID",
+        "Equate Reference"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 1
+    },
+    "Equates": {
+      "columns": [
+        {
+          "name": "Equate Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Equate Value",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Equate Name"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "FROM REFS": {
+      "columns": [
+        {
+          "name": "Number of Refs",
+          "type": "IntField"
+        },
+        {
+          "name": "Ref Data",
+          "type": "BinaryField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "From Address",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "File Bytes": {
+      "columns": [
+        {
+          "name": "Filename",
+          "type": "StringField"
+        },
+        {
+          "name": "Offset",
+          "type": "LongField"
+        },
+        {
+          "name": "Size",
+          "type": "LongField"
+        },
+        {
+          "name": "Chain Buffer IDs",
+          "type": "BinaryField"
+        },
+        {
+          "name": "Layered Chain Buffer IDs",
+          "type": "BinaryField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Fragment Table0": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comments",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "Name"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Function Data": {
+      "columns": [
+        {
+          "name": "Return DataType ID",
+          "type": "LongField"
+        },
+        {
+          "name": "StackPurge",
+          "type": "IntField"
+        },
+        {
+          "name": "StackReturnOffset",
+          "type": "IntField"
+        },
+        {
+          "name": "StackLocalSize",
+          "type": "IntField"
+        },
+        {
+          "name": "Flags",
+          "type": "ByteField"
+        },
+        {
+          "name": "Calling Convention ID",
+          "type": "ByteField"
+        },
+        {
+          "name": "Return Storage",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 3
+    },
+    "Function Definitions": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Return Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Flags",
+          "type": "ByteField"
+        },
+        {
+          "name": "Call Conv ID",
+          "type": "ByteField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Source Data Type ID"
+      ],
+      "key_name": "Data Type ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 2
+    },
+    "Function Parameters": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "Ordinal",
+          "type": "IntField"
+        },
+        {
+          "name": "Data Type Length",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Parent ID"
+      ],
+      "key_name": "Parameter ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Instance Settings": {
+      "columns": [
+        {
+          "name": "AssociationID",
+          "type": "LongField"
+        },
+        {
+          "name": "Settings Name Index",
+          "type": "ShortField"
+        },
+        {
+          "name": "Long Value",
+          "type": "LongField"
+        },
+        {
+          "name": "String Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "AssociationID"
+      ],
+      "key_name": "SettingsID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Instance Settings Names": {
+      "columns": [
+        {
+          "name": "Settings Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "NameIndex",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Instructions": {
+      "columns": [
+        {
+          "name": "Proto ID",
+          "type": "IntField"
+        },
+        {
+          "name": "Flags",
+          "type": "ByteField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Address",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 1
+    },
+    "Label History": {
+      "columns": [
+        {
+          "name": "Address",
+          "type": "LongField"
+        },
+        {
+          "name": "Action",
+          "type": "ByteField"
+        },
+        {
+          "name": "Labels",
+          "type": "StringField"
+        },
+        {
+          "name": "User",
+          "type": "StringField"
+        },
+        {
+          "name": "Date",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Address"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Memory Blocks": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comments",
+          "type": "StringField"
+        },
+        {
+          "name": "Source Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Flags",
+          "type": "ByteField"
+        },
+        {
+          "name": "Start Address",
+          "type": "LongField"
+        },
+        {
+          "name": "Length",
+          "type": "LongField"
+        },
+        {
+          "name": "Segment",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 3
+    },
+    "Module Table0": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Comments",
+          "type": "StringField"
+        },
+        {
+          "name": "ChildCount",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Name"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Parent/Child Relationships0": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Child ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Child Index",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Child ID",
+        "Parent ID"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 0
+    },
+    "Pointers": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Length",
+          "type": "ByteField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID"
+      ],
+      "key_name": "Pointer ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 2
+    },
+    "Program": {
+      "columns": [
+        {
+          "name": "Value",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Properties": {
+      "columns": [
+        {
+          "name": "Type",
+          "type": "ByteField"
+        },
+        {
+          "name": "Object Class",
+          "type": "StringField"
+        },
+        {
+          "name": "Version",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Name",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Property Table": {
+      "columns": [
+        {
+          "name": "Value",
+          "type": "StringField"
+        },
+        {
+          "name": "Type",
+          "type": "ByteField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Property Name",
+      "key_type": "StringField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Prototypes": {
+      "columns": [
+        {
+          "name": "Bytes",
+          "type": "BinaryField"
+        },
+        {
+          "name": "Address",
+          "type": "LongField"
+        },
+        {
+          "name": "InDelaySlot",
+          "type": "BooleanField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Keys",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Range Map - Fragment Addresses0": {
+      "columns": [
+        {
+          "name": "To",
+          "type": "LongField"
+        },
+        {
+          "name": "Value",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Value"
+      ],
+      "key_name": "From",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 0
+    },
+    "Relocations": {
+      "columns": [
+        {
+          "name": "Address",
+          "type": "LongField"
+        },
+        {
+          "name": "Status",
+          "type": "ByteField"
+        },
+        {
+          "name": "Type",
+          "type": "IntField"
+        },
+        {
+          "name": "Values",
+          "type": "BinaryField"
+        },
+        {
+          "name": "Bytes",
+          "type": "BinaryField"
+        },
+        {
+          "name": "Symbol Name",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "Address"
+      ],
+      "key_name": "Index",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 6
+    },
+    "Sub Memory Blocks": {
+      "columns": [
+        {
+          "name": "Parent ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Type",
+          "type": "ByteField"
+        },
+        {
+          "name": "Length",
+          "type": "LongField"
+        },
+        {
+          "name": "Starting Offset",
+          "type": "LongField"
+        },
+        {
+          "name": "Source ID",
+          "type": "IntField"
+        },
+        {
+          "name": "Source Address/Offset",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 3
+    },
+    "Symbols": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Address",
+          "type": "LongField"
+        },
+        {
+          "name": "Namespace",
+          "type": "LongField"
+        },
+        {
+          "name": "Symbol Type",
+          "type": "ByteField"
+        },
+        {
+          "name": "Flags",
+          "type": "ByteField"
+        },
+        {
+          "name": "Locator Hash",
+          "type": "LongField"
+        },
+        {
+          "name": "Primary",
+          "type": "LongField"
+        },
+        {
+          "name": "Datatype",
+          "type": "LongField"
+        },
+        {
+          "name": "Variable Offset",
+          "type": "IntField"
+        },
+        {
+          "name": "ExtOrigImportName",
+          "type": "StringField"
+        },
+        {
+          "name": "ExtProgAddr",
+          "type": "StringField"
+        },
+        {
+          "name": "Comment",
+          "type": "StringField"
+        },
+        {
+          "name": "LibPath",
+          "type": "StringField"
+        },
+        {
+          "name": "LibOrdinal",
+          "type": "IntField"
+        }
+      ],
+      "indexed_columns": [
+        "Address",
+        "ExtOrigImportName",
+        "ExtProgAddr",
+        "Locator Hash",
+        "Name",
+        "Namespace",
+        "Primary"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [
+        "Comment",
+        "Datatype",
+        "ExtOrigImportName",
+        "ExtProgAddr",
+        "LibOrdinal",
+        "LibPath",
+        "Locator Hash",
+        "Primary",
+        "Variable Offset"
+      ],
+      "variable_length": true,
+      "version": 5
+    },
+    "TO REFS": {
+      "columns": [
+        {
+          "name": "Number of Refs",
+          "type": "IntField"
+        },
+        {
+          "name": "Ref Data",
+          "type": "BinaryField"
+        },
+        {
+          "name": "Ref Level",
+          "type": "ByteField"
+        }
+      ],
+      "indexed_columns": [],
+      "key_name": "To Address",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 1
+    },
+    "Thunk Functions": {
+      "columns": [
+        {
+          "name": "Linked Function ID",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Linked Function ID"
+      ],
+      "key_name": "ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": false,
+      "version": 0
+    },
+    "Trees": {
+      "columns": [
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Modification Number",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Name"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 0
+    },
+    "Typedefs": {
+      "columns": [
+        {
+          "name": "Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Flags",
+          "type": "ShortField"
+        },
+        {
+          "name": "Name",
+          "type": "StringField"
+        },
+        {
+          "name": "Category ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Archive ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Universal Data Type ID",
+          "type": "LongField"
+        },
+        {
+          "name": "Source Sync Time",
+          "type": "LongField"
+        },
+        {
+          "name": "Last Change Time",
+          "type": "LongField"
+        }
+      ],
+      "indexed_columns": [
+        "Category ID",
+        "Universal Data Type ID"
+      ],
+      "key_name": "Typedef ID",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 2
+    },
+    "Variable Storage": {
+      "columns": [
+        {
+          "name": "Hash",
+          "type": "LongField"
+        },
+        {
+          "name": "Storage",
+          "type": "StringField"
+        }
+      ],
+      "indexed_columns": [
+        "Hash"
+      ],
+      "key_name": "Key",
+      "key_type": "LongField",
+      "sparse_columns": [],
+      "variable_length": true,
+      "version": 2
+    }
+  }
+}

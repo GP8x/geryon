@@ -1,0 +1,6 @@
+DRCOV VERSION: 2
+DRCOV FLAVOR: drcov
+Module Table: version 2, count 1
+Columns: id, base, end, entry, path
+ 0, 0x400000
+BB Table: 0 bbs

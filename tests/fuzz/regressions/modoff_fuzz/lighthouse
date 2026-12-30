@@ -1,0 +1,7 @@
+# a comment
+; another
+boombox.exe+3a06
+boombox.exe+0x3a10
+
+libstdc++.so.6+0x1a2b 12
+libc.so.6+1000,4

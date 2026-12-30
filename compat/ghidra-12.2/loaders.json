@@ -1,0 +1,177 @@
+{
+  "Android APK": {
+    "class": "ApkLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Common Object File Format (COFF)": {
+    "class": "CoffLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Compact Dalvik Executable (CDEX)": {
+    "class": "CDexLoader",
+    "tier": "UNTARGETED_LOADER",
+    "tier_priority": 100
+  },
+  "DYLD Cache": {
+    "class": "DyldCacheLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Dalvik Executable (DEX)": {
+    "class": "DexLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Debug Symbols (DBG)": {
+    "class": "DbgLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Decompiler Debug XML": {
+    "class": "DecompileDebugXmlLoader",
+    "tier": "SPECIALIZED_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Dump File Loader": {
+    "class": "DumpFileLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Executable and Linking Format (ELF)": {
+    "class": "ElfLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Extracted DYLD Component": {
+    "class": "DyldCacheExtractLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 49
+  },
+  "Extracted Mach-O File Set Entry": {
+    "class": "MachoFileSetExtractLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 49
+  },
+  "GZF Input Format": {
+    "class": "GzfLoader",
+    "tier": "SPECIALIZED_TARGET_LOADER",
+    "tier_priority": 0
+  },
+  "GZT Input Format": {
+    "class": "GztLoader",
+    "tier": "SPECIALIZED_TARGET_LOADER",
+    "tier_priority": 0
+  },
+  "Ghidra Data Type Archive Format": {
+    "class": "GdtLoader",
+    "tier": "SPECIALIZED_TARGET_LOADER",
+    "tier_priority": 0
+  },
+  "Intel Hex": {
+    "class": "IntelHexLoader",
+    "tier": "UNTARGETED_LOADER",
+    "tier_priority": 50
+  },
+  "Java Class File": {
+    "class": "JavaLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "MS Common Object File Format (COFF)": {
+    "class": "MSCoffLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Mac OS X Mach-O": {
+    "class": "MachoLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Module Definition (DEF)": {
+    "class": "DefLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Motorola Hex": {
+    "class": "MotorolaHexLoader",
+    "tier": "UNTARGETED_LOADER",
+    "tier_priority": 50
+  },
+  "New Executable (NE)": {
+    "class": "NeLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Object Module Format (OMF-51)": {
+    "class": "Omf51Loader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Old-style DOS Executable (COM)": {
+    "class": "ComLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Old-style DOS Executable (MZ)": {
+    "class": "MzLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 60
+  },
+  "Portable Executable (PE)": {
+    "class": "PeLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Preferred Executable Format (PEF)": {
+    "class": "PefLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Program Mapfile (MAP)": {
+    "class": "MapLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Raw Binary": {
+    "class": "BinaryLoader",
+    "tier": "UNTARGETED_LOADER",
+    "tier_priority": 100
+  },
+  "Relocatable Object Module Format (OMF)": {
+    "class": "OmfLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "SARIF Input Format": {
+    "class": "SarifLoader",
+    "tier": "SPECIALIZED_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "System Object Model (SOM)": {
+    "class": "SomLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "Tenet Trace Format": {
+    "class": "TenetLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 0
+  },
+  "Tenet++ Trace Format": {
+    "class": "TenetPlusPlusLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 0
+  },
+  "UNIX A.out": {
+    "class": "UnixAoutLoader",
+    "tier": "GENERIC_TARGET_LOADER",
+    "tier_priority": 50
+  },
+  "XML Input Format": {
+    "class": "XmlLoader",
+    "tier": "SPECIALIZED_TARGET_LOADER",
+    "tier_priority": 50
+  }
+}

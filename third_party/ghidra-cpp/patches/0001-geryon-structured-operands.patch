@@ -1,0 +1,249 @@
+--- a/context.hh	2026-10-29 13:24:02.692742376 +0000
++++ b/context.hh	2026-10-29 13:59:02.975897485 +0000
+@@ -97,8 +97,8 @@
+   friend class ParserWalkerChange;
+ public:
+   static constexpr int4 MAX_DEPTH = 32;			///< Maximum subconstructor depth in a single instruction
+-  static constexpr int4 MAX_OPERAND = 20;		///< Maximum operands for a single constructor
+-  static constexpr int4 MAX_INSTRUCTION_LEN = 16;	///< Maximum number of bytes in a single instruction
++  static constexpr int4 MAX_OPERAND = 64;		///< Maximum operands for a single constructor (Geryon: was 20; some PowerPC AltiVec ones have more)
++  static constexpr int4 MAX_INSTRUCTION_LEN = 256;	///< Maximum number of bytes in a single instruction (Geryon: was 16; JVM switches are longer)
+   static constexpr int4 INITIAL_STATE_NUM = 64;		///< Recommended number of initial states
+   static constexpr int4 STATE_GROWTH = 64;		///< Number of states to add for each expansion
+   /// \brief Possible states of the ParserContext
+@@ -111,7 +111,7 @@
+   Translate *translate;			///< The parent instruction parser
+   parse_state parsestate;		///< Overall state of the parse
+   AddrSpace *const_space;		///< Address space for constants
+-  uint1 buf[MAX_INSTRUCTION_LEN];	///< Buffer of bytes in the instruction stream
++  uint1 buf[MAX_INSTRUCTION_LEN + 8] = {};	///< Buffer of bytes in the instruction stream (Geryon: padded for word reads at the end)
+   uintm *context;			///< Pointer to local context
+   int4 contextsize;			///< Number of entries in local context array
+   ContextCache *contcache;   		///< Interface for getting/setting context
+@@ -259,6 +259,7 @@
+   alloc = state.size() - 2;	// Number of allocations left
+   walker.context=this;
+   walker.baseState();
++  base_state->hand = FixedHandle();	// Geryon: handles start empty, as Java's do
+ }
+ 
+ /// The next available node is linked to the current active node in the walker at the given operand index.
+@@ -273,6 +274,7 @@
+   ConstructState *opstate = state[alloc--];
+   opstate->parent = walker.point;
+   opstate->ct = (Constructor *)0;
++  opstate->hand = FixedHandle();	// Geryon: an operand nothing resolves stays an invalid handle
+   walker.point->resolve[i] = opstate;
+   if (walker.depth > MAX_DEPTH-2)
+     throw LowlevelError("SLEIGH exceeded maximum parse depth");
+--- a/slghsymbol.hh	2026-10-29 13:15:40.770294087 +0000
++++ b/slghsymbol.hh	2026-10-29 13:15:40.780563052 +0000
+@@ -503,6 +503,9 @@
+   TokenPattern *getPattern(void) const { return pattern; }
+   void setMinimumLength(int4 l) { minimumlength = l; }
+   int4 getMinimumLength(void) const { return minimumlength; }
++  const vector<string> &getPrintPieces(void) const { return printpiece; }	///< Geryon: the display pieces (operands as "\nA"...)
++  int4 getFirstWhitespace(void) const { return firstwhitespace; }	///< Geryon: index of the piece ending the mnemonic, or -1
++  int4 getFlowthruIndex(void) const { return flowthruindex; }	///< Geryon: the operand printed in this constructor's place, or -1
+   void setId(uintm i) { id = i; }
+   uintm getId(void) const { return id; }
+   void setLineno(int4 ln) { lineno = ln; }
+--- a/sleigh.hh	2026-10-29 13:15:40.771603901 +0000
++++ b/sleigh.hh	2026-10-29 17:40:13.935668375 +0000
+@@ -141,7 +141,12 @@
+   AddrSpace *generatePointer(const VarnodeTpl *vntpl,VarnodeData &vn);
+   void generatePointerAdd(PcodeData *op,const VarnodeTpl *vntpl);
+   void setUniqueOffset(const Address &addr);	///< Set uniquifying bits for the current instruction
++  bool inDelaySlot;			///< Geryon: building a delay-slot instruction (no flow override there)
++  bool dumpFlowOverride(OpTpl *op);	///< Geryon: Java's PcodeEmit.dumpFlowOverride
++  void dumpNullReturn(void);		///< Geryon: a RETURN to address 0, after an overriding call
+ public:
++  int4 flowOverride;			///< Geryon: FlowOverride ordinal still to apply (0: none)
++  uintb returnLocation;			///< Geryon: the unique temporary an overriding return goes through
+   SleighBuilder(ParserWalker *w,DisassemblyCache *dcache,PcodeCacher *pc,AddrSpace *cspc,AddrSpace *uspc,uint4 umask);
+   virtual void appendBuild(OpTpl *bld,int4 secnum);
+   virtual void delaySlot(OpTpl *op);
+@@ -165,6 +170,7 @@
+   ContextCache *cache;			///< Cache of recently used context values
+   mutable DisassemblyCache *discache;	///< Cache of recently parsed instructions
+   mutable PcodeCacher pcode_cache;	///< Cache of p-code data just prior to emitting
++  mutable int4 flowOverride = 0;	///< Geryon: FlowOverride ordinal oneInstruction applies
+   void clearForDelete(void);		///< Delete the context and disassembly caches
+ protected:
+   ParserContext *obtainContext(const Address &addr,ParserContext::parse_state state) const;
+@@ -181,6 +187,9 @@
+   virtual int4 instructionLength(const Address &baseaddr) const;
+   virtual int4 oneInstruction(PcodeEmit &emit,const Address &baseaddr) const;
+   virtual int4 printAssembly(AssemblyEmit &emit,const Address &baseaddr) const;
++  ParserContext *parseFresh(const Address &addr,ParserContext::parse_state state) const;	///< Geryon: parse ignoring any cached parse at the address
++  void operandPcode(ParserWalker &walker,PcodeEmit &emit,const Address &addr) const;	///< Geryon: p-code of the sub-constructor at the walker
++  void setFlowOverride(int4 val) const { flowOverride = val; }	///< Geryon: NONE 0, BRANCH 1, CALL 2, CALL_RETURN 3, RETURN 4
+ };
+ 
+ /** \page sleigh SLEIGH
+--- a/sleigh.cc	2026-10-29 13:15:40.772682155 +0000
++++ b/sleigh.cc	2026-10-29 17:40:13.935769766 +0000
+@@ -222,6 +222,8 @@
+ 
+ {				// Dump on op through low-level dump interface
+ 				// filling in dynamic loads and stores if necessary
++  if (flowOverride != 0 && !inDelaySlot && op->getOut() == (VarnodeTpl *)0 && dumpFlowOverride(op))
++    return;			// Geryon: the listing's flow override replaced it
+   PcodeData *thisop;
+   VarnodeData *invars;
+   VarnodeData *loadvars;
+@@ -338,6 +340,81 @@
+   uniq_space = uspc;
+   uniquemask = umask;
+   uniqueoffset = (walker->getAddr().getOffset() & uniquemask)<<8;
++  inDelaySlot = false;
++  flowOverride = 0;
++  returnLocation = 0;
++}
++
++/// Geryon: a RETURN to constant address 0 (PcodeEmit.dumpNullReturn)
++void SleighBuilder::dumpNullReturn(void)
++
++{
++  OpTpl ret(CPUI_RETURN);
++  ret.addInput(new VarnodeTpl(ConstTpl(const_space),ConstTpl(ConstTpl::real,0),ConstTpl(ConstTpl::real,const_space->getAddrSize())));
++  dump(&ret);
++}
++
++/// Geryon: Java's PcodeEmit.dumpFlowOverride. The first call, branch or return op without
++/// an output takes the override (Java's PcodeEmit); a conditional branch, which Java
++/// rewrites with a label, is left as it is (not yet ported).
++/// \param op is the op about to be dumped
++/// \return \b true if the override replaced it
++bool SleighBuilder::dumpFlowOverride(OpTpl *op)
++
++{
++  OpCode opc = op->getOpcode();
++  int4 kind = flowOverride;
++  auto special = [op]() {
++    ConstTpl::const_type t = op->getIn(0)->getOffset().getType();
++    return t == ConstTpl::j_relative || t == ConstTpl::j_start || t == ConstTpl::j_next || t == ConstTpl::j_next2;
++  };
++  auto emit = [this,op](OpCode oc) {
++    OpTpl rep(oc);
++    for(int4 i=0;i<op->numInput();++i) rep.addInput(new VarnodeTpl(*op->getIn(i)));
++    dump(&rep);
++  };
++  if (kind == 1) {			// BRANCH
++    if (opc == CPUI_CALL) { flowOverride = 0; emit(CPUI_BRANCH); return true; }
++    if (opc == CPUI_CALLIND || opc == CPUI_RETURN) { flowOverride = 0; emit(CPUI_BRANCHIND); return true; }
++    return false;
++  }
++  if (kind == 2 || kind == 3) {		// CALL, CALL_RETURN
++    bool ret = (kind == 3);
++    if (opc == CPUI_BRANCH) {
++      if (special()) return false;
++      flowOverride = 0; emit(CPUI_CALL);
++      if (ret) dumpNullReturn();
++      return true;
++    }
++    if (opc == CPUI_BRANCHIND || opc == CPUI_RETURN) {
++      flowOverride = 0; emit(CPUI_CALLIND);
++      if (ret) dumpNullReturn();
++      return true;
++    }
++    if ((opc == CPUI_CALL || opc == CPUI_CALLIND) && ret) {
++      flowOverride = 0; dump(op);
++      dumpNullReturn();
++      return true;
++    }
++    return false;
++  }
++  if (kind == 4) {			// RETURN
++    if (opc == CPUI_BRANCH || opc == CPUI_CALL) {
++      if (special()) return false;
++      flowOverride = 0;
++      uint4 ptrSize = walker->getCurSpace()->getAddrSize();
++      OpTpl copy(CPUI_COPY);
++      copy.setOutput(new VarnodeTpl(ConstTpl(uniq_space),ConstTpl(ConstTpl::real,returnLocation),ConstTpl(ConstTpl::real,ptrSize)));
++      copy.addInput(new VarnodeTpl(ConstTpl(const_space),op->getIn(0)->getOffset(),ConstTpl(ConstTpl::real,ptrSize)));
++      dump(&copy);
++      OpTpl ret(CPUI_RETURN);
++      ret.addInput(new VarnodeTpl(ConstTpl(uniq_space),ConstTpl(ConstTpl::real,returnLocation),ConstTpl(ConstTpl::real,ptrSize)));
++      dump(&ret);
++      return true;
++    }
++    if (opc == CPUI_BRANCHIND || opc == CPUI_CALLIND) { flowOverride = 0; emit(CPUI_RETURN); return true; }
++  }
++  return false;
+ }
+ 
+ void SleighBuilder::appendBuild(OpTpl *bld,int4 secnum)
+@@ -388,7 +465,10 @@
+     ParserWalker newwalker( pos );
+     walker = &newwalker;
+     walker->baseState();
++    bool wasInDelaySlot = inDelaySlot;
++    inDelaySlot = true;			// Geryon: as Java's, delay slots take no flow override
+     build(walker->getConstructor()->getTempl(),-1); // Build the whole delay slot
++    inDelaySlot = wasInDelaySlot;
+     fallOffset += len;
+     bytecount += len;
+   } while(bytecount < delaySlotByteCnt);
+@@ -609,7 +689,7 @@
+ void Sleigh::resolve(ParserContext &pos) const
+ 
+ {
+-  loader->loadFill(pos.getBuffer(),16,pos.getAddr());
++  loader->loadFill(pos.getBuffer(),ParserContext::MAX_INSTRUCTION_LEN,pos.getAddr());	// Geryon: was 16
+   ParserWalkerChange walker(&pos);
+   pos.deallocateState(walker);	// Clear the previous resolve and initialize the walker
+   Constructor *ct,*subct;
+@@ -719,6 +799,43 @@
+   return pos->getLength();
+ }
+ 
++/// Geryon: as obtainContext(), but the instruction is always parsed again (reloading its
++/// bytes and context), so a caller can parse different bytes or context at one address.
++/// \param addr is the address of the instruction
++/// \param state is the parse state wanted
++/// \return the parsed context
++ParserContext *Sleigh::parseFresh(const Address &addr,ParserContext::parse_state state) const
++
++{
++  ParserContext *pos = discache->getParserContext(addr);
++  pos->setParserState(ParserContext::uninitialized);
++  return obtainContext(addr,state);
++}
++
++/// Geryon: emit the p-code of just the sub-constructor the walker is at, as Java's
++/// SleighInstructionPrototype.getPcode(context, opIndex) does for an operand.
++/// \param walker is positioned at the operand's constructor (and is left there)
++/// \param emit receives the p-code
++/// \param addr is the address of the instruction
++void Sleigh::operandPcode(ParserWalker &walker,PcodeEmit &emit,const Address &addr) const
++
++{
++  ConstructTpl *templ = walker.getConstructor()->getTempl();
++  if (templ == (ConstructTpl *)0) return;
++  pcode_cache.clear();
++  // Java's operand emitter has no instruction context: a crossbuild or a delay slot fails
++  class OperandBuilder : public SleighBuilder {
++  public:
++    using SleighBuilder::SleighBuilder;
++    virtual void delaySlot(OpTpl *op) { throw LowlevelError("delay slot in operand p-code"); }
++    virtual void appendCrossBuild(OpTpl *bld,int4 secnum) { throw LowlevelError("crossbuild in operand p-code"); }
++  };
++  OperandBuilder builder(&walker,discache,&pcode_cache,getConstantSpace(),getUniqueSpace(),unique_allocatemask);
++  builder.build(templ,-1);
++  pcode_cache.resolveRelatives();
++  pcode_cache.emit(addr,&emit);
++}
++
+ int4 Sleigh::printAssembly(AssemblyEmit &emit,const Address &baseaddr) const
+ 
+ {
+@@ -770,6 +887,8 @@
+   walker.baseState();
+   pcode_cache.clear();
+   SleighBuilder builder(&walker,discache,&pcode_cache,getConstantSpace(),getUniqueSpace(),unique_allocatemask);
++  builder.flowOverride = flowOverride;	// Geryon
++  builder.returnLocation = getUniqueStart(Translate::RUNTIME_RETURN_LOCATION);
+   try {
+     builder.build(walker.getConstructor()->getTempl(),-1);
+     pcode_cache.resolveRelatives();

@@ -1,0 +1,151 @@
+--- a/slghpatexpress.cc	2026-10-29 18:55:46.856318626 +0000
++++ b/slghpatexpress.cc	2026-10-29 19:00:03.055401232 +0000
+@@ -904,7 +904,7 @@
+ {
+   intb leftval = getLeft()->getValue(walker);
+   intb rightval = getRight()->getValue(walker);
+-  return leftval + rightval;
++  return (intb)((uintb)leftval + (uintb)rightval);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ intb PlusExpression::getSubValue(const vector<intb> &replace,int4 &listpos) const
+@@ -912,7 +912,7 @@
+ {
+   intb leftval = getLeft()->getSubValue(replace,listpos); // Must be left first
+   intb rightval = getRight()->getSubValue(replace,listpos);
+-  return leftval + rightval;
++  return (intb)((uintb)leftval + (uintb)rightval);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ void PlusExpression::encode(Encoder &encoder) const
+@@ -928,7 +928,7 @@
+ {
+   intb leftval = getLeft()->getValue(walker);
+   intb rightval = getRight()->getValue(walker);
+-  return leftval - rightval;
++  return (intb)((uintb)leftval - (uintb)rightval);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ intb SubExpression::getSubValue(const vector<intb> &replace,int4 &listpos) const
+@@ -936,7 +936,7 @@
+ {
+   intb leftval = getLeft()->getSubValue(replace,listpos); // Must be left first
+   intb rightval = getRight()->getSubValue(replace,listpos);
+-  return leftval - rightval;
++  return (intb)((uintb)leftval - (uintb)rightval);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ void SubExpression::encode(Encoder &encoder) const
+@@ -952,7 +952,7 @@
+ {
+   intb leftval = getLeft()->getValue(walker);
+   intb rightval = getRight()->getValue(walker);
+-  return leftval * rightval;
++  return (intb)((uintb)leftval * (uintb)rightval);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ intb MultExpression::getSubValue(const vector<intb> &replace,int4 &listpos) const
+@@ -960,7 +960,7 @@
+ {
+   intb leftval = getLeft()->getSubValue(replace,listpos); // Must be left first
+   intb rightval = getRight()->getSubValue(replace,listpos);
+-  return leftval * rightval;
++  return (intb)((uintb)leftval * (uintb)rightval);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ void MultExpression::encode(Encoder &encoder) const
+@@ -976,7 +976,7 @@
+ {
+   intb leftval = getLeft()->getValue(walker);
+   intb rightval = getRight()->getValue(walker);
+-  return leftval << rightval;
++  return leftval << (rightval & 63);	// Geryon: Java's long shift masks the count; 64+ is undefined in C++
+ }
+ 
+ intb LeftShiftExpression::getSubValue(const vector<intb> &replace,int4 &listpos) const
+@@ -984,7 +984,7 @@
+ {
+   intb leftval = getLeft()->getSubValue(replace,listpos); // Must be left first
+   intb rightval = getRight()->getSubValue(replace,listpos);
+-  return leftval << rightval;
++  return leftval << (rightval & 63);	// Geryon: Java's long shift masks the count; 64+ is undefined in C++
+ }
+ 
+ void LeftShiftExpression::encode(Encoder &encoder) const
+@@ -1000,7 +1000,7 @@
+ {
+   intb leftval = getLeft()->getValue(walker);
+   intb rightval = getRight()->getValue(walker);
+-  return leftval >> rightval;
++  return leftval >> (rightval & 63);	// Geryon: Java's long shift masks the count; 64+ is undefined in C++
+ }
+ 
+ intb RightShiftExpression::getSubValue(const vector<intb> &replace,int4 &listpos) const
+@@ -1008,7 +1008,7 @@
+ {
+   intb leftval = getLeft()->getSubValue(replace,listpos); // Must be left first
+   intb rightval = getRight()->getSubValue(replace,listpos);
+-  return leftval >> rightval;
++  return leftval >> (rightval & 63);	// Geryon: Java's long shift masks the count; 64+ is undefined in C++
+ }
+ 
+ void RightShiftExpression::encode(Encoder &encoder) const
+@@ -1096,6 +1096,8 @@
+ {
+   intb leftval = getLeft()->getValue(walker);
+   intb rightval = getRight()->getValue(walker);
++  if (rightval == 0) throw LowlevelError("Division by zero in a pattern expression");	// Geryon: Java throws too
++  if (rightval == -1) return (intb)(0 - (uintb)leftval);	// Geryon: MIN / -1 wraps, as in Java
+   return leftval / rightval;
+ }
+ 
+@@ -1104,6 +1106,8 @@
+ {
+   intb leftval = getLeft()->getSubValue(replace,listpos); // Must be left first
+   intb rightval = getRight()->getSubValue(replace,listpos);
++  if (rightval == 0) throw LowlevelError("Division by zero in a pattern expression");	// Geryon: Java throws too
++  if (rightval == -1) return (intb)(0 - (uintb)leftval);	// Geryon: MIN / -1 wraps, as in Java
+   return leftval / rightval;
+ }
+ 
+@@ -1119,14 +1123,14 @@
+ 
+ {
+   intb val = getUnary()->getValue(walker);
+-  return -val;
++  return (intb)(0 - (uintb)val);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ intb MinusExpression::getSubValue(const vector<intb> &replace,int4 &listpos) const
+ 
+ {
+   intb val = getUnary()->getSubValue(replace,listpos);
+-  return -val;
++  return (intb)(0 - (uintb)val);	// Geryon: wraps like Java's long; signed overflow is undefined in C++
+ }
+ 
+ void MinusExpression::encode(Encoder &encoder) const
+--- a/sleigh.cc	2026-10-29 18:55:46.856374080 +0000
++++ b/sleigh.cc	2026-10-29 18:56:03.390456923 +0000
+@@ -296,8 +296,8 @@
+   int4 numops = ct->getNumOperands();
+   
+   for(int4 i=0;i<numops;++i) {
+-    SubtableSymbol *sym = (SubtableSymbol *)ct->getOperand(i)->getDefiningSymbol();
+-    if (sym == (SubtableSymbol *)0) continue;
++    TripleSymbol *sym = ct->getOperand(i)->getDefiningSymbol();	// Geryon: type checked before any downcast
++    if (sym == (TripleSymbol *)0) continue;
+     if (sym->getType() != SleighSymbol::subtable_symbol) continue;
+ 
+     walker->pushOperand(i);
+@@ -346,8 +346,8 @@
+   // Append p-code for a particular build statement
+   int4 index = bld->getIn(0)->getOffset().getReal(); // Recover operand index from build statement
+ 				// Check if operand is a subtable
+-  SubtableSymbol *sym = (SubtableSymbol *)walker->getConstructor()->getOperand(index)->getDefiningSymbol();
+-  if ((sym==(SubtableSymbol *)0)||(sym->getType() != SleighSymbol::subtable_symbol)) return;
++  TripleSymbol *sym = walker->getConstructor()->getOperand(index)->getDefiningSymbol();	// Geryon: no downcast before the type check
++  if ((sym==(TripleSymbol *)0)||(sym->getType() != SleighSymbol::subtable_symbol)) return;
+   
+   walker->pushOperand(index);
+   Constructor *ct = walker->getConstructor();

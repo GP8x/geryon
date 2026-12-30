@@ -1,0 +1,520 @@
+{"op": "rename", "address": "code:4", "name": "INT1", "new_name": "renamed_1", "n": 0}
+{"op": "create_label", "address": "code:8e1", "name": "label_2", "n": 1}
+{"op": "create_namespace", "name": "space_3", "parent": "", "n": 2}
+{"op": "create_namespace", "name": "space_4", "parent": "space_3", "n": 3}
+{"op": "create_label", "address": "code:1c78", "name": "label_5", "n": 4}
+{"op": "rename", "address": "code:8e1", "name": "label_2", "new_name": "renamed_6", "n": 5}
+{"op": "create_label", "address": "code:11e3", "name": "label_7", "namespace": "space_3::space_4", "n": 6}
+{"op": "rename", "address": "code:8e1", "name": "renamed_6", "new_name": "renamed_8?", "n": 7}
+{"op": "comment", "address": "code:1886", "kind": "EOL", "text": "eta kappa\ntheta\nkappa delta delta zeta theta beta theta\ndelta gamma epsilon kappa gamma zeta delta\ndelta kappa\nalpha eta delta theta eta\neta kappa beta alpha kappa zeta\nalpha theta delta gamma\nepsilon alpha kappa alpha epsilon iota\nkappa zeta\neta theta\nbeta\nbeta iota gamma\nkappa eta beta zeta\neta delta gamma epsilon\nbeta iota\nkappa eta epsilon delta alpha\nzeta zeta zeta\ntheta\ndelta zeta alpha delta zeta eta iota\ntheta eta gamma\neta zeta alpha\ntheta delta gamma gamma zeta", "n": 8}
+{"op": "comment", "address": "code:ba7", "kind": "POST", "text": "iota delta iota iota", "n": 9}
+{"op": "comment", "address": "code:ba7", "kind": "REPEATABLE", "text": "iota kappa\ngamma alpha eta epsilon\ntheta zeta eta epsilon eta\niota gamma kappa beta zeta eta beta\neta eta alpha epsilon gamma alpha beta\nkappa epsilon zeta", "n": 10}
+{"op": "rename", "address": "code:22", "name": "TWI", "new_name": "function_9", "n": 11}
+{"op": "create_namespace", "name": "space_10", "parent": "space_3::space_4", "n": 12}
+{"op": "create_label", "address": "code:a", "name": "label_11", "namespace": "space_3::space_4::space_10", "n": 13}
+{"op": "bookmark", "address": "code:17cb", "type": "Warning", "category": "", "comment": "zeta delta gamma", "n": 14}
+{"op": "delete", "address": "code:1c78", "name": "label_5", "n": 15}
+{"op": "rename", "address": "code:a", "name": "TIMER1_CAPT", "new_name": "renamed_12", "n": 16}
+{"op": "rename", "address": "code:22", "name": "function_9", "new_name": "function_13", "n": 17}
+{"op": "create_label", "address": "code:876", "name": "label_14", "n": 18}
+{"op": "remove_bookmark", "address": "code:17cb", "type": "Warning", "category": "", "n": 19}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "rename", "address": "code:a", "name": "label_11", "new_name": "renamed_15?", "n": 20}
+{"op": "create_label", "address": "code:c99", "name": "label_16", "n": 21}
+{"op": "rename", "address": "code:876", "name": "label_14", "new_name": "renamed_17", "n": 22}
+{"op": "delete", "address": "code:c99", "name": "label_16", "n": 23}
+{"op": "rename", "address": "code:876", "name": "renamed_17", "new_name": "renamed_18", "n": 24}
+{"op": "create_namespace", "name": "space_19", "parent": "space_3::space_4", "n": 25}
+{"op": "comment", "address": "code:11e3", "kind": "PLATE", "text": "kappa beta alpha eta\ngamma alpha beta delta\nzeta gamma kappa theta\nepsilon iota\nkappa gamma eta epsilon eta eta\niota alpha beta gamma theta eta\nzeta epsilon delta theta zeta alpha\nzeta eta beta\nzeta alpha theta epsilon zeta theta\neta iota iota epsilon eta theta", "n": 26}
+{"op": "bookmark", "address": "code:a9d", "type": "Note", "category": "first", "comment": "iota eta epsilon", "n": 27}
+{"op": "rename", "address": "code:876", "name": "renamed_18", "new_name": "renamed_20", "n": 28}
+{"op": "rename", "address": "code:6", "name": "TIMER2_COMP", "new_name": "renamed_21", "n": 29}
+{"op": "set_primary", "address": "code:8e1", "name": "renamed_8?", "n": 30}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "remove_bookmark", "address": "code:a9d", "type": "Note", "category": "first", "n": 31}
+{"op": "rename", "address": "code:10", "name": "TIMER1_OVF", "new_name": "function_22?", "n": 32}
+{"op": "create_label", "address": "code:a09", "name": "label_23", "n": 33}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "create_label", "address": "code:d67", "name": "label_24", "n": 34}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "comment", "address": "code:17cb", "kind": "PRE", "text": "iota beta iota kappa", "n": 35}
+{"op": "comment", "address": "code:686", "kind": "REPEATABLE", "text": "alpha gamma\nbeta delta alpha alpha zeta\ndelta eta alpha alpha eta epsilon\nkappa delta alpha\ngamma zeta eta gamma kappa zeta\ngamma zeta\niota gamma kappa\ngamma delta theta beta theta eta alpha\nalpha iota zeta epsilon delta epsilon\nbeta zeta zeta\nalpha beta kappa eta\ntheta alpha\nepsilon gamma theta delta iota gamma\ntheta theta delta theta delta\niota epsilon iota\nalpha kappa gamma beta alpha\nalpha\nbeta epsilon\neta delta epsilon delta\nkappa delta epsilon beta eta\ndelta\niota epsilon zeta beta\nbeta gamma gamma epsilon alpha kappa delta\neta\nepsilon iota beta theta delta epsilon\ntheta beta", "n": 36}
+{"op": "create_label", "address": "code:1db", "name": "label_25", "n": 37}
+{"op": "create_namespace", "name": "space_26", "parent": "space_3::space_4", "n": 38}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "comment", "address": "code:81b", "kind": "POST", "text": "beta gamma eta kappa\neta theta gamma epsilon epsilon eta\nalpha zeta\nzeta delta alpha alpha iota epsilon kappa\neta\nalpha delta alpha gamma epsilon delta\niota\nbeta zeta\nbeta gamma kappa theta\nzeta\nzeta iota\neta epsilon\nepsilon zeta delta\nbeta alpha theta eta iota kappa\nbeta delta alpha theta iota\nbeta zeta epsilon\nalpha epsilon zeta gamma alpha theta\ntheta\ngamma delta alpha epsilon delta theta zeta\neta theta zeta\nbeta eta theta alpha\ntheta\nbeta iota zeta", "n": 39}
+{"op": "rename", "address": "code:11e3", "name": "label_7", "new_name": "renamed_27?", "n": 40}
+{"op": "create_label", "address": "code:4", "name": "label_28", "namespace": "space_3::space_4::space_19", "n": 41}
+{"op": "comment", "address": "code:1db", "kind": "EOL", "text": "delta iota kappa eta gamma epsilon delta\ndelta beta eta\ntheta alpha\neta eta beta theta epsilon\nbeta delta kappa epsilon", "n": 42}
+{"op": "rename", "address": "code:c", "name": "TIMER1_COMPA", "new_name": "function_29?", "n": 43}
+{"op": "comment", "address": "code:aa7", "kind": "PLATE", "text": "beta iota epsilon alpha", "n": 44}
+{"op": "create_label", "address": "code:c99", "name": "label_30", "n": 45}
+{"op": "rename", "address": "code:a09", "name": "label_23", "new_name": "renamed_31", "n": 46}
+{"op": "create_label", "address": "code:ff5", "name": "label_32", "n": 47}
+{"op": "comment", "address": "code:81b", "kind": "POST", "text": "kappa alpha epsilon delta", "n": 48}
+{"op": "create_label", "address": "code:1a1f", "name": "label_33", "namespace": "space_3", "n": 49}
+{"op": "rename", "address": "code:ff5", "name": "label_32", "new_name": "renamed_34", "n": 50}
+{"op": "bookmark", "address": "code:ff5", "type": "Warning", "category": "first", "comment": "eta iota eta", "n": 51}
+{"op": "comment", "address": "code:16f2", "kind": "EOL", "text": "zeta beta delta delta", "n": 52}
+{"op": "create_label", "address": "code:a36", "name": "label_35", "n": 53}
+{"op": "set_primary", "address": "code:c99", "name": "label_30", "n": 54}
+{"op": "rename", "address": "code:ff5", "name": "renamed_34", "new_name": "renamed_36", "n": 55}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "bookmark", "address": "code:6", "type": "Note", "category": "second", "comment": "beta epsilon kappa", "n": 56}
+{"op": "create_label", "address": "code:cba", "name": "label_37", "namespace": "", "n": 57}
+{"op": "create_label", "address": "code:1c78", "name": "label_38", "n": 58}
+{"op": "bookmark", "address": "code:57", "type": "Warning", "category": "", "comment": "gamma theta alpha", "n": 59}
+{"op": "comment", "address": "code:a36", "kind": "POST", "text": "iota theta eta gamma", "n": 60}
+{"op": "delete", "address": "code:8e1", "name": "renamed_8?", "n": 61}
+{"op": "create_label", "address": "code:d1b", "name": "label_39", "n": 62}
+{"op": "comment", "address": "code:6", "kind": "REPEATABLE", "text": "kappa eta delta beta", "n": 63}
+{"op": "comment", "address": "code:a", "kind": "POST", "text": "gamma theta\neta iota beta eta theta gamma alpha\neta eta zeta epsilon gamma\nzeta kappa delta gamma", "n": 64}
+{"op": "create_namespace", "name": "space_40", "parent": "space_3::space_4", "n": 65}
+{"op": "create_label", "address": "code:1db", "name": "label_41?", "namespace": "space_3::space_4::space_19", "n": 66}
+{"op": "create_namespace", "name": "space_42", "parent": "space_3", "n": 67}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "rename", "address": "code:20", "name": "ANA_COMP", "new_name": "function_43", "n": 68}
+{"op": "move", "address": "code:c99", "name": "label_30", "namespace": "space_3", "n": 69}
+{"op": "create_label", "address": "code:1283", "name": "label_44?", "n": 70}
+{"op": "create_label", "address": "code:ff5", "name": "label_45", "n": 71}
+{"op": "bookmark", "address": "code:dde", "type": "Custom", "category": "", "comment": "alpha eta beta", "n": 72}
+{"op": "rename", "address": "code:ff5", "name": "renamed_36", "new_name": "renamed_46", "n": 73}
+{"op": "create_label", "address": "code:dca", "name": "label_47", "n": 74}
+{"op": "comment", "address": "code:a", "kind": "REPEATABLE", "text": "kappa beta beta alpha", "n": 75}
+{"op": "create_label", "address": "code:81b", "name": "label_48?", "n": 76}
+{"op": "remove_bookmark", "address": "code:ff5", "type": "Warning", "category": "first", "n": 77}
+{"op": "create_label", "address": "code:d1b", "name": "label_49", "namespace": "space_3::space_4::space_26", "n": 78}
+{"op": "create_label", "address": "code:16f2", "name": "label_50", "n": 79}
+{"op": "bookmark", "address": "code:351", "type": "Custom", "category": "second", "comment": "theta alpha iota", "n": 80}
+{"op": "remove_bookmark", "address": "code:57", "type": "Warning", "category": "", "n": 81}
+{"op": "bookmark", "address": "code:876", "type": "Info", "category": "first", "comment": "kappa eta theta", "n": 82}
+{"op": "create_label", "address": "code:17cb", "name": "label_51", "n": 83}
+{"op": "bookmark", "address": "code:cba", "type": "Custom", "category": "", "comment": "gamma kappa gamma", "n": 84}
+{"op": "comment", "address": "code:73e", "kind": "REPEATABLE", "text": "iota iota gamma epsilon beta\nalpha\nbeta iota alpha zeta kappa iota alpha\nbeta iota\nepsilon\nkappa", "n": 85}
+{"op": "create_namespace", "name": "space_52", "parent": "space_3::space_42", "n": 86}
+{"op": "delete", "address": "code:6", "name": "renamed_21", "n": 87}
+{"op": "create_label", "address": "code:1412", "name": "label_53", "n": 88}
+{"op": "bookmark", "address": "code:6", "type": "Note", "category": "", "comment": "alpha theta epsilon", "n": 89}
+{"op": "bookmark", "address": "code:d67", "type": "Custom", "category": "", "comment": "kappa theta iota", "n": 90}
+{"op": "create_label", "address": "code:ff5", "name": "label_54", "n": 91}
+{"op": "remove_bookmark", "address": "code:dde", "type": "Custom", "category": "", "n": 92}
+{"op": "rename", "address": "code:d67", "name": "label_24", "new_name": "renamed_55", "n": 93}
+{"op": "delete", "address": "code:c99", "name": "label_30", "n": 94}
+{"op": "create_label", "address": "code:4", "name": "label_56?", "namespace": "space_3::space_42", "n": 95}
+{"op": "create_label", "address": "code:4", "name": "label_57", "n": 96}
+{"op": "bookmark", "address": "code:ff5", "type": "Note", "category": "second", "comment": "iota kappa zeta", "n": 97}
+{"op": "create_label", "address": "code:1a1f", "name": "label_58?", "n": 98}
+{"op": "create_namespace", "name": "space_59", "parent": "", "n": 99}
+{"op": "create_label", "address": "code:d67", "name": "label_60?", "namespace": "space_3::space_4::space_26", "n": 100}
+{"op": "rename", "address": "code:d67", "name": "renamed_55", "new_name": "renamed_61?", "n": 101}
+{"op": "delete", "address": "code:d67", "name": "label_60?", "n": 102}
+{"op": "comment", "address": "code:17cb", "kind": "EOL", "text": "delta delta epsilon zeta", "n": 103}
+{"op": "remove_bookmark", "address": "code:351", "type": "Custom", "category": "second", "n": 104}
+{"op": "remove_bookmark", "address": "code:876", "type": "Info", "category": "first", "n": 105}
+{"op": "create_label", "address": "code:d1b", "name": "label_62?", "n": 106}
+{"op": "create_label", "address": "code:a", "name": "label_63", "namespace": "space_3::space_4::space_10", "n": 107}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "rename", "address": "code:e", "name": "TIMER2_COMPB", "new_name": "function_64", "n": 108}
+{"op": "create_label", "address": "code:a36", "name": "label_65?", "n": 109}
+{"op": "create_label", "address": "code:876", "name": "label_66", "n": 110}
+{"op": "set_primary", "address": "code:d1b", "name": "label_62?", "n": 111}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "rename", "address": "code:14", "name": "SPI_STC", "new_name": "function_67", "n": 112}
+{"op": "rename", "address": "code:ff5", "name": "label_45", "new_name": "renamed_68", "n": 113}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "bookmark", "address": "code:876", "type": "Custom", "category": "first", "comment": "iota zeta eta", "n": 114}
+{"op": "move", "address": "code:a", "name": "renamed_15?", "namespace": "space_3::space_4::space_10", "n": 115}
+{"op": "delete", "address": "code:ff5", "name": "label_54", "n": 116}
+{"op": "create_label", "address": "code:1412", "name": "label_69", "n": 117}
+{"op": "comment", "address": "code:1c78", "kind": "EOL", "text": "gamma epsilon alpha alpha delta\ndelta delta\ngamma theta theta gamma iota eta delta\ntheta theta zeta iota kappa iota\nbeta alpha theta zeta alpha\neta\nepsilon iota alpha zeta beta\nzeta epsilon zeta zeta eta theta\neta alpha alpha epsilon eta iota\niota kappa eta gamma epsilon delta\ngamma alpha theta zeta\nepsilon beta gamma gamma\ngamma alpha delta alpha epsilon\nzeta delta beta kappa beta\nepsilon zeta kappa beta gamma\nzeta kappa gamma gamma\nepsilon theta\ndelta eta beta epsilon iota zeta epsilon\neta kappa beta theta delta beta", "n": 118}
+{"op": "move", "address": "code:a36", "name": "label_35", "namespace": "", "n": 119}
+{"op": "comment", "address": "code:686", "kind": "POST", "text": "gamma epsilon delta alpha", "n": 120}
+{"op": "create_label", "address": "code:a", "name": "label_70", "n": 121}
+{"op": "rename", "address": "code:12", "name": "TIMER0_OVF", "new_name": "function_71", "n": 122}
+{"op": "create_label", "address": "code:73e", "name": "label_72", "n": 123}
+{"op": "delete", "address": "code:d67", "name": "renamed_61?", "n": 124}
+{"op": "delete", "address": "code:876", "name": "renamed_20", "n": 125}
+{"op": "create_label", "address": "code:1db", "name": "label_73", "n": 126}
+{"op": "move", "address": "code:1db", "name": "label_73", "namespace": "space_3::space_4::space_26", "n": 127}
+{"op": "bookmark", "address": "code:351", "type": "Custom", "category": "first", "comment": "beta theta beta", "n": 128}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "delete", "address": "code:1db", "name": "label_25", "n": 129}
+{"op": "move", "address": "code:d1b", "name": "label_62?", "namespace": "space_3::space_4::space_40", "n": 130}
+{"op": "create_label", "address": "code:a36", "name": "label_74", "n": 131}
+{"op": "rename", "address": "code:1a", "name": "USART_TXC", "new_name": "function_75", "n": 132}
+{"op": "remove_bookmark", "address": "code:cba", "type": "Custom", "category": "", "n": 133}
+{"op": "rename", "address": "code:d1b", "name": "label_39", "new_name": "renamed_76", "n": 134}
+{"op": "rename", "address": "code:a09", "name": "renamed_31", "new_name": "renamed_77?", "n": 135}
+{"op": "create_label", "address": "code:6", "name": "label_78", "n": 136}
+{"op": "bookmark", "address": "code:c99", "type": "Warning", "category": "first", "comment": "beta eta epsilon", "n": 137}
+{"op": "rename", "address": "code:14", "name": "function_67", "new_name": "function_79?", "n": 138}
+{"op": "create_label", "address": "code:6", "name": "label_80", "n": 139}
+{"op": "rename", "address": "code:1c", "name": "ADC", "new_name": "function_81?", "n": 140}
+{"op": "create_label", "address": "code:a09", "name": "label_82", "namespace": "space_3::space_42", "n": 141}
+{"op": "bookmark", "address": "code:185e", "type": "Custom", "category": "", "comment": "gamma iota eta", "n": 142}
+{"op": "comment", "address": "code:ba0", "kind": "EOL", "text": "zeta epsilon iota", "n": 143}
+{"op": "bookmark", "address": "code:cba", "type": "Warning", "category": "second", "comment": "delta iota beta", "n": 144}
+{"op": "rename", "address": "code:8", "name": "TIMER2_OVF", "new_name": "function_83", "n": 145}
+{"op": "ref_memory", "from": "code:ff5", "to": "code:1dcc", "op_index": -1, "type": "PARAM", "n": 146}
+{"op": "ref_clear_from", "from": "code:ff5", "n": 147}
+{"op": "ref_clear_from", "from": "code:ff5", "n": 148}
+{"op": "ref_remove", "from": "code:ff5", "to": "code:1dcc", "op_index": -1, "n": 149}
+{"op": "ref_memory", "from": "code:cba", "to": "code:1412", "op_index": 0, "type": "DATA", "n": 150}
+{"op": "ref_memory", "from": "code:1283", "to": "code:6", "op_index": -1, "type": "PARAM", "n": 151}
+{"op": "ref_primary", "from": "code:1283", "to": "code:6", "op_index": -1, "primary": true, "n": 152}
+{"op": "ref_memory", "from": "code:aa7", "to": "code:17cb", "op_index": 1, "type": "READ_WRITE", "n": 153}
+{"op": "ref_memory", "from": "code:185e", "to": "code:1412", "op_index": -1, "type": "DATA_IND", "n": 154}
+{"op": "ref_remove", "from": "code:1283", "to": "code:6", "op_index": -1, "n": 155}
+{"op": "ref_remove", "from": "code:cba", "to": "code:1412", "op_index": 0, "n": 156}
+{"op": "ref_remove", "from": "code:185e", "to": "code:1412", "op_index": -1, "n": 157}
+{"op": "ref_memory", "from": "code:a36", "to": "code:dde", "op_index": 1, "type": "READ", "n": 158}
+{"op": "ref_memory", "from": "code:131f", "to": "code:ba0", "op_index": 0, "type": "DATA", "n": 159}
+{"op": "ref_clear_from", "from": "code:131f", "n": 160}
+{"op": "ref_primary", "from": "code:aa7", "to": "code:17cb", "op_index": 1, "primary": true, "n": 161}
+{"op": "ref_memory", "from": "code:ff5", "to": "code:ff5", "op_index": -1, "type": "WRITE", "n": 162}
+{"op": "ref_memory", "from": "code:dca", "to": "code:aa7", "op_index": 0, "type": "UNCONDITIONAL_CALL", "n": 163}
+{"op": "ref_memory", "from": "code:1db", "to": "code:6", "op_index": 1, "type": "PARAM", "n": 164}
+{"op": "ref_primary", "from": "code:dca", "to": "code:aa7", "op_index": 0, "primary": true, "n": 165}
+{"op": "ref_clear_from", "from": "code:dca", "n": 166}
+{"op": "ref_memory", "from": "code:6", "to": "code:dca", "op_index": 1, "type": "READ_WRITE", "n": 167}
+{"op": "ref_clear_from", "from": "code:1db", "n": 168}
+{"op": "ref_memory", "from": "code:73e", "to": "code:d1b", "op_index": 0, "type": "READ", "n": 169}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "ref_memory", "from": "code:1d", "to": "code:16f2", "op_index": -1, "type": "DATA_IND", "n": 170}
+{"op": "ref_memory", "from": "code:ff5", "to": "code:876", "op_index": 0, "type": "WRITE", "n": 171}
+{"op": "ref_primary", "from": "code:a36", "to": "code:dde", "op_index": 1, "primary": false, "n": 172}
+{"op": "ref_remove", "from": "code:6", "to": "code:dca", "op_index": 1, "n": 173}
+{"op": "ref_clear_from", "from": "code:131f", "n": 174}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "ref_memory", "from": "code:1db", "to": "code:ba7", "op_index": 0, "type": "READ_WRITE", "n": 175}
+{"op": "ref_remove", "from": "code:dca", "to": "code:aa7", "op_index": 0, "n": 176}
+{"op": "ref_primary", "from": "code:ff5", "to": "code:ff5", "op_index": -1, "primary": false, "n": 177}
+{"op": "ref_primary", "from": "code:1d", "to": "code:16f2", "op_index": -1, "primary": false, "n": 178}
+{"op": "ref_clear_from", "from": "code:1db", "n": 179}
+{"op": "ref_clear_from", "from": "code:ff5", "n": 180}
+{"op": "ref_primary", "from": "code:ff5", "to": "code:ff5", "op_index": -1, "primary": true, "n": 181}
+{"op": "high_retype", "entry": "code:1e", "pick": 5, "type": "undefined4", "n": 182}
+{"op": "high_rename", "entry": "code:18", "pick": 12, "new_name": "high_name_1", "n": 183}
+{"op": "high_rename", "entry": "code:8", "pick": 18, "new_name": "high_name_2", "n": 184}
+{"op": "high_isolate", "entry": "code:18", "pick": 19, "new_name": "isolated_3", "n": 185}
+{"op": "high_commit_locals", "entry": "code:8", "n": 186}
+{"op": "high_commit_locals", "entry": "code:c", "n": 187}
+{"op": "high_rename", "entry": "code:12", "pick": 47, "new_name": "high_name_6?", "n": 188}
+{"op": "high_retype", "entry": "code:10", "pick": 47, "type": "char **", "n": 189}
+{"op": "high_rename", "entry": "code:de6", "pick": 57, "new_name": "high_name_8", "n": 190}
+{"op": "equate_set", "address": "code:d1b", "op_index": 1, "value": 0, "name": "EQUATE_0", "n": 191}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "equate_set", "address": "code:d67", "op_index": 2, "value": 1, "name": "EQUATE_1", "n": 192}
+{"op": "equate_set", "address": "code:1db", "op_index": 0, "value": 2, "name": "EQUATE_2", "n": 193}
+{"op": "equate_set", "address": "code:73e", "op_index": 2, "value": 3, "name": "EQUATE_3", "n": 194}
+{"op": "equate_set", "address": "code:d1b", "op_index": 1, "value": 4, "name": "EQUATE_4", "n": 195}
+{"op": "equate_set", "address": "code:a", "op_index": 2, "value": 5, "name": "EQUATE_5", "n": 196}
+{"op": "equate_clear", "address": "code:d1b", "op_index": 1, "n": 197}
+{"op": "equate_set", "address": "code:49a", "op_index": 1, "value": 0, "name": "EQUATE_0", "n": 198}
+{"op": "option_set", "list": "Decompiler", "name": "Prototype Evaluation", "type": "string", "value": "__stdcall", "n": 199}
+{"op": "compiler_spec", "compiler": "iarV1", "n": 200}
+{"op": "equate_set", "address": "code:1c78", "op_index": 0, "value": 1, "name": "EQUATE_1", "n": 201}
+{"op": "equate_set", "address": "code:4", "op_index": 0, "value": 2, "name": "EQUATE_2", "n": 202}
+{"op": "equate_remove", "name": "EQUATE_1", "n": 203}
+{"op": "equate_rename", "name": "EQUATE_1", "new_name": "EQUATE_1_r", "n": 204}
+{"op": "equate_set", "address": "code:1412", "op_index": 1, "value": 5, "name": "EQUATE_5", "n": 205}
+{"op": "equate_set", "address": "code:a36", "op_index": 0, "value": 6, "name": "EQUATE_6", "n": 206}
+{"op": "equate_set", "address": "code:161", "op_index": 1, "value": 0, "name": "EQUATE_0", "n": 207}
+{"op": "create_data", "address": "code:4", "type": "char *", "n": 208}
+{"op": "clear", "address": "code:18", "end": "code:19", "n": 209}
+{"op": "create_data", "address": "code:1886", "type": "int", "n": 210}
+{"op": "clear", "address": "code:1e", "end": "code:1f", "n": 211}
+{"op": "clear", "address": "code:c", "end": "code:d", "n": 212}
+{"op": "clear", "address": "code:20", "end": "code:21", "n": 213}
+{"op": "clear", "address": "code:1a", "end": "code:1b", "n": 214}
+{"op": "create_data", "address": "code:1c78", "type": "string", "n": 215}
+{"op": "clear", "address": "code:1a", "end": "code:1b", "n": 216}
+{"op": "clear", "address": "code:24", "end": "code:3d", "n": 217}
+{"op": "clear", "address": "code:22", "end": "code:23", "n": 218}
+{"op": "disassemble", "address": "code:18", "n": 219}
+{"op": "disassemble", "address": "code:20", "n": 220}
+{"op": "clear", "address": "code:22", "end": "code:23", "n": 221}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "create_data", "address": "code:1412", "type": "char *", "n": 222}
+{"op": "clear", "address": "code:de6", "end": "code:e07", "n": 223}
+{"op": "clear", "address": "code:de6", "end": "code:e07", "n": 224}
+{"op": "disassemble", "address": "code:de6", "n": 225}
+{"op": "disassemble", "address": "code:1e", "n": 226}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "disassemble", "address": "code:c", "n": 227}
+{"op": "disassemble", "address": "code:1a", "n": 228}
+{"op": "disassemble", "address": "code:1a", "n": 229}
+{"op": "disassemble", "address": "code:24", "n": 230}
+{"op": "disassemble", "address": "code:22", "n": 231}
+{"op": "disassemble", "address": "code:22", "n": 232}
+{"op": "disassemble", "address": "code:de6", "n": 233}
+{"op": "group_comment", "name": "regalias", "tree": "Program Tree", "comment": "note 0", "n": 234}
+{"op": "tree_create", "name": "Tree 1", "n": 235}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "tree_rename", "name": "Tree 1", "new_name": "Tree 1 renamed", "n": 236}
+{"op": "tree_remove", "name": "Tree 1 renamed", "n": 237}
+{"op": "fragment_move_into", "name": "iospace", "address": "code:1dcc", "end": "code:1dd5", "tree": "Program Tree", "n": 238}
+{"op": "group_comment", "name": "codebyte", "tree": "Program Tree", "comment": "", "n": 239}
+{"op": "group_comment", "name": "iospace", "tree": "Program Tree", "comment": "", "n": 240}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "group_move", "name": "code", "index": 0, "tree": "Program Tree", "n": 241}
+{"op": "fragment_move_into", "name": "mem", "address": "code:18ec", "end": "code:18f5", "tree": "Program Tree", "n": 242}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "module_create", "name": "folder_8", "tree": "Program Tree", "n": 243}
+{"op": "fragment_move_into", "name": "codebyte", "address": "code:6", "end": "code:10", "tree": "Program Tree", "n": 244}
+{"op": "group_move", "name": "regalias", "index": 2, "tree": "Program Tree", "n": 245}
+{"op": "group_comment", "name": "iospace", "tree": "Program Tree", "n": 246}
+{"op": "module_create", "name": "folder_13", "tree": "Program Tree", "parent": "folder_8", "n": 247}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "group_merge", "name": "folder_13", "tree": "Program Tree", "parent": "folder_8", "n": 248}
+{"op": "tree_create", "name": "Tree 15", "n": 249}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "tree_remove", "name": "Tree 15", "n": 250}
+{"op": "group_remove", "name": "folder_8", "tree": "Program Tree", "n": 251}
+{"op": "fragment_create", "name": "frag_17", "tree": "Program Tree", "module": "folder_8", "n": 252}
+{"op": "source_file_add", "path": "/src/main.c", "n": 253}
+{"op": "source_file_add", "path": "/src/util/../lib.c", "id_type": "md5", "identifier": "b63f785b562d2447f7915d2e228c622c", "n": 254}
+{"op": "source_file_add", "path": "/src/x.h", "id_type": "timestamp_64", "identifier": "179adefbf6616369", "n": 255}
+{"op": "source_map_transfer", "path": "//build-host/src/./a.c", "id_type": "unknown", "identifier": "ee", "to_path": "/src/main.c", "to_id_type": "sha1", "to_identifier": "7247faae6ae0e8663578c15078b35f413734df31", "n": 256}
+{"op": "source_map_add", "path": "/src/util/../lib.c", "id_type": "md5", "identifier": "b63f785b562d2447f7915d2e228c622c", "line": 125, "address": "code:ff5", "length": 64, "n": 257}
+{"op": "source_map_remove", "path": "/src/util/../lib.c", "id_type": "md5", "identifier": "b63f785b562d2447f7915d2e228c622c", "line": 125, "address": "code:ff5", "length": 64, "n": 258}
+{"op": "source_map_transfer", "path": "/src/x.h", "id_type": "timestamp_64", "identifier": "179adefbf6616369", "to_path": "/src/main.c", "n": 259}
+{"op": "source_map_add", "path": "/src/util/../lib.c", "id_type": "md5", "identifier": "b63f785b562d2447f7915d2e228c622c", "line": 256, "address": "code:16f2", "length": 0, "n": 260}
+{"op": "source_map_add", "path": "/src/main.c", "line": 114, "address": "code:8e1", "length": 8, "n": 261}
+{"op": "source_map_add", "path": "/src/main.c", "line": -1, "address": "code:73e", "length": 4, "n": 262}
+{"op": "source_map_add", "path": "/src/main.c", "line": 180, "address": "code:1886", "length": 8, "n": 263}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "type": "/pkcs7.h/_union_450", "n": 264}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "type": "/asn1.h/NETSCAPE_X509 *", "handler": "replace_empty", "n": 265}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "type": "/x509v3.h/X509V3_EXT_I2S", "handler": "replace_empty", "n": 266}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/mac_10.9/mac_osx.gdt", "type": "/gmon.h/gmonhdr", "n": 267}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib_64.gdt", "type": "/asn1.h/NETSCAPE_X509 *", "n": 268}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "type": "/asn1.h/NETSCAPE_X509 *", "handler": "dwarf", "n": 269}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "type": "/rsa.h/functions/_func_1770", "n": 270}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "type": "/pthreadtypes.h/pthread_barrier_t", "n": 271}
+{"op": "type_from_archive", "archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "type": "/pkcs7.h/_union_450", "handler": "keep", "n": 272}
+{"op": "apply_function_types", "from": [{"archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib.gdt", "category": "/idea.h/functions"}], "always_replace": false, "n": 273}
+{"op": "apply_function_types", "from": [{"archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt", "category": "/locale.h/functions"}], "always_replace": false, "n": 274}
+{"op": "apply_function_types", "from": [{"archive": "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/Base/data/typeinfo/generic/generic_clib_64.gdt", "category": "/evp.h/functions"}], "always_replace": false, "n": 275}
+{"op": "flow_override", "address": "code:dfa", "override": 3, "n": 276}
+{"op": "flow_override", "address": "code:dfe", "override": 2, "n": 277}
+{"op": "fall_through", "address": "code:10", "to": "code:df8", "n": 278}
+{"op": "length_override", "address": "code:de8", "length": 0, "n": 279}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "fall_through", "address": "code:e04", "n": 280}
+{"op": "fall_through", "address": "code:32", "to": "code:df0", "n": 281}
+{"op": "flow_override", "address": "code:0", "override": 4, "n": 282}
+{"op": "fall_through", "address": "code:1a", "to": "code:e00", "n": 283}
+{"op": "flow_override", "address": "code:2c", "override": 3, "n": 284}
+{"op": "data_format", "address": "mem:3c", "format": 3, "n": 285}
+{"op": "prop_set", "address": "code:161", "map": "edit_int", "kind": "int", "value": 1, "n": 286}
+{"op": "data_setting", "address": "mem:3c", "name": "translated", "path": [2, 1], "value": 1, "n": 287}
+{"op": "type_setting", "type": "/undefined1", "name": "endian", "value": 1, "n": 288}
+{"op": "data_setting", "address": "mem:3c", "name": "mutability", "value": 3, "n": 289}
+{"op": "type_setting", "type": "/undefined1", "name": "renderUnicode", "value": 2, "n": 290}
+{"op": "color_set", "address": "code:686", "end": "code:69d", "rgba": -16711936, "n": 291}
+{"op": "data_format", "address": "mem:3c", "format": 4, "n": 292}
+{"op": "data_setting", "address": "mem:3c", "name": "mnemonic", "value": 1, "n": 293}
+{"op": "data_setting", "address": "mem:3c", "name": "no_such_setting", "value": 1, "n": 294}
+{"op": "type_setting", "type": "/undefined1", "name": "translated", "n": 295}
+{"op": "type_setting", "type": "/undefined1", "name": "no_such_setting", "n": 296}
+{"op": "prop_remove", "address": "code:351", "map": "edit_void", "n": 297}
+{"op": "type_setting", "type": "/undefined1", "name": "endian", "value": 1, "n": 298}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "prop_set", "address": "code:a", "map": "edit_string", "kind": "string", "value": "text 14", "n": 299}
+{"op": "data_setting", "address": "mem:3c", "name": "ptr_type", "path": [2], "value": 0, "n": 300}
+{"op": "clear_options", "address": "code:16", "end": "code:17", "options": {"instructions": true, "data": true, "symbols": false, "comments": true, "properties": false, "functions": false, "registers": false, "equates": true, "user_references": true, "analysis_references": true, "import_references": true, "default_references": true, "bookmarks": true}, "n": 301}
+{"op": "type_setting", "type": "/undefined1", "name": "mnemonic", "value": 1, "n": 302}
+{"op": "patch", "address": "code:df4", "hex": "813c8916", "code": "assembler", "record": false, "n": 303}
+{"op": "patch", "address": "code:12", "hex": "e0", "code": "assembler", "record": false, "n": 304}
+{"op": "patch", "address": "code:22", "hex": "a65e16", "code": "assembler", "record": false, "n": 305}
+{"op": "patch", "address": "code:df0", "hex": "c82c3103a09d", "code": "assembler", "record": false, "n": 306}
+{"op": "patch", "address": "code:dfe", "hex": "ba9b", "code": "assembler", "record": false, "n": 307}
+{"op": "call_override", "entry": "code:24", "callsite": "code:38", "text": "uint called(uint * a0, int[4] a1)", "n": 308}
+{"op": "call_override", "entry": "code:24", "callsite": "code:38", "text": "undefined4 called()", "n": 309}
+{"op": "call_override_remove", "entry": "code:24", "callsite": "code:38", "n": 310}
+{"op": "call_override", "entry": "code:24", "callsite": "code:38", "text": "longlong called(float a0, undefined4 a1, longlong a2)", "n": 311}
+{"op": "call_override", "entry": "code:24", "callsite": "code:38", "text": "uint * called(undefined4 a0, char * a1)", "n": 312}
+{"op": "call_override_remove", "entry": "code:24", "callsite": "code:38", "n": 313}
+{"op": "call_override", "entry": "code:24", "callsite": "code:38", "text": "undefined8 called(short a0, float a1, undefined4 a2)", "n": 314}
+{"op": "call_override", "entry": "code:24", "callsite": "code:38", "text": "bool called(undefined4 a0, undefined4 a1)", "n": 315}
+{"op": "call_override", "entry": "code:24", "callsite": "code:38", "text": "byte called()", "n": 316}
+{"op": "local_add", "entry": "code:12", "name": "local_name_1", "type": "short", "stack": -272, "n": 317}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "signature", "entry": "code:10", "text": "int[4] sig_2 (...)", "n": 318}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "function_flag", "entry": "code:12", "flag": "noreturn", "on": true, "n": 319}
+{"op": "local_add", "entry": "code:16", "name": "local_name_4", "type": "int", "stack": -320, "n": 320}
+{"op": "local_add", "entry": "code:c", "name": "local_name_5", "type": "char *", "stack": -336, "n": 321}
+{"op": "function_return", "entry": "code:1c", "type": "double", "n": 322}
+{"op": "function_return", "entry": "code:e", "type": "short", "n": 323}
+{"op": "local_add", "entry": "code:1c", "name": "local_name_8", "type": "short", "stack": -384, "n": 324}
+{"op": "function_convention", "entry": "code:8", "name": "__stdcall", "n": 325}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "function_purge", "entry": "code:20", "purge": 16, "n": 326}
+{"op": "local_add", "entry": "code:e", "name": "local_name_11", "type": "short", "stack": -432, "n": 327}
+{"op": "local_add", "entry": "code:1a", "name": "local_name_12", "type": "short", "stack": -448, "n": 328}
+{"op": "function_update", "entry": "code:20", "params": [{"name": "updated_13_0", "type": "bool"}, {"name": "updated_13_1", "type": "char **"}], "return": "longlong", "n": 329}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "param_add", "entry": "code:18", "name": "param_name_14", "type": "short", "n": 330}
+{"op": "function_return", "entry": "code:1c", "type": "char *", "n": 331}
+{"op": "param_add", "entry": "code:2", "name": "param_name_16", "type": "char *", "n": 332}
+{"op": "param_add", "entry": "code:de6", "name": "param_name_17", "type": "longlong", "n": 333}
+{"op": "function_flag", "entry": "code:0", "flag": "inline", "on": false, "n": 334}
+{"op": "function_return", "entry": "code:e", "type": "float", "n": 335}
+{"op": "function_convention", "entry": "code:0", "name": "unknown", "n": 336}
+{"op": "local_add", "entry": "code:14", "name": "local_name_21", "type": "uint", "stack": -592, "n": 337}
+{"op": "param_remove", "entry": "code:20", "ordinal": 0, "n": 338}
+{"op": "local_add", "entry": "code:16", "name": "local_name_23", "type": "short", "stack": -624, "n": 339}
+{"op": "local_add", "entry": "code:c", "name": "local_name_24", "type": "char *", "stack": -640, "n": 340}
+{"op": "local_add", "entry": "code:24", "name": "local_name_25", "type": "char *", "stack": -656, "n": 341}
+{"op": "function_flag", "entry": "code:12", "flag": "inline", "on": false, "n": 342}
+{"op": "function_convention", "entry": "code:14", "name": "unknown", "n": 343}
+{"op": "variable_rename", "entry": "code:10", "name": "sig_param_2_0", "new_name": "renamed_var_28?", "n": 344}
+{"op": "function_flag", "entry": "code:e", "flag": "noreturn", "on": false, "n": 345}
+{"op": "param_add", "entry": "code:de6", "name": "param_name_30?", "type": "bool", "n": 346}
+{"op": "function_flag", "entry": "code:1c", "flag": "varargs", "on": true, "n": 347}
+{"op": "signature", "entry": "code:c", "text": "int[4] sig_32 (float sig_param_32_0, double sig_param_32_1, longlong sig_param_32_2, uint * sig_param_32_3)", "n": 348}
+{"op": "local_add", "entry": "code:16", "name": "local_name_33", "type": "undefined4", "stack": -784, "n": 349}
+{"op": "function_return", "entry": "code:de6", "type": "float", "n": 350}
+{"op": "signature", "entry": "code:16", "text": "int[4] sig_35 (short sig_param_35_0)", "n": 351}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "function_flag", "entry": "code:20", "flag": "inline", "on": true, "n": 352}
+{"op": "function_update", "entry": "code:0", "params": [], "return": "undefined8", "n": 353}
+{"op": "param_remove", "entry": "code:16", "ordinal": 0, "n": 354}
+{"op": "signature", "entry": "code:20", "text": "void sig_39 ()", "n": 355}
+{"op": "function_flag", "entry": "code:8", "flag": "inline", "on": true, "n": 356}
+{"op": "function_return", "entry": "code:1a", "type": "double", "n": 357}
+{"op": "function_return", "entry": "code:1e", "type": "char **", "n": 358}
+{"op": "function_purge", "entry": "code:1c", "purge": 4, "n": 359}
+{"op": "signature", "entry": "code:0", "text": "void sig_44 (void)", "n": 360}
+{"op": "local_add", "entry": "code:12", "name": "local_name_45", "type": "uint", "stack": -976, "n": 361}
+{"op": "signature", "entry": "code:e", "text": "void sig_46 (void)", "n": 362}
+{"op": "local_add", "entry": "code:0", "name": "local_name_47", "type": "int", "stack": -1008, "n": 363}
+{"op": "local_add", "entry": "code:1c", "name": "local_name_48", "type": "uint", "stack": -1024, "n": 364}
+{"op": "param_remove", "entry": "code:de6", "ordinal": 1, "n": 365}
+{"op": "param_add", "entry": "code:1a", "name": "param_name_50", "type": "uint", "n": 366}
+{"op": "function_thunk", "entry": "code:24", "n": 367}
+{"op": "param_add", "entry": "code:de6", "name": "param_name_52", "type": "undefined8", "n": 368}
+{"op": "param_add", "entry": "code:16", "name": "param_name_53", "type": "uint", "n": 369}
+{"op": "local_add", "entry": "code:20", "name": "local_name_54", "type": "undefined4", "stack": -1120, "n": 370}
+{"op": "param_add", "entry": "code:22", "name": "param_name_55", "type": "short", "n": 371}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "param_add", "entry": "code:10", "name": "param_name_56", "type": "byte", "n": 372}
+{"op": "function_flag", "entry": "code:16", "flag": "custom", "on": true, "n": 373}
+{"op": "param_remove", "entry": "code:16", "ordinal": 0, "n": 374}
+{"op": "local_add", "entry": "code:1c", "name": "local_name_59", "type": "uint", "stack": -1200, "n": 375}
+{"op": "param_add", "entry": "code:c", "name": "param_name_60", "type": "longlong", "n": 376}
+{"op": "signature", "entry": "code:1a", "text": "longlong sig_61 (uint * param_name_50, short sig_param_61_0, short sig_param_61_1?)", "n": 377}
+{"op": "local_add", "entry": "code:e", "name": "local_name_62", "type": "short", "stack": -1248, "n": 378}
+{"op": "signature", "entry": "code:de6", "text": "uint sig_63 (byte param_name_17, bool sig_param_63_0, int[4] sig_param_63_1)", "n": 379}
+{"op": "local_add", "entry": "code:12", "name": "local_name_64", "type": "char *", "stack": -1280, "n": 380}
+{"op": "param_add", "entry": "code:1a", "name": "param_name_65?", "type": "uint *", "n": 381}
+{"op": "param_add", "entry": "code:12", "name": "param_name_66?", "type": "bool", "n": 382}
+{"op": "function_flag", "entry": "code:1e", "flag": "inline", "on": true, "n": 383}
+{"op": "variable_rename", "entry": "code:2", "name": "param_name_16", "new_name": "renamed_var_68?", "n": 384}
+{"op": "function_flag", "entry": "code:22", "flag": "inline", "on": true, "n": 385}
+{"op": "variable_rename", "entry": "code:22", "name": "param_name_55", "new_name": "local_1c_4", "n": 386}
+{"op": "local_add", "entry": "code:18", "name": "local_name_71", "type": "undefined4", "stack": -1392, "n": 387}
+{"op": "param_add", "entry": "code:24", "name": "param_name_72?", "type": "longlong", "n": 388}
+{"op": "function_thunk", "entry": "code:de6", "to": "code:12", "n": 389}
+{"op": "local_add", "entry": "code:20", "name": "local_name_74", "type": "undefined4", "stack": -1440, "n": 390}
+{"op": "local_add", "entry": "code:0", "name": "local_name_75", "type": "char *", "stack": -1456, "n": 391}
+{"op": "high_commit_params", "entry": "code:22", "n": 392}
+{"op": "high_rename", "entry": "code:1e", "pick": 31, "new_name": "high_name_1?", "n": 393}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "undo"}
+{"op": "redo"}
+{"op": "redo"}
+{"op": "redo"}

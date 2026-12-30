@@ -1,0 +1,106 @@
+--- a/semantics.hh	2026-10-31 23:44:03.791829643 +0000
++++ b/semantics.hh	2026-10-31 23:44:03.799116262 +0000
+@@ -274,6 +274,7 @@
+   virtual ~PcodeBuilder(void) {}				///< Destructor
+ 
+   uint4 getLabelBase(void) const { return labelbase; }		///< Get the starting label index for \b this builder
++  uint4 takeLabel(void) { return labelcount++ - labelbase; }	///< Geryon: a new label, as the base takes it
+   ParserWalker *getCurrentWalker() const { return walker; }	///< Get the current instruction context
+   void build(ConstructTpl *construct,int4 secnum);		///< Build the semantics for the given constructor
+ 
+--- a/sleigh.hh	2026-10-31 23:44:03.791808346 +0000
++++ b/sleigh.hh	2026-10-31 23:44:03.799195154 +0000
+@@ -142,10 +142,12 @@
+   void generatePointerAdd(PcodeData *op,const VarnodeTpl *vntpl);
+   void setUniqueOffset(const Address &addr);	///< Set uniquifying bits for the current instruction
+   bool inDelaySlot;			///< Geryon: building a delay-slot instruction (no flow override there)
++  uint4 dumpInverted(OpTpl *op);	///< Geryon: branches past what follows unless a CBRANCH's condition holds
+   bool dumpFlowOverride(OpTpl *op);	///< Geryon: Java's PcodeEmit.dumpFlowOverride
+   void dumpNullReturn(void);		///< Geryon: a RETURN to address 0, after an overriding call
+ public:
+   int4 flowOverride;			///< Geryon: FlowOverride ordinal still to apply (0: none)
++  uintb booleanInvert;			///< Geryon: the unique temporary a condition is inverted into
+   uintb returnLocation;			///< Geryon: the unique temporary an overriding return goes through
+   SleighBuilder(ParserWalker *w,DisassemblyCache *dcache,PcodeCacher *pc,AddrSpace *cspc,AddrSpace *uspc,uint4 umask);
+   virtual void appendBuild(OpTpl *bld,int4 secnum);
+--- a/sleigh.cc	2026-10-31 23:44:03.791780840 +0000
++++ b/sleigh.cc	2026-10-31 23:44:03.799343520 +0000
+@@ -354,9 +354,28 @@
+   dump(&ret);
+ }
+ 
++/// Geryon: what Java's PcodeEmit does first with a conditional branch it overrides: inverts the
++/// condition and jumps over the ops that take the branch's place.
++/// \param op is the CBRANCH
++/// \return the label to set after those ops
++uint4 SleighBuilder::dumpInverted(OpTpl *op)
++
++{
++  VarnodeTpl *cond = op->getIn(1);
++  OpTpl neg(CPUI_BOOL_NEGATE);
++  neg.setOutput(new VarnodeTpl(ConstTpl(uniq_space),ConstTpl(ConstTpl::real,booleanInvert),cond->getSize()));
++  neg.addInput(new VarnodeTpl(*cond));
++  dump(&neg);
++  uint4 label = takeLabel();
++  OpTpl branch(CPUI_CBRANCH);
++  branch.addInput(new VarnodeTpl(ConstTpl(const_space),ConstTpl(ConstTpl::j_relative,label),ConstTpl(ConstTpl::real,8)));
++  branch.addInput(new VarnodeTpl(ConstTpl(uniq_space),ConstTpl(ConstTpl::real,booleanInvert),cond->getSize()));
++  dump(&branch);
++  return label;
++}
++
+ /// Geryon: Java's PcodeEmit.dumpFlowOverride. The first call, branch or return op without
+-/// an output takes the override (Java's PcodeEmit); a conditional branch, which Java
+-/// rewrites with a label, is left as it is (not yet ported).
++/// an output takes the override.
+ /// \param op is the op about to be dumped
+ /// \return \b true if the override replaced it
+ bool SleighBuilder::dumpFlowOverride(OpTpl *op)
+@@ -391,6 +410,17 @@
+       if (ret) dumpNullReturn();
+       return true;
+     }
++    if (opc == CPUI_CBRANCH) {
++      if (special()) return false;
++      flowOverride = 0;
++      uint4 label = dumpInverted(op);
++      OpTpl call(CPUI_CALL);
++      call.addInput(new VarnodeTpl(*op->getIn(0)));
++      dump(&call);
++      if (ret) dumpNullReturn();
++      cache->addLabel(label + getLabelBase());
++      return true;
++    }
+     if ((opc == CPUI_CALL || opc == CPUI_CALLIND) && ret) {
+       flowOverride = 0; dump(op);
+       dumpNullReturn();
+@@ -413,6 +443,21 @@
+       return true;
+     }
+     if (opc == CPUI_BRANCHIND || opc == CPUI_CALLIND) { flowOverride = 0; emit(CPUI_RETURN); return true; }
++    if (opc == CPUI_CBRANCH) {
++      if (special()) return false;
++      flowOverride = 0;
++      uint4 ptrSize = walker->getCurSpace()->getAddrSize();
++      uint4 label = dumpInverted(op);
++      OpTpl copy(CPUI_COPY);
++      copy.setOutput(new VarnodeTpl(ConstTpl(uniq_space),ConstTpl(ConstTpl::real,returnLocation),ConstTpl(ConstTpl::real,ptrSize)));
++      copy.addInput(new VarnodeTpl(ConstTpl(const_space),op->getIn(0)->getOffset(),ConstTpl(ConstTpl::real,ptrSize)));
++      dump(&copy);
++      OpTpl ret(CPUI_RETURN);
++      ret.addInput(new VarnodeTpl(ConstTpl(uniq_space),ConstTpl(ConstTpl::real,returnLocation),ConstTpl(ConstTpl::real,ptrSize)));
++      dump(&ret);
++      cache->addLabel(label + getLabelBase());
++      return true;
++    }
+   }
+   return false;
+ }
+@@ -888,6 +933,7 @@
+   pcode_cache.clear();
+   SleighBuilder builder(&walker,discache,&pcode_cache,getConstantSpace(),getUniqueSpace(),unique_allocatemask);
+   builder.flowOverride = flowOverride;	// Geryon
++  builder.booleanInvert = getUniqueStart(Translate::RUNTIME_BOOLEAN_INVERT);
+   builder.returnLocation = getUniqueStart(Translate::RUNTIME_RETURN_LOCATION);
+   try {
+     builder.build(walker.getConstructor()->getTempl(),-1);

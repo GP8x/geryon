@@ -1,0 +1,9 @@
+{"name": "basic", "files": ["basic/basic.h"]}
+{"name": "defines", "files": ["basic/defines.h"]}
+{"name": "ifs", "files": ["basic/ifs.h"]}
+{"name": "includes", "files": ["inc/main.h"], "includes": ["inc"]}
+{"name": "pragma", "files": ["basic/pragma.h"]}
+{"name": "options", "files": ["basic/options.h"], "options": "-DOPT_A=1\n-DOPT_B\n-DOPT_C=\"x y\"\n-DREMOVED\n-UREMOVED\n-DQUOTED=\"\\\"q\\\"\"\n"}
+{"name": "error", "files": ["basic/error.h", "basic/basic.h"]}
+{"name": "lines", "files": ["basic/lines.h"]}
+{"name": "two", "files": ["basic/defines.h", "basic/ifs.h"], "language": "x86:LE:64:default", "compiler": "gcc"}

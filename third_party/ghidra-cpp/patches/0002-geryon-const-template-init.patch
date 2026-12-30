@@ -1,0 +1,32 @@
+--- a/semantics.hh	2026-10-29 18:32:06.834836794 +0000
++++ b/semantics.hh	2026-10-29 18:32:06.843704040 +0000
+@@ -83,7 +83,7 @@
+   uintb value_real;		///< An immediate constant value or other constant offset a ConstTpl represents
+   v_field select;		///< Assuming ConstTpl is a \b handle, the part of the \b handle to use as constant
+ public:
+-  ConstTpl(void) { type = real; value_real = 0; }	///< Construct a zero constant
++  ConstTpl(void) { type = real; value.handle_index = 0; value_real = 0; select = v_space; }	///< Construct a zero constant (Geryon: every field set, so copies are defined)
+   ConstTpl(const ConstTpl &op2) {
+     type=op2.type; value=op2.value; value_real=op2.value_real; select=op2.select; }	///< Copy constructor
+   ConstTpl(const_type tp,uintb val);					///< Constructor for real constants or relative offsets
+--- a/semantics.cc	2026-10-29 18:32:06.835130948 +0000
++++ b/semantics.cc	2026-10-29 18:32:06.843811043 +0000
+@@ -23,6 +23,9 @@
+ 
+ {
+   type = tp;
++  value.handle_index = 0;	// Geryon: every field set, so copies are defined
++  value_real = 0;
++  select = v_space;
+ }
+ 
+ /// \param tp is constant type: either \b real or \b j_relative
+@@ -67,6 +70,8 @@
+ {
+   type = spaceid;
+   value.spaceid = sid;
++  value_real = 0;		// Geryon: every field set, so copies are defined
++  select = v_space;
+ }
+ 
+ bool ConstTpl::isConstSpace(void) const

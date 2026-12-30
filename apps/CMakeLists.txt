@@ -1,0 +1,5 @@
+add_subdirectory(common)
+add_subdirectory(geryon-cli)
+if(GERYON_BUILD_GUI)
+  add_subdirectory(geryon)
+endif()

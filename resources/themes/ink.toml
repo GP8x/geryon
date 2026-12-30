@@ -1,0 +1,38 @@
+# Ink: near black with an amber accent and the highest contrast of the dark themes. Graphite's
+# roles. Token reference: libs/ui_core/src/theme.cc.
+[theme]
+name = "Ink"
+inherits = "graphite"
+high_contrast = true
+
+[palette]
+bg0 = "#000000"
+bg1 = "#030304"
+outer = "#050506"
+panel = "#0c0d0f"
+panel2 = "#101114"
+raised = "#16171a"
+active = "#202226"
+border = "#1b1c20"
+border2 = "#2c2e34"
+handle = "#3c3f46"
+dim = "#7a7e88"
+mid = "#a6a9b2"
+text = "#d2d4da"
+bright = "#ffffff"
+code_bg = "#08090a"
+current = "#121316"
+selection = "#3a2f14"
+accent = "#f2b33d"
+accent_text = "#231700"
+red = "#ff5f57"
+green = "#5fd39a"
+blue = "#9fc2ff"
+violet = "#d0adff"
+mint = "#8ee0b0"
+faint = "#5a5e67"
+disabled = "#5a5e67"
+
+[ui]
+scrim = "#000000b0"
+accent_tint = "#f2b33d2e"

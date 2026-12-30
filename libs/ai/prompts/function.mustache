@@ -1,0 +1,50 @@
+Function {{function.name}} at {{function.entry}}
+Signature: {{function.signature}}
+{{#function.comment}}
+Its comment:
+{{function.comment}}
+{{/function.comment}}
+{{#function.callers.0}}
+
+Called by:
+{{/function.callers.0}}
+{{#function.callers}}
+- {{name}} at {{entry}}: {{signature}}
+{{/function.callers}}
+{{#function.callees.0}}
+
+Calls:
+{{/function.callees.0}}
+{{#function.callees}}
+- {{name}} at {{entry}}: {{signature}}
+{{/function.callees}}
+{{#function.strings.0}}
+
+Strings it refers to:
+{{/function.strings.0}}
+{{#function.strings}}
+- {{address}}: {{value}}
+{{/function.strings}}
+{{#function.c}}
+
+Decompiled C{{#with_addresses}}, each line after the address of the first instruction it comes from{{/with_addresses}}:
+```c
+{{#with_addresses}}
+{{function.c_with_addresses}}
+{{/with_addresses}}
+{{^with_addresses}}
+{{function.c}}
+{{/with_addresses}}
+```
+{{/function.c}}
+{{#function.disassembly}}
+
+Disassembly:
+```
+{{function.disassembly}}
+```
+{{/function.disassembly}}
+{{#function.truncated.0}}
+
+(Left out to fit: {{#function.truncated}}{{.}}{{^@last}}, {{/@last}}{{/function.truncated}}.)
+{{/function.truncated.0}}

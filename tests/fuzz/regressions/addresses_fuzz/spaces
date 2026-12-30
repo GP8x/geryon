@@ -1,0 +1,4 @@
+ram:1000
+OVL1::2000
+register:10
+.text:3000

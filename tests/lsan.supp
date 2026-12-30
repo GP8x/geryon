@@ -1,0 +1,5 @@
+# LeakSanitizer suppressions for system libraries' process-wide state (asan preset).
+# Only third-party code belongs here; a leak in Geryon's own code is a bug to fix.
+
+# fontconfig keeps its configuration (parsed with expat) for the life of the process.
+leak:libfontconfig.so

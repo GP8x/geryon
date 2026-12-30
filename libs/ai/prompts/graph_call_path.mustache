@@ -1,0 +1,41 @@
+{{! Explain a call path the call graph's path finder found: an answer in the AI panel. }}
+[[system]]
+{{> preamble}}
+
+Explain the call path below, from its first function to its last: what each function does on the
+way, when it makes the call that leads on (the conditions around each call site), and what goes
+from one to the next (arguments, return values, data they share). Say what the path means as a
+whole, and anything worth a closer look. Answer in Markdown, in a few short paragraphs or a list.
+[[user]]
+{{> program}}
+
+The call path: {{path.text}} ({{path.count}} functions).
+{{#path.functions}}
+
+## {{name}} at {{entry}}
+Signature: {{signature}}
+{{#calls}}
+It calls {{name}}{{#sites}} at {{sites}}{{/sites}}.
+{{/calls}}
+{{#c}}
+Decompiled C{{#with_addresses}}, each line after the address of the first instruction it comes from{{/with_addresses}}:
+```c
+{{#with_addresses}}
+{{c_with_addresses}}
+{{/with_addresses}}
+{{^with_addresses}}
+{{c}}
+{{/with_addresses}}
+```
+{{/c}}
+{{#disassembly}}
+Disassembly (there's no C):
+```
+{{disassembly}}
+```
+{{/disassembly}}
+{{/path.functions}}
+{{#truncated.0}}
+
+(Left out to fit: {{#truncated}}{{.}}{{^@last}}, {{/@last}}{{/truncated}}.)
+{{/truncated.0}}

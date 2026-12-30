@@ -1,0 +1,17 @@
+--- !tapi-tbd
+tbd-version:     4
+targets:         [ x86_64-macos, arm64-macos ]
+install-name:    '/usr/lib/libobjc.A.dylib'
+current-version: 228
+exports:
+  - targets:         [ x86_64-macos, arm64-macos ]
+    symbols:         [ _objc_msgSend, _objc_msgSendSuper2, _objc_msgSend_fixup, _objc_msgSendSuper2_fixup,
+                       _objc_alloc, _objc_alloc_init, _objc_opt_new, _objc_opt_class, _objc_opt_self,
+                       _objc_getProperty, _objc_setProperty, _objc_setProperty_atomic,
+                       _objc_setProperty_nonatomic_copy, __objc_empty_cache, _malloc, _free, _memset, _memcpy,
+                       ___CFConstantStringClassReference, dyld_stub_binder ]
+    objc-classes:    [ ExtObject ]
+  - targets:         [ x86_64-macos ]
+    symbols:         [ _objc_msgSend_stret, _objc_msgSendSuper2_stret, _objc_msgSend_fpret,
+                       _objc_msgSend_fp2ret, _objc_msgSendSuper, '.objc_class_name_Protocol' ]
+...

@@ -1,0 +1,877 @@
+{
+  "68000 Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.Motorola68KAnalyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "AARCH64 ELF PLT Thunks": {
+    "class": "ghidra.app.plugin.core.analysis.AARCH64PltThunkAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "ARM Aggressive Instruction Finder": {
+    "class": "ghidra.app.plugin.prototype.analysis.ArmAggressiveInstructionFinderAnalyzer",
+    "one_time": true,
+    "priority": 901,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "ARM Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.ArmAnalyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "ARM Symbol": {
+    "class": "ghidra.app.plugin.core.analysis.ArmSymbolAnalyzer",
+    "one_time": false,
+    "priority": 96,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "ASCII Strings": {
+    "class": "ghidra.app.plugin.core.string.StringsAnalyzer",
+    "one_time": true,
+    "priority": 905,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Aggressive Instruction Finder": {
+    "class": "ghidra.app.plugin.prototype.analysis.AggressiveInstructionFinderAnalyzer",
+    "one_time": true,
+    "priority": 901,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android ART Header Format": {
+    "class": "ghidra.file.formats.android.art.ArtAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android Boot Loader": {
+    "class": "ghidra.file.formats.android.bootldr.AndroidBootLoaderAnalyzer",
+    "one_time": false,
+    "priority": 10000,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android Boot, Recovery, or Vendor Image Annotation": {
+    "class": "ghidra.file.formats.android.bootimg.BootImageAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android DEX/CDEX Condense Filler Bytes": {
+    "class": "ghidra.file.formats.android.dex.analyzer.DexCondenseFillerBytesAnalyzer",
+    "one_time": false,
+    "priority": 2147483647,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android DEX/CDEX Data Markup": {
+    "class": "ghidra.file.formats.android.dex.analyzer.DexMarkupDataAnalyzer",
+    "one_time": false,
+    "priority": 5,
+    "prototype": false,
+    "type": "DATA_ANALYZER"
+  },
+  "Android DEX/CDEX Exception Handlers": {
+    "class": "ghidra.file.formats.android.dex.analyzer.DexExceptionHandlersAnalyzer",
+    "one_time": false,
+    "priority": 2147483646,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android DEX/CDEX Header Format": {
+    "class": "ghidra.file.formats.android.dex.analyzer.DexHeaderFormatAnalyzer",
+    "one_time": false,
+    "priority": 0,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android DEX/CDEX Instruction Markup": {
+    "class": "ghidra.file.formats.android.dex.analyzer.DexMarkupInstructionsAnalyzer",
+    "one_time": false,
+    "priority": 4,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Android DEX/CDEX Switch Table Markup": {
+    "class": "ghidra.file.formats.android.dex.analyzer.DexMarkupSwitchTableAnalyzer",
+    "one_time": false,
+    "priority": 3,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Android FBPK Analyzer": {
+    "class": "ghidra.file.formats.android.fbpk.FBPK_Analyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android OAT Header Format": {
+    "class": "ghidra.file.formats.android.oat.OatHeaderAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android OATEXEC Format": {
+    "class": "ghidra.file.formats.android.oat.OatExecAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android ODEX Header Format": {
+    "class": "ghidra.file.formats.android.odex.OdexHeaderFormatAnalyzer",
+    "one_time": false,
+    "priority": 0,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Android VDEX Header Format": {
+    "class": "ghidra.file.formats.android.vdex.VdexHeaderAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Apple 8900 Annotation": {
+    "class": "ghidra.file.formats.ios.apple8900.Apple8900Analyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "Apple Single/Double Header Annotation": {
+    "class": "ghidra.app.analyzers.AppleSingleDoubleAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Apple iOS ARM Symbol Fixup": {
+    "class": "ghidra.file.formats.ios.generic.iOS_FixupArmSymbolsAnalyzer",
+    "one_time": true,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Apply Data Archives": {
+    "class": "ghidra.app.plugin.core.analysis.ApplyDataArchiveAnalyzer",
+    "one_time": false,
+    "priority": 801,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Basic Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.ConstantPropagationAnalyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Binary Property List (BPLIST) Annotation": {
+    "class": "ghidra.file.formats.bplist.BinaryPropertyListAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "CFStrings": {
+    "class": "ghidra.macosx.analyzers.CFStringAnalyzer",
+    "one_time": false,
+    "priority": 101,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "CLI Metadata Token Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.CliMetadataTokenAnalyzer",
+    "one_time": true,
+    "priority": 400,
+    "prototype": true,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "COFF Archive Header Annotation": {
+    "class": "ghidra.app.analyzers.CoffArchiveAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "COFF Header Annotation": {
+    "class": "ghidra.app.analyzers.CoffAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Call Convention ID": {
+    "class": "ghidra.app.plugin.core.analysis.DecompilerCallConventionAnalyzer",
+    "one_time": true,
+    "priority": 803,
+    "prototype": false,
+    "type": "FUNCTION_SIGNATURES_ANALYZER"
+  },
+  "Call-Fixup Installer": {
+    "class": "ghidra.app.plugin.core.disassembler.CallFixupChangeAnalyzer",
+    "one_time": false,
+    "priority": 301,
+    "prototype": false,
+    "type": "FUNCTION_MODIFIERS_ANALYZER"
+  },
+  "Condense Filler Bytes": {
+    "class": "ghidra.app.analyzers.CondenseFillerBytesAnalyzer",
+    "one_time": false,
+    "priority": 905,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "CramFS Analyzer": {
+    "class": "ghidra.file.formats.cramfs.CramFsAnalyzer",
+    "one_time": false,
+    "priority": 10000,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Create Address Tables": {
+    "class": "ghidra.app.plugin.core.disassembler.AddressTableAnalyzer",
+    "one_time": true,
+    "priority": 899,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "DInit Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.Pic24DInitAnalyzer",
+    "one_time": false,
+    "priority": 199,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "DMG": {
+    "class": "ghidra.file.formats.ios.dmg.DmgAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "DWARF": {
+    "class": "ghidra.app.plugin.core.analysis.DWARFAnalyzer",
+    "one_time": true,
+    "priority": 101,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "DYLD Cache Annotation": {
+    "class": "ghidra.file.formats.ios.dyldcache.DyldCacheAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "Data Reference": {
+    "class": "ghidra.app.plugin.core.analysis.DataOperandReferenceAnalyzer",
+    "one_time": false,
+    "priority": 602,
+    "prototype": false,
+    "type": "DATA_ANALYZER"
+  },
+  "Decompiler Parameter ID": {
+    "class": "ghidra.app.plugin.core.analysis.DecompilerFunctionAnalyzer",
+    "one_time": true,
+    "priority": 902,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "Decompiler Switch Analysis": {
+    "class": "ghidra.app.plugin.core.analysis.DecompilerSwitchAnalyzer",
+    "one_time": true,
+    "priority": 400,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Demangler GNU": {
+    "class": "ghidra.app.plugin.core.analysis.GnuDemanglerAnalyzer",
+    "one_time": true,
+    "priority": 897,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Demangler Microsoft": {
+    "class": "ghidra.app.plugin.core.analysis.MicrosoftDemanglerAnalyzer",
+    "one_time": true,
+    "priority": 897,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Demangler Rust": {
+    "class": "ghidra.app.plugin.core.analysis.rust.RustDemanglerAnalyzer",
+    "one_time": true,
+    "priority": 896,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Demangler Swift": {
+    "class": "ghidra.app.plugin.core.analysis.SwiftDemanglerAnalyzer",
+    "one_time": true,
+    "priority": 897,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Device Tree (DTB/DTBO) Analyzer": {
+    "class": "ghidra.file.formats.dtb.DtbAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Disassemble Entry Points": {
+    "class": "ghidra.app.plugin.core.disassembler.EntryPointAnalyzer",
+    "one_time": false,
+    "priority": 200,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "ELF Header Annotation": {
+    "class": "ghidra.app.analyzers.ElfAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "ELF Scalar Operand References": {
+    "class": "ghidra.app.plugin.core.analysis.ElfScalarOperandAnalyzer",
+    "one_time": false,
+    "priority": 598,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Embedded Media": {
+    "class": "ghidra.app.plugin.core.analysis.EmbeddedMediaAnalyzer",
+    "one_time": true,
+    "priority": 200,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Ext4 Analyzer": {
+    "class": "ghidra.file.formats.ext4.Ext4Analyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Ext4 Analyzer NEW": {
+    "class": "ghidra.file.formats.ext4.NewExt4Analyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "External Entry References": {
+    "class": "ghidra.app.plugin.core.function.ExternalEntryFunctionAnalyzer",
+    "one_time": false,
+    "priority": 398,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "External Symbol Resolver": {
+    "class": "ghidra.app.plugin.core.analysis.ExternalSymbolResolverAnalyzer",
+    "one_time": true,
+    "priority": 896,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Flattened Device Tree (FDT/DTB/DTBO) Analyzer": {
+    "class": "ghidra.file.formats.dtb.FdtAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Function ID": {
+    "class": "ghidra.feature.fid.analyzer.FidAnalyzer",
+    "one_time": true,
+    "priority": 799,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Function Start Pre Search": {
+    "class": "ghidra.app.analyzers.FunctionStartPreFuncAnalyzer",
+    "one_time": true,
+    "priority": 199,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Function Start Search": {
+    "class": "ghidra.app.analyzers.FunctionStartFuncAnalyzer",
+    "one_time": false,
+    "priority": 498,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "Function Start Search After Code": {
+    "class": "ghidra.app.analyzers.FunctionStartPostAnalyzer",
+    "one_time": false,
+    "priority": 898,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Function Start Search After Data": {
+    "class": "ghidra.app.analyzers.FunctionStartDataPostAnalyzer",
+    "one_time": false,
+    "priority": 898,
+    "prototype": false,
+    "type": "DATA_ANALYZER"
+  },
+  "GCC Exception Handlers": {
+    "class": "ghidra.app.plugin.exceptionhandlers.gcc.GccExceptionAnalyzer",
+    "one_time": false,
+    "priority": 102,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Golang Strings": {
+    "class": "ghidra.app.plugin.core.analysis.GolangStringAnalyzer",
+    "one_time": false,
+    "priority": 603,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Golang Symbols": {
+    "class": "ghidra.app.plugin.core.analysis.GolangSymbolAnalyzer",
+    "one_time": false,
+    "priority": 102,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "HCS12 Calling Convention": {
+    "class": "ghidra.app.plugin.core.analysis.HCS12ConventionAnalyzer",
+    "one_time": false,
+    "priority": 500,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "Hexagon Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.HexagonAnalyzer",
+    "one_time": false,
+    "priority": 401,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Hexagon Prolog/Epilog Functions": {
+    "class": "ghidra.app.plugin.core.analysis.HexagonPrologEpilogAnalyzer",
+    "one_time": false,
+    "priority": 399,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "Hexagon Thunks": {
+    "class": "ghidra.app.plugin.core.analysis.HexagonThunkAnalyzer",
+    "one_time": false,
+    "priority": 399,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Hexagon Unsupported Semantic Check": {
+    "class": "ghidra.app.plugin.core.analysis.HexagonUnsupportSemanticAnalyzer",
+    "one_time": true,
+    "priority": 400,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "IMG2 Annotation": {
+    "class": "ghidra.file.formats.ios.img2.Img2Analyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "IMG3 Annotation": {
+    "class": "ghidra.file.formats.ios.img3.Img3Analyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "JVM Switch Analyzer": {
+    "class": "ghidra.javaclass.analyzers.JvmSwitchAnalyzer",
+    "one_time": false,
+    "priority": 300,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Java Class Analyzer": {
+    "class": "ghidra.javaclass.analyzers.JavaAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "LZSS Compression Annotation": {
+    "class": "ghidra.file.formats.lzss.LzssAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "Loongarch Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.LoongsonAnalyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "MIPS Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.MipsAddressAnalyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "MIPS Symbol": {
+    "class": "ghidra.app.plugin.core.analysis.MipsSymbolAnalyzer",
+    "one_time": false,
+    "priority": 96,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "MIPS UnAlligned Instruction Fix": {
+    "class": "ghidra.app.plugin.core.analysis.MipsPreAnalyzer",
+    "one_time": false,
+    "priority": 201,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Mach-O Constructor/Destructor": {
+    "class": "ghidra.macosx.analyzers.MachoConstructorDestructorAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Mach-O Function Starts": {
+    "class": "ghidra.app.plugin.core.analysis.MachoFunctionStartsAnalyzer",
+    "one_time": false,
+    "priority": 801,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Mach-O Header Annotation": {
+    "class": "ghidra.app.analyzers.MachoAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "MinGW Relocations": {
+    "class": "ghidra.app.plugin.core.analysis.MingwRelocationAnalyzer",
+    "one_time": false,
+    "priority": 95,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "NDS32 Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.NDS32Analyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Non-Returning Functions - Discovered": {
+    "class": "ghidra.app.plugin.core.analysis.FindNoReturnFunctionsAnalyzer",
+    "one_time": true,
+    "priority": 302,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Non-Returning Functions - Known": {
+    "class": "ghidra.app.plugin.core.analysis.NoReturnFunctionAnalyzer",
+    "one_time": false,
+    "priority": 97,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Objective-C Message Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.ObjcMessageAnalyzer",
+    "one_time": false,
+    "priority": 698,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "Objective-C Type Metadata Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.ObjcTypeMetadataAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "PDB MSDIA": {
+    "class": "ghidra.app.plugin.core.analysis.PdbAnalyzer",
+    "one_time": true,
+    "priority": 101,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "PDB Universal": {
+    "class": "ghidra.app.plugin.core.analysis.PdbUniversalAnalyzer",
+    "one_time": true,
+    "priority": 101,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "PE Header Annotation": {
+    "class": "ghidra.app.analyzers.PortableExecutableAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "PEF Debug": {
+    "class": "ghidra.app.plugin.core.analysis.PefDebugAnalyzer",
+    "one_time": false,
+    "priority": 1800,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "PEF Header Annotation": {
+    "class": "ghidra.app.analyzers.PefAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "PEF Indirect Addressing": {
+    "class": "ghidra.app.plugin.core.analysis.PefAnalyzer",
+    "one_time": false,
+    "priority": 698,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "PIC Switch Tables": {
+    "class": "ghidra.app.plugin.core.analysis.PicSwitchAnalyzer",
+    "one_time": false,
+    "priority": 304,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "PIC-12C5xx or PIC-16C5x": {
+    "class": "ghidra.app.plugin.core.analysis.Pic12Analyzer",
+    "one_time": false,
+    "priority": 303,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "PIC-16 Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.Pic16Analyzer",
+    "one_time": false,
+    "priority": 303,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "PIC-17C7xx": {
+    "class": "ghidra.app.plugin.core.analysis.Pic17c7xxAnalyzer",
+    "one_time": false,
+    "priority": 303,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "PIC-18": {
+    "class": "ghidra.app.plugin.core.analysis.Pic18Analyzer",
+    "one_time": false,
+    "priority": 303,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "PowerPC Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.PowerPCAddressAnalyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "RISCV Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.RISCVAddressAnalyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Reference": {
+    "class": "ghidra.app.plugin.core.analysis.OperandReferenceAnalyzer",
+    "one_time": false,
+    "priority": 600,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Rust String Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.rust.RustStringAnalyzer",
+    "one_time": true,
+    "priority": 10000,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Scalar Operand References": {
+    "class": "ghidra.app.plugin.core.analysis.ScalarOperandAnalyzer",
+    "one_time": false,
+    "priority": 598,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Segmented X86 Calling Conventions": {
+    "class": "ghidra.app.plugin.core.analysis.SegmentedCallingConventionAnalyzer",
+    "one_time": true,
+    "priority": 10000,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "Shared Return Calls": {
+    "class": "ghidra.app.plugin.core.function.SharedReturnJumpAnalyzer",
+    "one_time": false,
+    "priority": 398,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Source Language Support": {
+    "class": "ghidra.app.plugin.core.analysis.SourceLanguageAnalyzer",
+    "one_time": true,
+    "priority": 95,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Sparc Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.SparcEarlyAddressAnalyzer",
+    "one_time": false,
+    "priority": 300,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Stack": {
+    "class": "ghidra.app.plugin.core.function.StackVariableAnalyzer",
+    "one_time": true,
+    "priority": 903,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "Subroutine References": {
+    "class": "ghidra.app.plugin.core.function.FunctionAnalyzer",
+    "one_time": false,
+    "priority": 399,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "SuperH4 Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.SH4EarlyAddressAnalyzer",
+    "one_time": false,
+    "priority": 300,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Swift Type Metadata Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.SwiftTypeMetadataAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Test": {
+    "class": "ghidra.macosx.analyzers.TestAnalyzer",
+    "one_time": false,
+    "priority": 10000,
+    "prototype": true,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "Variadic Function Signature Override": {
+    "class": "ghidra.app.plugin.core.string.variadic.FormatStringAnalyzer",
+    "one_time": true,
+    "priority": 10000,
+    "prototype": false,
+    "type": "FUNCTION_SIGNATURES_ANALYZER"
+  },
+  "Windows x86 PE Exception Handling": {
+    "class": "ghidra.app.plugin.prototype.MicrosoftCodeAnalyzerPlugin.PEExceptionAnalyzer",
+    "one_time": false,
+    "priority": 102,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Windows x86 PE RTTI Analyzer": {
+    "class": "ghidra.app.plugin.prototype.MicrosoftCodeAnalyzerPlugin.RttiAnalyzer",
+    "one_time": true,
+    "priority": 599,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "Windows x86 Thread Environment Block (TEB) Analyzer": {
+    "class": "ghidra.app.plugin.prototype.MicrosoftCodeAnalyzerPlugin.TEBAnalyzer",
+    "one_time": false,
+    "priority": 102,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "WindowsPE x86 Propagate External Parameters": {
+    "class": "ghidra.app.plugin.prototype.MicrosoftCodeAnalyzerPlugin.PropagateExternalParametersAnalyzer",
+    "one_time": true,
+    "priority": 905,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "WindowsResourceReference": {
+    "class": "ghidra.app.plugin.prototype.MicrosoftCodeAnalyzerPlugin.WindowsResourceReferenceAnalyzer",
+    "one_time": true,
+    "priority": 900,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  },
+  "X86 Function Callee Purge": {
+    "class": "ghidra.app.plugin.core.function.X86FunctionPurgeAnalyzer",
+    "one_time": false,
+    "priority": 500,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "eBPF Syscall Functions": {
+    "class": "ghidra.app.plugin.core.analysis.eBPFSyscallAnalyzer",
+    "one_time": false,
+    "priority": 799,
+    "prototype": false,
+    "type": "FUNCTION_ANALYZER"
+  },
+  "iBoot Image (iBootIm) Annotation": {
+    "class": "ghidra.file.formats.ios.ibootim.iBootImAnalyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "iOS Analyzer for iBoot, LLB, iBSS, and iBEC files": {
+    "class": "ghidra.file.formats.ios.generic.iOS_Analyzer",
+    "one_time": false,
+    "priority": 100,
+    "prototype": false,
+    "type": "BYTE_ANALYZER"
+  },
+  "iOS Kext STUB Section Fixup": {
+    "class": "ghidra.file.formats.ios.generic.iOS_KextStubFixupAnalyzer",
+    "one_time": false,
+    "priority": 10000,
+    "prototype": true,
+    "type": "BYTE_ANALYZER"
+  },
+  "x86 Constant Reference Analyzer": {
+    "class": "ghidra.app.plugin.core.analysis.X86Analyzer",
+    "one_time": false,
+    "priority": 596,
+    "prototype": false,
+    "type": "INSTRUCTION_ANALYZER"
+  }
+}

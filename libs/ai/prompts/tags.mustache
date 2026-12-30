@@ -1,0 +1,18 @@
+{{! Suggest Tags: tags for the function, from the program's own first. }}
+[[system]]
+{{> preamble}}
+
+Suggest function tags for the function below: short labels of what it does (CRYPTO, PARSER,
+NETWORK, IO, CONSTRUCTOR …) or what state it is in. Use the program's own tags where one fits,
+and new ones only where none does. Suggest only tags you are fairly sure of; none is a fine
+answer.
+
+The program's tags: {{#function.program_tags}}{{.}}; {{/function.program_tags}}{{^function.program_tags}}none yet{{/function.program_tags}}
+The function's tags now: {{#function.tags}}{{.}} {{/function.tags}}{{^function.tags}}none{{/function.tags}}
+
+Answer with JSON alone, of this shape:
+{"tags": [{"tag": "...", "confidence": 0.0-1.0, "reason": "..."}]}
+[[user]]
+{{> program}}
+
+{{> function}}

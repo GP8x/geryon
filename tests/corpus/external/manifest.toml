@@ -1,0 +1,31 @@
+# External sample sets for the parity corpus.
+#
+# Nothing listed here is downloaded until it has been vetted and approved. Status flow:
+# proposed -> approved | rejected. Only `approved` entries with a pinned sha256 can be fetched by
+# tools/corpus/fetch-external.py. Downloaded data never goes into git.
+#
+# Entry template:
+#
+# [[sample]]
+# id          = "short-id"
+# description = "what it is"
+# url         = "https://..."
+# terms       = "license or terms of use"
+# size        = "approximate download size"
+# sha256      = ""            # pinned at approval time
+# formats     = ["Mach-O", "dyld cache"]
+# why         = "what we can't build from source that this covers"
+# status      = "proposed"
+# approved_on = ""            # date it was approved
+
+[[sample]]
+id          = "dotnet-runtime-pack-win"
+description = "Microsoft's .NET 8 runtime packs for Windows x64 and ARM64 (NuGet packages): ReadyToRun framework assemblies such as System.Private.CoreLib.dll, and the native coreclr.dll and clrjit.dll"
+url         = "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/8.0.11/microsoft.netcore.app.runtime.win-x64.8.0.11.nupkg https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-arm64/8.0.11/microsoft.netcore.app.runtime.win-arm64.8.0.11.nupkg"
+terms       = "MIT (the dotnet/runtime repository's license)"
+size        = "about 30 MB each"
+sha256      = ""
+formats     = ["PE", ".NET ReadyToRun", "mixed-mode PE32+"]
+why         = "real ReadyToRun and strong-named assemblies and native CLR DLLs, which dotnet_min.py's synthetic assemblies stand in for"
+status      = "proposed"
+approved_on = ""

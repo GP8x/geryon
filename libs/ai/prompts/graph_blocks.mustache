@@ -1,0 +1,19 @@
+{{! Summarize a folded region, a group or some blocks of a function graph: a short answer that labels them in the graph, and can become the pre-comment at their first address. }}
+[[system]]
+{{> preamble}}
+
+Summarize what the {{blocks.what}} of the function below does, in one or two plain sentences: what it
+computes, checks or decides, not how each instruction does it. The summary labels it in a graph
+of the function and can become the comment above its first line in a listing. No Markdown, no
+headings, no preamble: just the summary.
+[[user]]
+{{> program}}
+
+{{#blocks.label}}
+The {{blocks.what}} ({{blocks.label}}) is {{blocks.count}} blocks, {{blocks.text}}, first at {{blocks.first}}.
+{{/blocks.label}}
+{{^blocks.label}}
+The {{blocks.what}} is {{blocks.count}} blocks, {{blocks.text}}, first at {{blocks.first}}.
+{{/blocks.label}}
+
+{{> blocks}}

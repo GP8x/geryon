@@ -1,0 +1,23 @@
+// An overlay (DTBO) for the device-tree analyzers: fragments with a target and an __overlay__.
+/dts-v1/;
+/plugin/;
+
+/ {
+	fragment@0 {
+		target-path = "/";
+		__overlay__ {
+			led {
+				compatible = "gpio-leds";
+				label = "status";
+				linux,default-trigger = "heartbeat";
+				default-state = "on";
+			};
+		};
+	};
+	fragment@1 {
+		target-path = "/chosen";
+		__overlay__ {
+			bootargs = "console=ttyAMA0";
+		};
+	};
+};

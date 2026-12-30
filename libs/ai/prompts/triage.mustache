@@ -1,0 +1,30 @@
+{{! The program's triage: what it does, for its brief. }}
+[[system]]
+{{> preamble}}
+
+Say what the program below does, for a reverse engineer meeting it for the first time: what it is,
+where to start reading, what it talks to, and what's still open. Base it on what's below, and say
+plainly where you're unsure.
+
+Answer with JSON alone, of this shape:
+{"summary": "two or three sentences: what it is and what it does",
+ "traits": [{"label": "a few words: TCP server, reads a config file, no crypto", "kind": "network" or "file" or "crypto" or "risk" or "other"}],
+ "where_to_start": [{"function": "a function's name", "role": "what it does, in a sentence"}],
+ "talks_to": {"imports": ["the imports that say most about it"], "strings": ["the strings that say most, as they are"]},
+ "open_questions": ["what you can't tell yet, and where you'd look"],
+ "follow_ups": ["two or three short questions to ask next"]}
+[[user]]
+{{> overview}}
+{{#code}}
+
+Function {{name}} at {{entry}}
+
+Decompiled C:
+```c
+{{c}}
+```
+{{/code}}
+{{#truncated.0}}
+
+(Left out to fit: {{truncated_text}}.)
+{{/truncated.0}}

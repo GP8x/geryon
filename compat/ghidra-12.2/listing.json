@@ -1,0 +1,915 @@
+{
+  "display_options": {
+    "+ Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Address Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Array Values Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Bad Reference Address Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Bytes Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Collapsed Code Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Comment, Automatic Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Comment, Referenced Repeatable Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Comment, Repeatable Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Constant Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "EOL Comment Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Field Name Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Function Call-Fixup Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Function Parameter, Custom Storage Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Function Parameter, Dynamic Storage Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Function Repeatable Comment Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Function Signature Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Function Tags Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Function Variable Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Label Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Memory Block Start Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Mnemonic Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Operands Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "PCode Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Parallel || Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Plate Comment Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Post-Comment Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Pre-Comment Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Register Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Register Transition Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Registers Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Separator Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Source Map Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Space Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Spacer Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Thunked-Function Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "Variable Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    },
+    "XRef Style": {
+      "type": "INT_TYPE",
+      "value": "-1"
+    }
+  },
+  "field_options": {
+    "Address Field.Address Display Options": {
+      "type": "CUSTOM_TYPE",
+      "value": "<option>\r\n    <STATE NAME=\"DisplayUpperCase\" TYPE=\"boolean\" VALUE=\"false\" />\r\n    <STATE NAME=\"MinHexDigits\" TYPE=\"int\" VALUE=\"8\" />\r\n    <STATE NAME=\"PadWithZeros\" TYPE=\"boolean\" VALUE=\"false\" />\r\n    <STATE NAME=\"RightJustify\" TYPE=\"boolean\" VALUE=\"true\" />\r\n    <STATE NAME=\"ShowBlockName\" TYPE=\"boolean\" VALUE=\"false\" />\r\n</option>"
+    },
+    "Array Options.Array Display Options": {
+      "type": "CUSTOM_TYPE",
+      "value": "<option>\r\n    <STATE NAME=\"elementsPerLine\" TYPE=\"int\" VALUE=\"4\" />\r\n    <STATE NAME=\"showMultiArrayElementsPerLine\" TYPE=\"boolean\" VALUE=\"true\" />\r\n</option>"
+    },
+    "Array Options.Array Index Format": {
+      "type": "ENUM_TYPE",
+      "value": "decimal"
+    },
+    "Bytes Field.Byte Group Size": {
+      "type": "INT_TYPE",
+      "value": "1"
+    },
+    "Bytes Field.Delimiter": {
+      "type": "STRING_TYPE",
+      "value": " "
+    },
+    "Bytes Field.Display Structure Alignment Bytes": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Bytes Field.Display in Upper Case": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Bytes Field.Maximum Lines To Display": {
+      "type": "INT_TYPE",
+      "value": "3"
+    },
+    "Bytes Field.Reverse Instruction Byte Ordering": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "EOL Comments Field.Auto Comments": {
+      "type": "CUSTOM_TYPE",
+      "value": "<option>\r\n    <ENUM NAME=\"extraCommentAutoData\" TYPE=\"enum\" CLASS=\"ghidra.app.util.viewer.field.EolEnablement\" VALUE=\"DEFAULT\" />\r\n    <ENUM NAME=\"extraCommentAutoFunction\" TYPE=\"enum\" CLASS=\"ghidra.app.util.viewer.field.EolEnablement\" VALUE=\"DEFAULT\" />\r\n    <ENUM NAME=\"extraCommentRefRepeatable\" TYPE=\"enum\" CLASS=\"ghidra.app.util.viewer.field.EolEnablement\" VALUE=\"DEFAULT\" />\r\n    <ENUM NAME=\"extraCommentRepeatable\" TYPE=\"enum\" CLASS=\"ghidra.app.util.viewer.field.EolEnablement\" VALUE=\"DEFAULT\" />\r\n    <STATE NAME=\"extraCommentUseAbbreviated\" TYPE=\"boolean\" VALUE=\"true\" />\r\n</option>"
+    },
+    "EOL Comments Field.Enable Word Wrapping": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "EOL Comments Field.Maximum Lines": {
+      "type": "INT_TYPE",
+      "value": "6"
+    },
+    "EOL Comments Field.Prepend Address to References": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "EOL Comments Field.Prepend Semicolon": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Format Code.Flag Function Entry": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Format Code.Flag Function Exits": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Format Code.Flag Jumps and Returns": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Format Code.Flag Subroutine Entry": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Format Code.Lines After Basic Blocks": {
+      "type": "INT_TYPE",
+      "value": "0"
+    },
+    "Format Code.Lines Before Functions": {
+      "type": "INT_TYPE",
+      "value": "0"
+    },
+    "Format Code.Lines Before Labels": {
+      "type": "INT_TYPE",
+      "value": "1"
+    },
+    "Format Code.Lines Before Plates": {
+      "type": "INT_TYPE",
+      "value": "0"
+    },
+    "Format Code.Show External Entry Plates": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Format Code.Show Function Plates": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Format Code.Show Subroutine Plates": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Format Code.Show Transition Plates": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Function Pointers.Display External Function Pointer Header": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Function Pointers.Display Non-External Function Pointer Header": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Function Signature Field.Display Namespace": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Labels Field.Display Function Label": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Labels Field.Display Namespace": {
+      "type": "CUSTOM_TYPE",
+      "value": "<option>\r\n    <STATE NAME=\"localPrefix\" TYPE=\"string\" VALUE=\"local::\" />\r\n    <STATE NAME=\"showLibraryInNamespace\" TYPE=\"boolean\" VALUE=\"true\" />\r\n    <STATE NAME=\"showLocalNamespace\" TYPE=\"boolean\" VALUE=\"false\" />\r\n    <STATE NAME=\"showNonLocalNamespace\" TYPE=\"boolean\" VALUE=\"true\" />\r\n    <STATE NAME=\"useLocalPrefixOverride\" TYPE=\"boolean\" VALUE=\"false\" />\r\n</option>"
+    },
+    "Labels Field.Maximum Number of Labels to Display": {
+      "type": "INT_TYPE",
+      "value": "10"
+    },
+    "Mnemonic Field.Show Data Mutability": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Mnemonic Field.Underline Fields With References": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Operands Field.Add Space After Separator": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Operands Field.Always Show Primary Reference": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Operands Field.Display Abbreviated Default Label Names": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Operands Field.Display Namespace": {
+      "type": "CUSTOM_TYPE",
+      "value": "<option>\r\n    <STATE NAME=\"localPrefix\" TYPE=\"string\" VALUE=\"local::\" />\r\n    <STATE NAME=\"showLibraryInNamespace\" TYPE=\"boolean\" VALUE=\"true\" />\r\n    <STATE NAME=\"showLocalNamespace\" TYPE=\"boolean\" VALUE=\"false\" />\r\n    <STATE NAME=\"showNonLocalNamespace\" TYPE=\"boolean\" VALUE=\"true\" />\r\n    <STATE NAME=\"useLocalPrefixOverride\" TYPE=\"boolean\" VALUE=\"false\" />\r\n</option>"
+    },
+    "Operands Field.Enable Word Wrapping": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Operands Field.Follow Read or Indirect Pointer References": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Operands Field.Include Scalar Reference Adjustment": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Operands Field.Markup Inferred Variable References": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Operands Field.Markup Register Variable References": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Operands Field.Markup Stack Variable References": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Operands Field.Maximum Length of String in Default Labels": {
+      "type": "INT_TYPE",
+      "value": "32"
+    },
+    "Operands Field.Maximum Lines To Display": {
+      "type": "INT_TYPE",
+      "value": "2"
+    },
+    "Operands Field.Show Block Names": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Operands Field.Show Offcut Information": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Operands Field.Underline References": {
+      "type": "ENUM_TYPE",
+      "value": "Hidden"
+    },
+    "Operands Field.Wrap on Semicolons": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Pcode Field.Display Raw Pcode": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Pcode Field.Maximum Lines To Display": {
+      "type": "INT_TYPE",
+      "value": "30"
+    },
+    "Plate Comments Field.Enable Word Wrapping": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Post-comments Field.Always Show the Automatic Comment": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Post-comments Field.Enable Word Wrapping": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Pre-comments Field.Always Show the Automatic Comment": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Pre-comments Field.Enable Word Wrapping": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Register Field.Display Default Register Values": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Register Field.Display Hidden Registers": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Source Map.Maximum Number of Source Map Entries to Display": {
+      "type": "INT_TYPE",
+      "value": "4"
+    },
+    "Source Map.Show Filename Only": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "Source Map.Show Identifier": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Source Map.Show Source Info at Every Address": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "Templates.Max Template Depth": {
+      "type": "INT_TYPE",
+      "value": "0"
+    },
+    "Templates.Max Template Length": {
+      "type": "INT_TYPE",
+      "value": "20"
+    },
+    "Templates.Min Template Length": {
+      "type": "INT_TYPE",
+      "value": "10"
+    },
+    "Templates.Simplify Templated Names": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "XREFs Field.Delimiter": {
+      "type": "STRING_TYPE",
+      "value": ", "
+    },
+    "XREFs Field.Display Local Block": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "XREFs Field.Display Namespace": {
+      "type": "CUSTOM_TYPE",
+      "value": "<option>\r\n    <STATE NAME=\"localPrefix\" TYPE=\"string\" VALUE=\"local::\" />\r\n    <STATE NAME=\"showLibraryInNamespace\" TYPE=\"boolean\" VALUE=\"true\" />\r\n    <STATE NAME=\"showLocalNamespace\" TYPE=\"boolean\" VALUE=\"false\" />\r\n    <STATE NAME=\"showNonLocalNamespace\" TYPE=\"boolean\" VALUE=\"true\" />\r\n    <STATE NAME=\"useLocalPrefixOverride\" TYPE=\"boolean\" VALUE=\"false\" />\r\n</option>"
+    },
+    "XREFs Field.Display Reference Type": {
+      "type": "BOOLEAN_TYPE",
+      "value": "true"
+    },
+    "XREFs Field.Group by Function": {
+      "type": "BOOLEAN_TYPE",
+      "value": "false"
+    },
+    "XREFs Field.Maximum Number of XREFs to Display": {
+      "type": "INT_TYPE",
+      "value": "20"
+    },
+    "XREFs Field.Sort References by": {
+      "type": "ENUM_TYPE",
+      "value": "Address"
+    }
+  },
+  "models": [
+    {
+      "name": "Address Break",
+      "rows": [
+        [
+          {
+            "enabled": true,
+            "field": "Separator",
+            "width": 80,
+            "x": 0
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 150,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Collapsed Code",
+            "width": 200,
+            "x": 150
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Plate",
+      "rows": [
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 200,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Memory Block Start",
+            "width": 440,
+            "x": 200
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 200,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Plate Comment",
+            "width": 440,
+            "x": 200
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Function",
+      "rows": [
+        [
+          {
+            "enabled": true,
+            "field": "+",
+            "width": 20,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 200,
+            "x": 20
+          },
+          {
+            "enabled": true,
+            "field": "Function Signature",
+            "width": 410,
+            "x": 220
+          },
+          {
+            "enabled": true,
+            "field": "Function Repeatable Comment",
+            "width": 300,
+            "x": 630
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 220,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Thunked-Function",
+            "width": 300,
+            "x": 220
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 220,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Function Call-Fixup",
+            "width": 300,
+            "x": 220
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 220,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Function Tags",
+            "width": 300,
+            "x": 220
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 220,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Register",
+            "width": 300,
+            "x": 220
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Variable",
+      "rows": [
+        [
+          {
+            "enabled": true,
+            "field": "+",
+            "width": 20,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 70,
+            "x": 20
+          },
+          {
+            "enabled": true,
+            "field": "Variable Type",
+            "width": 110,
+            "x": 90
+          },
+          {
+            "enabled": true,
+            "field": "Variable Location",
+            "width": 120,
+            "x": 200
+          },
+          {
+            "enabled": true,
+            "field": "Variable Name",
+            "width": 280,
+            "x": 320
+          },
+          {
+            "enabled": true,
+            "field": "Variable XRef Header",
+            "width": 90,
+            "x": 600
+          },
+          {
+            "enabled": true,
+            "field": "Variable XRef",
+            "width": 130,
+            "x": 690
+          },
+          {
+            "enabled": true,
+            "field": "Variable Comment",
+            "width": 110,
+            "x": 820
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Instruction/Data",
+      "rows": [
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 90,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Register Transition",
+            "width": 300,
+            "x": 90
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 200,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Pre-Comment",
+            "width": 440,
+            "x": 200
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 188,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Label",
+            "width": 350,
+            "x": 188
+          },
+          {
+            "enabled": true,
+            "field": "XRef Header",
+            "width": 90,
+            "x": 538
+          },
+          {
+            "enabled": true,
+            "field": "XRef",
+            "width": 240,
+            "x": 628
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 200,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Source Map",
+            "width": 440,
+            "x": 200
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "+",
+            "width": 20,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Address",
+            "width": 100,
+            "x": 20
+          },
+          {
+            "enabled": true,
+            "field": "Bytes",
+            "width": 80,
+            "x": 120
+          },
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 10,
+            "x": 200
+          },
+          {
+            "enabled": true,
+            "field": "Parallel ||",
+            "width": 20,
+            "x": 210
+          },
+          {
+            "enabled": true,
+            "field": "Mnemonic",
+            "width": 70,
+            "x": 230
+          },
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 10,
+            "x": 300
+          },
+          {
+            "enabled": true,
+            "field": "Operands",
+            "width": 340,
+            "x": 310
+          },
+          {
+            "enabled": true,
+            "field": "EOL Comment",
+            "width": 240,
+            "x": 650
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 380,
+            "x": 0
+          },
+          {
+            "enabled": false,
+            "field": "PCode",
+            "width": 400,
+            "x": 380
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Spacer",
+            "width": 200,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Post-Comment",
+            "width": 440,
+            "x": 200
+          }
+        ],
+        [
+          {
+            "enabled": true,
+            "field": "Space",
+            "width": 640,
+            "x": 0
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Open Data",
+      "rows": [
+        [
+          {
+            "enabled": true,
+            "field": "+",
+            "width": 20,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Address",
+            "width": 100,
+            "x": 20
+          },
+          {
+            "enabled": true,
+            "field": "Bytes",
+            "width": 110,
+            "x": 120
+          },
+          {
+            "enabled": true,
+            "field": "Mnemonic",
+            "width": 70,
+            "x": 230
+          },
+          {
+            "enabled": true,
+            "field": "Operands",
+            "width": 170,
+            "x": 300
+          },
+          {
+            "enabled": true,
+            "field": "Field Name",
+            "width": 100,
+            "x": 470
+          },
+          {
+            "enabled": true,
+            "field": "EOL Comment",
+            "width": 140,
+            "x": 570
+          },
+          {
+            "enabled": true,
+            "field": "XRef Header",
+            "width": 90,
+            "x": 710
+          },
+          {
+            "enabled": true,
+            "field": "XRef",
+            "width": 240,
+            "x": 800
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Array",
+      "rows": [
+        [
+          {
+            "enabled": true,
+            "field": "+",
+            "width": 20,
+            "x": 0
+          },
+          {
+            "enabled": true,
+            "field": "Address",
+            "width": 100,
+            "x": 20
+          },
+          {
+            "enabled": true,
+            "field": "Field Name",
+            "width": 100,
+            "x": 120
+          },
+          {
+            "enabled": true,
+            "field": "Array Values",
+            "width": 600,
+            "x": 220
+          }
+        ]
+      ]
+    }
+  ]
+}

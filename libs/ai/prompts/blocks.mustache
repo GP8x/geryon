@@ -1,0 +1,31 @@
+{{! Some blocks of a function graph: each block's instructions and where it goes, then their C. A partial of graph_blocks, graph_block_path and chat_blocks. }}
+Function {{function.name}} at {{function.entry}}
+Signature: {{function.signature}}
+
+{{#blocks.list}}
+Block {{start}}-{{end}}{{#next.0}}, which goes to {{#next}}{{to}} ({{how}}){{^@last}}, {{/@last}}{{/next}}{{/next.0}}{{^next.0}}, which leaves the function{{/next.0}}:
+{{#disassembly}}
+```
+{{disassembly}}
+```
+{{/disassembly}}
+{{/blocks.list}}
+
+{{#blocks.c}}
+Their decompiled C, the lines the graph places in these blocks{{#with_addresses}}, each after the address of the first instruction it comes from{{/with_addresses}} (… marks lines of the function between them left out):
+```c
+{{#with_addresses}}
+{{blocks.c_with_addresses}}
+{{/with_addresses}}
+{{^with_addresses}}
+{{blocks.c}}
+{{/with_addresses}}
+```
+{{/blocks.c}}
+{{^blocks.c}}
+(The decompiler gave no C for these blocks.)
+{{/blocks.c}}
+{{#truncated.0}}
+
+(Left out to fit: {{#truncated}}{{.}}{{^@last}}, {{/@last}}{{/truncated}}.)
+{{/truncated.0}}

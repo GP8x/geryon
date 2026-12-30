@@ -1,0 +1,1003 @@
+# Parity-test corpus. Built by tools/corpus/build.py into the corpus
+# directory (~/geryon-corpus, or $GERYON_CORPUS_DIR). Edit this file to change what gets
+# built; the build tool has no corpus knowledge of its own.
+format = 1
+
+# --- Build variants ---------------------------------------------------------------------
+# Core variants run on every target. The full matrix (opt x debug x link) runs on targets
+# with matrix = "full".
+[variants]
+core = ["O0g", "O2g", "O2s"]
+full_opt = ["O0", "O2", "Os"]
+full_debug = ["g", "s"]          # g: -g; s: stripped
+full_link = ["dyn", "static"]
+# Static variants are limited to programs where static linking changes something worth
+# testing (TLS, exception tables, libc without dynamic symbols): a static glibc binary is
+# ~1 MB and its Ghidra project ~20x that, so static builds of everything would cost ~6 GB.
+static_programs = ["hello", "tls", "cpp_exceptions", "cpp_itanium"]
+
+# --- Targets ----------------------------------------------------------------------------
+# kind: gcc (hosted cross or native GCC), mingw, clang-freestanding
+# caps: what programs may rely on (see [[program]].needs)
+
+[[target]]
+name = "x86_64-linux-gnu"
+kind = "gcc"
+cc = "x86_64-linux-gnu-gcc"
+cxx = "x86_64-linux-gnu-g++"
+caps = ["libc", "cxx", "linux", "tls", "x86_64-asm"]
+matrix = "full"
+
+[[target]]
+name = "aarch64-linux-gnu"
+kind = "gcc"
+cc = "gcc"                  # native on the arm64 dev machine
+cxx = "g++"
+caps = ["libc", "cxx", "linux", "tls"]
+matrix = "full"
+
+[[target]]
+name = "i686-linux-gnu"
+kind = "gcc"
+cc = "i686-linux-gnu-gcc"
+cxx = "i686-linux-gnu-g++"
+caps = ["libc", "cxx", "linux", "tls"]
+
+[[target]]
+name = "arm-linux-gnueabihf"
+kind = "gcc"
+cc = "arm-linux-gnueabihf-gcc"
+cxx = "arm-linux-gnueabihf-g++"
+caps = ["libc", "cxx", "linux", "tls"]
+
+[[target]]
+name = "riscv64-linux-gnu"
+kind = "gcc"
+cc = "riscv64-linux-gnu-gcc"
+cxx = "riscv64-linux-gnu-g++"
+caps = ["libc", "cxx", "linux", "tls"]
+
+[[target]]
+name = "powerpc64le-linux-gnu"
+kind = "gcc"
+cc = "powerpc64le-linux-gnu-gcc"
+cxx = "powerpc64le-linux-gnu-g++"
+caps = ["libc", "cxx", "linux", "tls"]
+
+[[target]]
+name = "sh4-linux-gnu"
+kind = "gcc"
+cc = "sh4-linux-gnu-gcc"
+caps = ["libc", "linux", "tls"]
+
+[[target]]
+name = "hppa-linux-gnu"
+kind = "gcc"
+cc = "hppa-linux-gnu-gcc"
+caps = ["libc", "linux", "tls"]
+
+[[target]]
+name = "x86_64-w64-mingw32"
+kind = "mingw"
+cc = "x86_64-w64-mingw32-gcc"
+cxx = "x86_64-w64-mingw32-g++"
+caps = ["libc", "cxx", "tls", "windows"]
+
+[[target]]
+name = "i686-w64-mingw32"
+kind = "mingw"
+cc = "i686-w64-mingw32-gcc"
+cxx = "i686-w64-mingw32-g++"
+caps = ["libc", "cxx", "tls", "windows"]
+
+# Freestanding clang: relocatable objects always; an ld.lld-linked executable where lld
+# supports the target. `cflags` adds target-specific options.
+[[target]]
+name = "mips-elf"
+kind = "clang-freestanding"
+triple = "mips-linux-gnu"
+
+[[target]]
+name = "mipsel-elf"
+kind = "clang-freestanding"
+triple = "mipsel-linux-gnu"
+
+[[target]]
+name = "mips64el-elf"
+kind = "clang-freestanding"
+triple = "mips64el-linux-gnuabi64"
+
+[[target]]
+name = "powerpc-elf"
+kind = "clang-freestanding"
+triple = "powerpc-linux-gnu"
+
+[[target]]
+name = "sparcv9-elf"
+kind = "clang-freestanding"
+triple = "sparcv9-linux-gnu"
+
+[[target]]
+name = "m68k-elf"
+kind = "clang-freestanding"
+triple = "m68k-linux-gnu"
+
+[[target]]
+name = "hexagon-elf"
+kind = "clang-freestanding"
+triple = "hexagon-unknown-elf"
+
+[[target]]
+name = "msp430-elf"
+kind = "clang-freestanding"
+triple = "msp430-unknown-elf"
+
+[[target]]
+name = "avr-elf"
+kind = "clang-freestanding"
+triple = "avr-unknown-unknown"
+cflags = ["-mmcu=atmega328p"]
+experimental = true          # LLVM's AVR backend runs out of registers on some -O0 functions
+
+[[target]]
+name = "loongarch64-elf"
+kind = "clang-freestanding"
+triple = "loongarch64-linux-gnu"
+
+[[target]]
+name = "riscv32-elf"
+kind = "clang-freestanding"
+triple = "riscv32-unknown-elf"
+
+[[target]]
+name = "xtensa-elf"
+kind = "clang-freestanding"
+triple = "xtensa"
+experimental = true          # LLVM 21's backend can't assemble code with globals or calls
+
+[[target]]
+name = "sparc-elf"            # 32-bit SPARC
+kind = "clang-freestanding"
+triple = "sparc-unknown-elf"
+link = false                 # lld links only 64-bit SPARC
+
+[[target]]
+name = "bpf-elf"              # eBPF
+kind = "clang-freestanding"
+triple = "bpfel"
+link = false                 # lld has no BPF
+experimental = true          # the BPF backend refuses soft-float calls, more than 5 arguments and alloca
+
+[[target]]
+name = "bpfeb-v4-elf"         # big-endian eBPF, with v4's signed division and sign-extending moves
+kind = "clang-freestanding"
+triple = "bpfeb"
+cflags = ["-mcpu=v4"]
+link = false
+experimental = true
+
+# --- Programs ---------------------------------------------------------------------------
+# needs: capabilities a target must offer. Programs that need none also build freestanding.
+# targets: only for these targets.
+
+[[program]]
+name = "hello"
+sources = ["c/hello.c"]
+needs = ["libc"]
+
+[[program]]
+name = "control_flow"
+sources = ["c/control_flow.c"]
+
+[[program]]
+name = "switch_table"
+sources = ["c/switch_table.c"]
+
+[[program]]
+name = "structs"
+sources = ["c/structs.c"]
+
+[[program]]
+name = "unions_bitfields"
+sources = ["c/unions_bitfields.c"]
+
+[[program]]
+name = "strings"
+sources = ["c/strings.c"]
+
+[[program]]
+name = "varargs"
+sources = ["c/varargs.c"]
+
+[[program]]
+name = "recursion"
+sources = ["c/recursion.c"]
+
+[[program]]
+name = "function_pointers"
+sources = ["c/function_pointers.c"]
+
+[[program]]
+name = "floats"
+sources = ["c/floats.c"]
+libs = ["m"]
+
+[[program]]
+name = "vectors"
+sources = ["c/vectors.c"]
+
+[[program]]
+name = "tls"
+sources = ["c/tls.c"]
+needs = ["libc", "tls"]
+
+[[program]]
+name = "globals_data"
+sources = ["c/globals_data.c"]
+
+[[program]]
+name = "noreturn"
+sources = ["c/noreturn.c"]
+
+[[program]]
+name = "bitops"
+sources = ["c/bitops.c"]
+
+[[program]]
+name = "heap_lists"
+sources = ["c/heap_lists.c"]
+needs = ["libc"]
+
+[[program]]
+name = "stack_frames"
+sources = ["c/stack_frames.c"]
+
+[[program]]
+name = "tail_calls"
+sources = ["c/tail_calls.c"]
+
+[[program]]
+name = "linkage"
+sources = ["c/linkage.c"]
+needs = ["libc"]
+
+[[program]]
+name = "bpf_helpers"            # eBPF helper calls by id (the eBPF Syscall Functions analyzer)
+sources = ["c/bpf_helpers.c"]
+targets = ["bpf-elf", "bpfeb-v4-elf"]
+
+[[program]]
+name = "macho_sections"         # __cfstring, __constructor and __destructor (the Mach-O analyzers)
+sources = ["c/macho_sections.c"]
+targets = ["arm64-apple-macos13", "x86_64-apple-macos13"]
+
+[[program]]
+name = "encoded_strings"
+sources = ["c/encoded_strings.c"]
+
+[[program]]
+name = "syscalls"
+sources = ["c/syscalls.c"]
+needs = ["libc", "linux"]
+
+[[program]]
+name = "cpp_classes"
+sources = ["cpp/classes.cpp"]
+needs = ["cxx"]
+
+[[program]]
+name = "cpp_exceptions"
+sources = ["cpp/exceptions.cpp"]
+needs = ["cxx"]
+
+[[program]]
+name = "cpp_templates_stl"
+sources = ["cpp/templates_stl.cpp"]
+needs = ["cxx"]
+
+[[program]]
+name = "cpp_namespaces_ops"
+sources = ["cpp/namespaces_ops.cpp"]
+needs = ["cxx"]
+
+[[program]]                  # the Itanium ABI's harder shapes for class recovery: virtual and diamond
+name = "cpp_itanium"         # inheritance, a library base, templates, an anonymous namespace, a deleted virtual
+sources = ["cpp/itanium.cpp"]
+needs = ["cxx"]
+
+[[program]]
+name = "antidisasm"
+sources = ["asm/antidisasm_x86_64.S"]
+needs = ["x86_64-asm"]
+no_runtime = true            # supplies its own corpus_main; still links corpus_rt.c
+
+# --- Other formats ----------------------------------------------------------------------
+
+[pe_pdb]                     # freestanding PE + PDB via clang-cl codegen and lld-link
+source = "c/pe_pdb.c"
+entry = "entry"
+targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc"]
+variants = ["O0g", "O2g"]
+# C++ with RTTI and exceptions, the CRT's pieces stubbed.
+cpp_source = "cpp/pe_pdb_cpp.cpp"
+cpp_targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc", "aarch64-pc-windows-msvc"]
+# make-pdbvariant.py's cases: a DLL, the age or GUID mismatched, yaml2pdb, MinGW's --pdb; regrel.
+dll_source = "c/pe_pdb_dll.c"
+dll_entry = "dll_entry"
+pdb_variants = ["dll", "mismatch-age", "mismatch-guid", "yaml", "regrel"]
+variant_targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc"]
+mingw_targets = ["x86_64-w64-mingw32", "i686-w64-mingw32"]
+
+[macho]                      # freestanding Mach-O objects and a dylib per arch, plus a fat dylib
+programs = ["control_flow", "structs", "switch_table", "recursion", "macho_sections"]
+targets = ["arm64-apple-macos13", "x86_64-apple-macos13"]
+# Freestanding executables, with dyld info and with chained fixups.
+executables = ["control_flow", "switch_table", "globals_data", "function_pointers", "strings", "macho_sections"]
+
+[macho_dyld]                 # an app and its dylib against a stub libSystem (src/macho)
+builds = [{ arch = "x86_64", fixups = "info", min = "10.15" }, { arch = "arm64", fixups = "info", min = "11.0" },
+          { arch = "x86_64", fixups = "chained", min = "13.0" }, { arch = "arm64", fixups = "chained", min = "13.0" }]
+
+[dyld]                       # synthetic dyld shared caches as library search paths, from
+                             # tools/corpus/make-dyld.py: each with plib's dylib and qlib's framework
+                             # (its image under Versions/A), and an app that links to both imported
+                             # with the cache as its search path
+caches = [{ arch = "x86_64", shape = "v1", min = "10.15" }, { arch = "x86_64", shape = "v2", min = "10.15" },
+          { arch = "arm64", shape = "split", min = "11.0", siblings = ["1", "2", "symbols"] },
+          { arch = "arm64", shape = "refused", min = "11.0" }]
+
+[xml]                        # Ghidra's XML exports of corpus programs, from tools/corpus/make-xml.py:
+                             # each imported only and analysed, then exported with the exporter's defaults
+samples = ["programs/x86_64-linux-gnu/O2g/hello", "programs/x86_64-linux-gnu/O0g/globals_data",
+           "programs/i686-linux-gnu/O2g/control_flow", "programs/aarch64-linux-gnu/O2g/cpp_classes",
+           "programs/riscv64-linux-gnu/O2g/switch_table", "programs/arm-linux-gnueabihf/O2g/strings",
+           "programs/sparc-elf/O0g/noreturn.o", "relocs/msp430/plain/msp430.o", "programs/avr-elf/O2g-exe/noreturn",
+           "programs/x86_64-w64-mingw32/O2s/control_flow", "programs/i686-w64-mingw32/O2s/linkage",
+           "addto/x86_64-pc-windows-msvc/O0g/app.exe", "dotnet/synthetic/base/demo.exe",
+           "macho/x86_64-apple-macos13/O2-info/control_flow", "macho/arm64-apple-macos13/O2g/switch_table.o",
+           "macho/x86_64-apple-macos10.15/O1-info-lib/libplib.dylib", "coff/x86_64-w64-mingw32/O0g/hello.o",
+           "coff/x86_64-pc-windows-msvc/O2g/noreturn.obj", "ihex/riscv32-elf/O2g-exe/globals_data.hex",
+           "dos/x86-16/flat/hello.exe"]
+generated = true             # and tools/corpus/make-xml-signatures.py's: TYPEINFO_CMT signatures the exporter never writes
+
+[coff]                       # COFF objects: mingw's go to CoffLoader, clang's MSVC ones (.debug$S) to MSCoffLoader
+gnu_targets = ["x86_64-w64-mingw32", "i686-w64-mingw32"]
+msvc_triples = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc", "aarch64-pc-windows-msvc", "thumbv7-pc-windows-msvc"]
+# A zero timestamp, and no command line with paths in .debug$T.
+msvc_cflags = ["-mno-incremental-linker-compatible", "-gno-codeview-command-line", "-ffreestanding", "-fno-builtin",
+               "-DGERYON_FREESTANDING", "-fno-stack-protector", "-mno-stack-arg-probe"]
+variants = ["O0g", "O2g"]
+
+[archives]                   # the COFF objects as archives, imported as their members
+variant = "O2g"
+programs = ["control_flow", "function_pointers", "unions_bitfields", "strings", "recursion"]
+make = [
+  { name = "corpus.lib", objects = "x86_64-pc-windows-msvc", ext = ".obj", format = "lib-archive", tool = ["llvm-lib", "/out:{name}"] },
+  { name = "libcorpus.a", objects = "x86_64-w64-mingw32", ext = ".o", format = "ar-archive", tool = ["x86_64-w64-mingw32-ar", "rcsD", "{name}"] },
+  { name = "libcorpus-gnu.a", objects = "i686-pc-windows-msvc", ext = ".obj", format = "ar-archive", tool = ["llvm-ar", "--format=gnu", "rcs", "{name}"] },
+  { name = "libcorpus-bsd.a", objects = "i686-w64-mingw32", ext = ".o", format = "ar-archive", tool = ["llvm-ar", "--format=bsd", "rcs", "{name}"] },
+  { name = "libcorpus-darwin.a", objects = "aarch64-pc-windows-msvc", ext = ".obj", format = "ar-archive", tool = ["llvm-ar", "--format=darwin", "rcs", "{name}"] }]
+
+[images]                     # raw, Intel HEX and S-record images of freestanding executables
+variant = "O2g-exe"
+programs = ["globals_data", "switch_table", "strings"]
+kinds = [{ kind = "binary", ext = ".bin", loader = "BinaryLoader", format = "raw" },
+         { kind = "ihex", ext = ".hex", loader = "IntelHexLoader", format = "intel-hex" },
+         { kind = "srec", ext = ".srec", loader = "MotorolaHexLoader", format = "s-record" }]
+# Shifted load addresses give the other record kinds: S1 and no extended segments, S3 and S7
+# (where the space is wide enough: Ghidra refuses AVR's past 16 bits).
+targets = [{ target = "avr-elf", language = "avr8:LE:16:default", shifts = { lo = "*-0x10000" } },
+           { target = "riscv32-elf", language = "RISCV:LE:32:default", shifts = { hi = "*+0x80000000" } },
+           { target = "powerpc-elf", language = "PowerPC:BE:32:default", shifts = { hi = "*+0x80000000" } }]
+
+[addto]                      # files Add To Program loads into a corpus program: DEF and MAP
+elsewhere = [{ name = "elsewhere/def/full.def", kind = "def", case = "full", add_to = "programs/x86_64-linux-gnu/O0g/hello" }]
+
+[[addto.dlls]]               # a DLL, the DEF ld writes of it, and make-addto.py's cases
+target = "x86_64-w64-mingw32"
+defs = ["full", "crlf", "cr", "digits", "twice", "badname", "type", "number", "overflow", "blank", "noexports", "twoat", "trailing"]
+
+[[addto.dlls]]
+target = "i686-w64-mingw32"
+defs = ["full"]
+
+[[addto.programs]]           # a program, the MAP lld-link writes of it, and make-addto.py's cases at its image base
+triple = "x86_64-pc-windows-msvc"
+machine = "x64"
+base = "140000000"
+bits = 64
+maps = ["edge", "crlf", "swallow", "long", "empty", "nosection"]
+
+[[addto.programs]]
+triple = "i686-pc-windows-msvc"
+machine = "x86"
+base = "400000"
+bits = 32
+maps = ["edge", "neg", "over"]
+
+[dwarf_variants]             # DWARF as other options and compilers write it: make-dwarfvariant.py's
+programs = ["structs", "cpp_classes"]
+variants = ["dwarf2", "dwarf3", "dwarf4", "dwarf64", "macros5", "macros4", "types4", "types5", "split", "zlib", "zstd", "zdebug", "names"]
+[[dwarf_variants.targets]]
+name = "x86_64-linux-gnu"
+cc = "x86_64-linux-gnu-gcc"
+cxx = "x86_64-linux-gnu-g++"
+tools = "x86_64-linux-gnu-"
+[[dwarf_variants.targets]]
+name = "aarch64-linux-gnu"
+cc = "gcc"
+cxx = "g++"
+tools = ""
+[[dwarf_variants.targets]]
+name = "i686-linux-gnu"
+cc = "i686-linux-gnu-gcc"
+cxx = "i686-linux-gnu-g++"
+tools = "i686-linux-gnu-"
+skip_variants = ["split"]    # llvm-dwp 21 never finishes on GCC's i686 .dwo files
+
+[itanium]                    # Itanium C++ ABI builds the hosted matrix doesn't make: non-PIE, whose
+                             # special vtables and library typeinfos are COPY-relocated into .bss; clang; MinGW
+                             # against libstdc++'s DLL rather than its static library; no RTTI
+programs = [{ name = "cpp_itanium", sources = ["cpp/itanium.cpp"] }, { name = "cpp_classes", sources = ["cpp/classes.cpp"], rtti_only = true }]
+[[itanium.builds]]
+target = "x86_64-linux-gnu"
+variant = "O2g-nopie"
+cxx = "x86_64-linux-gnu-g++"
+flags = ["-O2", "-g", "-no-pie", "-fno-pie"]
+[[itanium.builds]]
+target = "i686-linux-gnu"
+variant = "O2g-nopie"
+cxx = "i686-linux-gnu-g++"
+flags = ["-O2", "-g", "-no-pie", "-fno-pie"]
+[[itanium.builds]]
+target = "x86_64-linux-gnu"
+variant = "O2g-clang"
+cxx = "clang++"
+flags = ["--target=x86_64-linux-gnu", "-O2", "-g", "-Wno-deprecated"]
+[[itanium.builds]]
+target = "aarch64-linux-gnu"
+variant = "O2g-clang"
+cxx = "clang++"
+flags = ["--target=aarch64-linux-gnu", "-O2", "-g", "-Wno-deprecated"]
+[[itanium.builds]]
+target = "x86_64-w64-mingw32"
+variant = "O2g-dll"
+cxx = "x86_64-w64-mingw32-g++"
+flags = ["-O2", "-g"]
+windows = true
+[[itanium.builds]]
+target = "x86_64-linux-gnu"
+variant = "O2g-nortti"
+cxx = "x86_64-linux-gnu-g++"
+flags = ["-O2", "-g", "-fno-rtti"]
+rtti = false
+
+[variadic]                   # printf and scanf calls with every kind of format string, for the Variadic Function
+                             # Signature Override analyzer; gnu89 keeps glibc's scanf names, the source drops fortify
+programs = [{ name = "formats", sources = ["variadic/formats.c"] }]
+cflags = ["-std=gnu89", "-fno-builtin", "-Wno-format"]
+variants = { O0 = ["-O0"], O2 = ["-O2"], O2-static = ["-O2", "-static"] }
+[[variadic.targets]]
+name = "x86_64-linux-gnu"
+cc = "x86_64-linux-gnu-gcc"
+variants = ["O0", "O2", "O2-static"]
+[[variadic.targets]]
+name = "aarch64-linux-gnu"
+cc = "gcc"
+variants = ["O2"]
+[[variadic.targets]]
+name = "x86_64-w64-mingw32"
+cc = "x86_64-w64-mingw32-gcc"
+variants = ["O0", "O2"]
+windows = true
+
+[extdebug]                   # DWARF in external debug files: make-extdebug.py's cases
+programs = ["structs", "cpp_classes"]
+cases = ["debuglink", "badcrc", "buildid", "shortid", "both", "kept", "debugdata"]
+[[extdebug.targets]]
+name = "x86_64-linux-gnu"
+cc = "x86_64-linux-gnu-gcc"
+cxx = "x86_64-linux-gnu-g++"
+tools = "x86_64-linux-gnu-"
+[[extdebug.targets]]
+name = "aarch64-linux-gnu"
+cc = "gcc"
+cxx = "g++"
+tools = ""
+[[extdebug.targets]]
+name = "i686-linux-gnu"
+cc = "i686-linux-gnu-gcc"
+cxx = "i686-linux-gnu-g++"
+tools = "i686-linux-gnu-"
+
+[winres]                     # Windows resources and the calls that load them, for WindowsResourceReference:
+                             # MinGW programs whose .rc windres compiles, with media.py's icon, cursor, bitmap and sound
+programs = [{ name = "winres", sources = ["winres/winres.c", "winres/winres_thunk.c"], rc = "winres/winres.rc" },
+            { name = "winres_lang", sources = ["winres/winres_lang.c"], rc = "winres/winres_lang.rc" }]
+headers = ["winres/winres_ids.h"]
+media = "winres/media.py"
+targets = ["x86_64-w64-mingw32", "i686-w64-mingw32"]
+variants = { O0 = ["-O0"], O2 = ["-O2"] }
+libs = ["user32", "winmm"]
+
+[pseudoreloc]                # MinGW runtime pseudo-relocations, for MinGW Relocations: programs using psr_lib.c's
+                             # DLL's data through auto-import, ld's v2 list labelled and stripped (O2s), and its v1 list
+                             # as ld lays it out (starting .rdata, so unlabelled in Ghidra) and a dword on (v1pad)
+library = "pseudoreloc/psr_lib.c"
+v1_script = "pseudoreloc/v1_script.py"
+programs = [{ name = "psr_data", sources = ["pseudoreloc/psr_data.c"], v1 = true },
+            { name = "psr_sizes", sources = ["pseudoreloc/psr_sizes.c", "pseudoreloc/psr_sizes.S"], ldflags = ["-Wl,--disable-reloc-section", "-Wl,--noinhibit-exec"] },
+            # C++ data with mangled names, for MinGW Relocations' DemanglerCmd on a rerun
+            { name = "psr_cpp", sources = ["pseudoreloc/psr_cpp.cpp"], library = "pseudoreloc/psr_cpplib.cpp" }]
+targets = ["x86_64-w64-mingw32", "i686-w64-mingw32"]
+variants = { O0 = ["-O0"], O2 = ["-O2"], O2s = ["-O2", "-s"] }
+v1_targets = ["i686-w64-mingw32"]   # x86-64's ld (pep) no longer writes v1
+[pseudoreloc.v1_variants]    # psr_data's, on the v1 targets
+O0v1 = ["-O0", "-Wl,--enable-runtime-pseudo-reloc-v1"]
+O2v1 = ["-O2", "-Wl,--enable-runtime-pseudo-reloc-v1"]
+O0v1pad = ["-O0", "-Wl,--enable-runtime-pseudo-reloc-v1", "-Wl,-T,v1.ld"]
+O2v1pad = ["-O2", "-Wl,--enable-runtime-pseudo-reloc-v1", "-Wl,-T,v1.ld"]
+
+[objc]                       # Objective-C, for the Objective-C analyzers: root classes (no Apple SDK) with ivars,
+                             # properties, categories, protocols and every kind of send, bound to a stub libobjc; objects,
+                             # and ld64.lld executables with dyld info, chained fixups, fixup sends through message refs
+                             # (mixed dispatch) and method lists left absolute (ld64.lld makes them relative)
+sources = ["objc/classes.m", "objc/app.m", "objc/stubs.m"]   # each an object
+exe_sources = ["objc/app.m", "objc/stubs.m"]                  # app.m includes classes.m and messages.m
+headers = ["objc/objc_rt.h", "objc/classes.m", "objc/messages.m"]
+stub = "objc/libobjc.tbd"
+program = "objc_app"
+targets = ["arm64-apple-macos13", "x86_64-apple-macos13"]
+# Objects only (ld64.lld links neither): 32-bit pointers, ARM's Thumb methods, ILP32 AArch64.
+object_targets = ["armv7-apple-ios9", "i386-apple-ios9-simulator", "arm64_32-apple-watchos5"]
+object_target_variants = ["O2g"]
+objects = { O0g = ["-O0", "-g"], O2g = ["-O2", "-g"], O2g-mixed = { flags = ["-O2", "-g", "-Xclang", "-fobjc-dispatch-method=mixed"], sources = ["objc/classes.m", "objc/app.m"] } }
+[objc.executables]
+O2-info = { cflags = ["-O2"], ldflags = ["-no_fixup_chains"] }
+O2-chained = { cflags = ["-O2"], ldflags = ["-fixup_chains"] }
+O2-mixed = { cflags = ["-O2", "-Xclang", "-fobjc-dispatch-method=mixed"], ldflags = ["-fixup_chains"] }
+O2-lists = { cflags = ["-O2"], ldflags = ["-no_fixup_chains", "-no_objc_relative_method_lists"] }
+O0-info = { cflags = ["-O0"], ldflags = ["-no_fixup_chains"] }
+[objc.fragile]               # the fragile runtime's Objective-C 1, which 12.2 analyses only beside a block named
+                             # OBJC_SECTION_ (the "-marker" variants)
+source = "objc/fragile.m"
+runtime = "macosx-fragile-10.6"
+targets = ["i386-apple-macos10.6", "x86_64-apple-macos10.6"]
+executable_targets = ["x86_64-apple-macos10.6"]
+objects = { O2g = ["-O2", "-g"], O2g-marker = ["-O2", "-g"] }
+executables = { O2 = { cflags = ["-O2"], ldflags = ["-no_fixup_chains"] }, O2-marker = { cflags = ["-O2"], ldflags = ["-no_fixup_chains"] } }
+
+[dbg]                        # separate debug files added to the Add To Program family's programs
+[[dbg.parents]]
+name = "x86_64-pc-windows-msvc"
+parent = "addto/x86_64-pc-windows-msvc/O0g/app.exe"
+cases = ["full", "coff", "codeview", "manysect", "negsect", "names", "badsig", "header"]
+# The machines the processors' opinions name for DBG, and ARM64's, which they don't.
+machines = [332, 333, 334, 34404, 448, 450, 452, 352, 354, 358, 360, 361, 1126, 496, 497, 43620]
+
+[[dbg.parents]]
+name = "i686-pc-windows-msvc"
+parent = "addto/i686-pc-windows-msvc/O0g/app.exe"
+cases = ["full", "coff", "codeview"]
+
+[relocs]                     # every type of each ELF relocation handler, from tools/corpus/make-relocs.py
+flavors = ["plain", "got"]   # without and with _GLOBAL_OFFSET_TABLE_, _SDA_BASE_, .TOC. and the like
+# Where Ghidra's opinions leave more than one language preferred, the language is named.
+variants = [
+  { name = "x86-32" }, { name = "x86-64" }, { name = "aarch64" }, { name = "aarch64-be" }, { name = "aarch64-ilp32" },
+  { name = "arm" }, { name = "arm-be8" }, { name = "mips" }, { name = "mipsel" }, { name = "mips64" }, { name = "mips64el" },
+  { name = "ppc", processor = "PowerPC:BE:32:default" }, { name = "ppcle", processor = "PowerPC:LE:32:default" },
+  { name = "ppc64", processor = "PowerPC:BE:64:default" }, { name = "ppc64le", processor = "PowerPC:LE:64:default" },
+  { name = "ppc64-elfv1", processor = "PowerPC:BE:64:default" }, { name = "sparc" }, { name = "sparc64" },
+  { name = "sh" }, { name = "sh-be" }, { name = "avr8" }, { name = "avr32" }, { name = "msp430" }, { name = "msp430x" },
+  { name = "pic30-33f", processor = "dsPIC33F:LE:24:default" }, { name = "pic30-33e", processor = "dsPIC33E:LE:24:default" },
+  { name = "hexagon" }, { name = "ebpf" }, { name = "ebpf-be" }, { name = "nds32" }, { name = "nds32-be" },
+  { name = "tricore", processor = "tricore:LE:32:default" }, { name = "xtensa" }, { name = "xtensa-be" },
+  { name = "riscv64" }, { name = "riscv32" }, { name = "loongarch64" }, { name = "loongarch32" }]
+
+[java]
+sources = ["java/Shapes.java"]
+variants = ["g", "nog"]      # javac -g / -g:none
+
+[dos]
+com = ["dos/hello.com.asm"]
+mz = ["dos/hello.mz.asm"]
+
+[embedded]                   # the processor analyzers: PIC (gpasm, Intel HEX), HCS12 (m68hc11-as) and
+                             # make-embedded.py's NDS32 and PIC-24/dsPIC ELF files, each in the language named
+pic = [{ source = "pic16.asm", target = "pic16", language = "PIC-16:LE:16:PIC-16" },
+       { source = "pic16f.asm", target = "pic16f", language = "PIC-16:LE:16:PIC-16F" },
+       { source = "pic18.asm", target = "pic18", language = "PIC-18:LE:24:PIC-18" },
+       { source = "pic12.asm", target = "pic12c5xx", language = "PIC-12:LE:16:PIC-12C5xx" },
+       { source = "pic16c5x.asm", target = "pic16c5x", language = "PIC-16:LE:16:PIC-16C5x" }]
+hcs12 = [{ source = "hcs12.s", target = "hcs12", cpu = "-m68hcs12", text = "0xc000", language = "HCS-12:BE:24:default" }]
+elf = [{ case = "nds32", target = "nds32", language = "NDS32:LE:32:default" },
+       { case = "pic24f", target = "pic24f", language = "PIC-24F:LE:24:default" },
+       { case = "dspic33f", target = "dspic33f", language = "dsPIC33F:LE:24:default" }]
+
+[devicetree]                 # the device-tree analyzers: dtc's at each header version, FDTs back to back
+                             # and a DT table image (make-devicetree.py), and qemu's; Raw Binary in DATA big-endian. Versions 2 and 3
+                             # have no golden: Ghidra's markup never ends on them
+language = "DATA:BE:64:default"
+dtc = [{ source = "board.dts", name = "board.dtb", variant = "v17" },
+       { source = "board.dts", name = "board-v16.dtb", variant = "v16", flags = ["-V", "16"] },
+       { source = "board.dts", name = "board-v3.dtb", variant = "v3", flags = ["-V", "3"], oracle = false },
+       { source = "board.dts", name = "board-v2.dtb", variant = "v2", flags = ["-V", "2"], oracle = false },
+       { source = "overlay.dts", name = "overlay.dtbo", variant = "v17", flags = ["-@"] }]
+made = [{ kind = "concat", name = "board-overlay.dtb", variant = "concat", sources = ["board.dts", "overlay.dts"] },
+        { kind = "table", name = "dtbo.img", variant = "table", sources = ["board.dts", "overlay.dts"] }]
+host = ["/usr/share/qemu/bamboo.dtb", "/usr/share/qemu/canyonlands.dtb", "/usr/share/qemu/petalogix-ml605.dtb",
+        "/usr/share/qemu/petalogix-s3adsp1800.dtb"]
+
+[golang]                     # Go programs with DWARF for GolangDWARFFunctionFixup: the host's Go, static
+sources = ["dwarfdemo.go"]
+arches = ["amd64", "arm64"]
+
+[jni]                        # JNI natives: natives.c's Java_ exports and JNI_OnLoad's RegisterNatives table,
+                             # built against the JDK's jni.h (src/jni/win32's jni_md.h for MinGW, the natives __stdcall on
+                             # i686); with symbols and stripped. The jar holds javac's classes and the x86-64 library at
+                             # JNA's place for it, the APK make-jni.py's DEX of the classes and the Linux libraries
+source = "jni/natives.c"
+java = "jni/Natives.java"
+jdk_include = "/usr/lib/jvm/java-26-openjdk-arm64/include"
+targets = ["x86_64-linux-gnu", "aarch64-linux-gnu", "arm-linux-gnueabihf", "i686-w64-mingw32", "x86_64-w64-mingw32"]
+variants = { O2 = ["-O2", "-g"], O2s = ["-O2", "-s"] }
+
+[upx]                        # packed stand-ins
+programs = ["hello", "control_flow"]
+variant = "O2s"
+targets = ["x86_64-linux-gnu", "i686-linux-gnu", "arm-linux-gnueabihf", "aarch64-linux-gnu",
+           "x86_64-w64-mingw32", "i686-w64-mingw32"]
+
+[bench]                      # the listing's benchmark program, from src/gen/bench.py
+targets = ["x86_64-linux-gnu"]
+variant = "O2"
+opt = "-O2"
+functions = 100000
+files = 100
+seed = 64
+
+[graphs]                     # the graph benchmark, from src/gen/bigcfg.py: the performance target's
+                             # 2,000-block function, a 400-case switch and branches nested 100 deep
+targets = ["x86_64-linux-gnu"]
+variant = "O1"
+opt = "-O1"
+seed = 18
+functions = ["big2000:3400:mixed", "wide400:400:wide", "deep300:300:deep"]
+
+[gope]                       # Go PE samples, from tools/corpus/make-gope.py: MinGW programs
+                             # given Go's build id and build info, as Go's linker places them; imported
+                             # only, as Ghidra's Go analyzers overflow the stack on them
+cases = ["buildid", "inline", "both", "pointers", "replace", "badsentinel", "bigflag", "edge"]
+parents = [{ name = "x86_64-w64-mingw32", parent = "programs/x86_64-w64-mingw32/O2g/control_flow.exe" },
+           { name = "i686-w64-mingw32", parent = "programs/i686-w64-mingw32/O2g/control_flow.exe" }]
+
+[arm64x]                     # ARM64X and ARM64EC DLLs as lld-link makes them, from tools/corpus/make-arm64x.py:
+                             # CHPE metadata, and ARM64X's dynamic value relocation table
+source_dir = "arm64x"
+kinds = ["arm64x", "arm64ec"]
+variants = { O1 = ["-O1"] }
+
+[dotnet]                     # .NET assemblies, from tools/corpus/make-dotnet.py: one per CLI path
+cases = ["base", "pe32plus", "alltables", "wide", "bigcoded", "unknown", "uncompressed", "mixed", "r2r", "strongname"]
+
+[raw_headers]                # Raw Binary imports of files with headers, for the header annotation analyzers:
+                             # corpus files of each format (16 zero bytes added, so each has its own golden) imported
+                             # with BinaryLoader in a language of their target, and make-applesingle.py's files
+inputs = [
+  # ELF: an x86-64 PIE, an i386 executable, MIPS big-endian, MIPS64 relocations, PowerPC, an AArch64 library
+  { path = "programs/x86_64-linux-gnu/O2g/hello", language = "x86:LE:64:default" },
+  { path = "programs/i686-linux-gnu/O0g/control_flow", language = "x86:LE:32:default" },
+  { path = "programs/mips-elf/O2g-exe/switch_table", language = "MIPS:BE:32:default" },
+  { path = "programs/mips64el-elf/O2g/structs.o", language = "MIPS:LE:64:default" },
+  { path = "programs/powerpc-elf/O2g/recursion.o", language = "PowerPC:BE:32:default" },
+  { path = "system/aarch64-linux-gnu/native/libz.so.1", language = "AARCH64:LE:64:v8A" },
+  # PE: MinGW x64 and x86 with COFF symbols, a stripped one, lld-link's DLL and MinGW's
+  { path = "programs/x86_64-w64-mingw32/O2g/hello.exe", language = "x86:LE:64:default" },
+  { path = "programs/i686-w64-mingw32/O2g/hello.exe", language = "x86:LE:32:default" },
+  { path = "programs/i686-w64-mingw32/O2s/switch_table.exe", language = "x86:LE:32:default" },
+  { path = "pe-pdb/x86_64-pc-windows-msvc/dll/pe_pdb_dll.dll", language = "x86:LE:64:default" },
+  { path = "addto/i686-w64-mingw32/O1g/addto.dll", language = "x86:LE:32:default" },
+  # Mach-O: objects, executables with dyld info and chained fixups, and a universal dylib (no Mach-O magic)
+  { path = "macho/x86_64-apple-macos13/O2g/control_flow.o", language = "x86:LE:64:default" },
+  { path = "macho/arm64-apple-macos13/O2g/macho_sections.o", language = "AARCH64:LE:64:v8A" },
+  { path = "macho/x86_64-apple-macos13/O2-info/control_flow", language = "x86:LE:64:default" },
+  { path = "macho/arm64-apple-macos13/O2-chained/control_flow", language = "AARCH64:LE:64:v8A" },
+  { path = "macho/universal/O2g/libcorpus.dylib", language = "x86:LE:64:default" },
+  # COFF: MinGW's objects, MSVC's (.debug$S, ARM64)
+  { path = "coff/x86_64-w64-mingw32/O0g/hello.o", language = "x86:LE:64:default" },
+  { path = "coff/i686-w64-mingw32/O2g/function_pointers.o", language = "x86:LE:32:default" },
+  { path = "coff/i686-pc-windows-msvc/O2g/control_flow.obj", language = "x86:LE:32:default" },
+  { path = "coff/aarch64-pc-windows-msvc/O2g/globals_data.obj", language = "AARCH64:LE:64:v8A" },
+  # COFF archives: llvm-lib's (both linker members, long names), GNU ar's, BSD's and Darwin's
+  { path = "archive/x86_64-pc-windows-msvc/O2g/corpus.lib", language = "x86:LE:64:default" },
+  { path = "archive/x86_64-w64-mingw32/O2g/libcorpus.a", language = "x86:LE:64:default" },
+  { path = "archive/i686-pc-windows-msvc/O2g/libcorpus-gnu.a", language = "x86:LE:32:default" },
+  { path = "archive/i686-w64-mingw32/O2g/libcorpus-bsd.a", language = "x86:LE:32:default" },
+  { path = "archive/aarch64-pc-windows-msvc/O2g/libcorpus-darwin.a", language = "AARCH64:LE:64:v8A" }]
+# AppleSingle and AppleDouble (their magic read in the program's byte order: a big-endian language)
+apple = { script = "tools/corpus/make-applesingle.py", variant = "synthetic", language = "PowerPC:BE:32:default", cases = ["single", "double", "noforks", "trailing", "badcfrg"] }
+
+[malformed]                  # malformed-but-loadable headers, from tools/corpus/malform.py
+inputs = ["programs/x86_64-linux-gnu/O2g/control_flow", "programs/x86_64-w64-mingw32/O2g/control_flow.exe"]
+
+[system]                     # this machine's own binaries (tier 3)
+paths = ["/usr/bin/gzip", "/usr/bin/sed", "/usr/bin/grep", "/usr/bin/xz", "/usr/bin/tar",
+         "/usr/bin/bash", "/usr/bin/find", "/usr/bin/make", "/usr/bin/ssh",
+         # Go programs, for the ELF loader's Go build info and build id note
+         "/usr/lib/snapd/snapd-apparmor", "/usr/bin/docker-proxy",
+         # the Ghidra install's own Linux natives, built with annobin's .gnu.build.attributes
+         "/opt/ghidra_12.2_PUBLIC/Ghidra/Features/FileFormats/os/linux_x86_64/lzfse",
+         "/opt/ghidra_12.2_PUBLIC/GPL/DemanglerGnu/os/linux_x86_64/demangler_gnu_v2_24"]
+libraries = ["libc.so.6", "libz.so.1"]
+
+[winpe]                      # Windows files the user copies from their own installs, laid out
+                             # as tests/corpus/windows.md says under <corpus>/<dir>: every file there,
+                             # never in git; those named in noanalysis imported and reopened only
+dir = "windows"
+noanalysis = ["shell32.dll", "clr.dll"]
+
+[hostpe]                     # PE files installed on this machine, pinned by sha256: the Ghidra
+                             # install's own, those in its archives too, and VS Code's. Copied into the
+                             # corpus, never into git; one that's gone is skipped, one that changed fails.
+roots = { ghidra = "/opt/ghidra_12.2_PUBLIC", vscode = "/usr/share/code", wheels = "/opt/ghidra_12.2_PUBLIC" }
+more_files = ["hostpe-wheels.toml"]   # the install's Python wheels' PE files (tools/corpus/scan-wheels.py)
+
+[[hostpe.file]]
+id = "ghidra/class-versiontracking/WallaceSrc.exe"
+path = "docs/GhidraClass/ExerciseFiles/VersionTracking/WallaceSrc.exe"
+sha256 = "168a175ccf74e80899d2519bbe6e1ae8b0fa2489af70e8cc0720afab1ad8b0ab"
+
+[[hostpe.file]]
+id = "ghidra/class-versiontracking/WallaceVersion2.exe"
+path = "docs/GhidraClass/ExerciseFiles/VersionTracking/WallaceVersion2.exe"
+sha256 = "94510664e6578bec7391d6023af414e2d2d8c4ff58ed3f618dd549ff648015cf"
+
+[[hostpe.file]]
+id = "ghidra/class-winhellocpp/WinHelloCPP.exe"
+path = "docs/GhidraClass/ExerciseFiles/WinhelloCPP/WinHelloCPP.exe"
+sha256 = "7a98a934de5f578c3a547af873221b221d037bafa87ceee71dd4f089dd228202"
+
+[[hostpe.file]]
+id = "ghidra/decompiler/decompile.exe"
+path = "Ghidra/Features/Decompiler/os/win_x86_64/decompile.exe"
+sha256 = "fddb1ad04e88917b7282e887054d30016bc3659894ec5006258c65eca09c6799"
+
+[[hostpe.file]]
+id = "ghidra/decompiler/sleigh.exe"
+path = "Ghidra/Features/Decompiler/os/win_x86_64/sleigh.exe"
+sha256 = "63c86ba230d1b9f656a4749ef1466ae6f3a208b5d50cac68df639d783343ef07"
+
+[[hostpe.file]]
+id = "ghidra/demanglergnu/demangler_gnu_v2_24.exe"
+path = "GPL/DemanglerGnu/os/win_x86_64/demangler_gnu_v2_24.exe"
+sha256 = "7e81542acb84126f116269cdb90637170d0ae4ac47cc24bae9c93b45b446a767"
+
+[[hostpe.file]]
+id = "ghidra/demanglergnu/demangler_gnu_v2_41.exe"
+path = "GPL/DemanglerGnu/os/win_x86_64/demangler_gnu_v2_41.exe"
+sha256 = "8ce893b6549e13e986400df6e1d3cf3e2ef9685228d7fc8583b57b62702f60df"
+
+[[hostpe.file]]
+id = "ghidra/dmg/llio_amd64.dll"
+path = "GPL/DMG/data/os/win_x86_64/llio_amd64.dll"
+sha256 = "e489648829326402adb68d415be6b98c2d0e48a8602bca3764371f3a9058a6ef"
+
+[[hostpe.file]]
+id = "ghidra/dmg/llio_i386.dll"
+path = "GPL/DMG/data/os/win_x86_64/llio_i386.dll"
+sha256 = "e855478acf0d36f846befb48bfd239b7ef46e568e2408091591adec274ed0879"
+
+[[hostpe.file]]
+id = "ghidra/dmg/llio_ia64.dll"
+path = "GPL/DMG/data/os/win_x86_64/llio_ia64.dll"
+sha256 = "ac7e7e399072ee34d22d96bbc163a5dd6b3dcbba2d7f56e573344d9e1bc03c29"
+hints = { processor = "x86:LE:64:default" }  # IA-64, which Ghidra has no language for
+
+[[hostpe.file]]
+id = "ghidra/fileformats/lzfse.exe"
+path = "Ghidra/Features/FileFormats/os/win_x86_64/lzfse.exe"
+sha256 = "4eb7ca395c1819c53ba550ea4a12483feb33cab00ca5518782cf9306370bb73b"
+
+[[hostpe.file]]
+id = "ghidra/flatlaf/flatlaf-windows-arm64.dll"
+path = "Ghidra/Framework/Gui/lib/flatlaf-3.5.4.jar"
+member = "com/formdev/flatlaf/natives/flatlaf-windows-arm64.dll"
+sha256 = "30b0e32971ce8de4079a6bf09f152d1902b584b9bdb28e7b72bd873bb862bda0"
+
+[[hostpe.file]]
+id = "ghidra/flatlaf/flatlaf-windows-x86.dll"
+path = "Ghidra/Framework/Gui/lib/flatlaf-3.5.4.jar"
+member = "com/formdev/flatlaf/natives/flatlaf-windows-x86.dll"
+sha256 = "bcf8306cf6e3a7c8e870cbb330a658c70b76d1b5f735c29b96396fddc95fa27b"
+
+[[hostpe.file]]
+id = "ghidra/flatlaf/flatlaf-windows-x86_64.dll"
+path = "Ghidra/Framework/Gui/lib/flatlaf-3.5.4.jar"
+member = "com/formdev/flatlaf/natives/flatlaf-windows-x86_64.dll"
+sha256 = "dc130da62ff3a8b7ffb664204ac38aa68ea466fe8b2658bb7ea2de49108f414d"
+
+[[hostpe.file]]
+id = "ghidra/hfsexplorer/hfsexplorer.exe"
+path = "GPL/DMG/data/lib/hfsexplorer-0_21-src.zip"
+member = "dist/hfsexplorer.exe"
+sha256 = "3afbcc8e4216a24cf0b47cdac57506e101b9c7193297509caadc9fbac67509af"
+
+[[hostpe.file]]
+id = "ghidra/jna-5.12.1-win32-aarch64/jnidispatch.dll"
+path = "Ghidra/Features/GhidraServer/data/yajsw-stable-13.18/lib/core/jna/jna-5.12.1.jar"
+member = "com/sun/jna/win32-aarch64/jnidispatch.dll"
+sha256 = "00ee77c40ac6a939ec963fdc682c41535ad4c7178beba40b7a640875dd00dae8"
+
+[[hostpe.file]]
+id = "ghidra/jna-5.12.1-win32-x86/jnidispatch.dll"
+path = "Ghidra/Features/GhidraServer/data/yajsw-stable-13.18/lib/core/jna/jna-5.12.1.jar"
+member = "com/sun/jna/win32-x86/jnidispatch.dll"
+sha256 = "775a81faf08e0e7870692ed268f8616e770f6364141ffa8cedbdf8e8c7cfbe7a"
+
+[[hostpe.file]]
+id = "ghidra/jna-5.12.1-win32-x86-64/jnidispatch.dll"
+path = "Ghidra/Features/GhidraServer/data/yajsw-stable-13.18/lib/core/jna/jna-5.12.1.jar"
+member = "com/sun/jna/win32-x86-64/jnidispatch.dll"
+sha256 = "cf8e552ee05cb0e872797ecffe0f9d3dc67e513748f3cd957f79e0f2f3d66ac2"
+
+[[hostpe.file]]
+id = "ghidra/jna-5.14.0-win32-aarch64/jnidispatch.dll"
+path = "Ghidra/Framework/Pty/lib/jna-5.14.0.jar"
+member = "com/sun/jna/win32-aarch64/jnidispatch.dll"
+sha256 = "b9d1479b9619b7ece4a36b6ae31365ffaf15a1355d4f6da02f8b5f09df2fa82f"
+
+[[hostpe.file]]
+id = "ghidra/jna-5.14.0-win32-x86/jnidispatch.dll"
+path = "Ghidra/Framework/Pty/lib/jna-5.14.0.jar"
+member = "com/sun/jna/win32-x86/jnidispatch.dll"
+sha256 = "38650a0612730c52580c9f32ff766b44b1c5a426d52e7dd7a53687bf3389ac2c"
+
+[[hostpe.file]]
+id = "ghidra/jna-5.14.0-win32-x86-64/jnidispatch.dll"
+path = "Ghidra/Framework/Pty/lib/jna-5.14.0.jar"
+member = "com/sun/jna/win32-x86-64/jnidispatch.dll"
+sha256 = "69c45175ecfd25af023f96ac0bb2c45e6a95e3ba8a5a50ee7969ccab14825c44"
+
+[[hostpe.file]]
+id = "ghidra/jython/wininst-6.0.exe"
+path = "Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_Jython.zip"
+member = "Jython/data/jython-2.7.4/Lib/distutils/command/wininst-6.0.exe"
+sha256 = "751941b4e09898c31791efeb5f90fc7367c89831d4a98637ed505e40763e287b"
+
+[[hostpe.file]]
+id = "ghidra/jython/wininst-7.1.exe"
+path = "Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_Jython.zip"
+member = "Jython/data/jython-2.7.4/Lib/distutils/command/wininst-7.1.exe"
+sha256 = "4a3387a54eeca83f3a8ff1f5f282f7966c9e7bfe159c8eb45444cab01b3e167e"
+
+[[hostpe.file]]
+id = "ghidra/jython/wininst-8.0.exe"
+path = "Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_Jython.zip"
+member = "Jython/data/jython-2.7.4/Lib/distutils/command/wininst-8.0.exe"
+sha256 = "e362670f93cdd952335b1a41e5529f184f2022ea4d41817a9781b150b062511c"
+
+[[hostpe.file]]
+id = "ghidra/jython/wininst-9.0-amd64.exe"
+path = "Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_Jython.zip"
+member = "Jython/data/jython-2.7.4/Lib/distutils/command/wininst-9.0-amd64.exe"
+sha256 = "75d348a3330bc527b2b2ff8a0789f711bd51461126f8df0c0aa1647e9d976809"
+
+[[hostpe.file]]
+id = "ghidra/jython/wininst-9.0.exe"
+path = "Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_Jython.zip"
+member = "Jython/data/jython-2.7.4/Lib/distutils/command/wininst-9.0.exe"
+sha256 = "52def964142be6891054d2f95256a3b05d66887964fcd66b34abfe32477e8965"
+
+[[hostpe.file]]
+id = "ghidra/pdb/pdb.exe"
+path = "Ghidra/Features/PDB/os/win_x86_64/pdb.exe"
+sha256 = "a5a9b3a2ee5f1d90bd4ea64da151e8be0410c054a13f1279855d06c071a4ee5d"
+
+[[hostpe.file]]
+id = "ghidra/sigar/sigar-amd64-winnt.dll"
+path = "Ghidra/Features/GhidraServer/data/yajsw-stable-13.18/lib/extended/sigar/sigar-lib-1.6.4.jar"
+member = "sigar-1.6.4/sigar-amd64-winnt.dll"
+sha256 = "a1dbf321e79fcb039bf94ccd800200570db97a55a722487491fb50a638b6f8f9"
+
+[[hostpe.file]]
+id = "ghidra/sigar/sigar-x86-winnt.dll"
+path = "Ghidra/Features/GhidraServer/data/yajsw-stable-13.18/lib/extended/sigar/sigar-lib-1.6.4.jar"
+member = "sigar-1.6.4/sigar-x86-winnt.dll"
+sha256 = "407459ddb513592db7f703309fbc858284b221ac88024e72e7fa78801f77c301"
+
+[[hostpe.file]]
+id = "ghidra/z3-import-only/libz3.dll"
+path = "Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_SymbolicSummaryZ3.zip"
+member = "SymbolicSummaryZ3/os/win_x86_64/libz3.dll"
+sha256 = "1a0efef3ddc1692aa22a7d687bf569b04b24ada3c574c92e23308d3a533af24c"
+hints = { noanalysis = true }  # 16 MB: imported only, too big to analyse on this host; in a folder
+                                # of its own, as Ghidra's batch for it is, so libz3java.dll finds it on neither side
+
+[[hostpe.file]]
+id = "ghidra/z3/libz3java.dll"
+path = "Extensions/Ghidra/ghidra_12.2_PUBLIC_20261016_SymbolicSummaryZ3.zip"
+member = "SymbolicSummaryZ3/os/win_x86_64/libz3java.dll"
+sha256 = "70408c86016e6fd0085b09001f521960a20fd7b5c44ee6ffd00924aa1069e951"
+
+[[hostpe.file]]
+id = "vscode/js-debug/win32-app-container-tokens.win32-arm64-msvc-4ZJZ3U55.node"
+path = "resources/app/extensions/ms-vscode.js-debug/src/win32-app-container-tokens.win32-arm64-msvc-4ZJZ3U55.node"
+sha256 = "7adf8445389ce8e6b0cbd7ea57222f7b1355605cf3d83804c2c7076bc5e67290"
+
+[[hostpe.file]]
+id = "vscode/js-debug/win32-app-container-tokens.win32-x64-msvc-VCQE7GJP.node"
+path = "resources/app/extensions/ms-vscode.js-debug/src/win32-app-container-tokens.win32-x64-msvc-VCQE7GJP.node"
+sha256 = "7e2760b940b1a50b8076f69c330a345c78b0a25773aac1adb0570f1b75676025"
+
+[[hostpe.file]]
+id = "vscode/psreadline/Microsoft.PowerShell.PSReadLine.dll"
+path = "resources/app/out/vs/workbench/contrib/terminal/common/scripts/psreadline/Microsoft.PowerShell.PSReadLine.dll"
+sha256 = "20e51ab97ba39d0c4bf1df4e1f2314ee6eb689160f4e27b32a7a9dcfbac86645"
+
+[[hostpe.file]]
+id = "vscode/psreadline/Microsoft.PowerShell.Pager.dll"
+path = "resources/app/out/vs/workbench/contrib/terminal/common/scripts/psreadline/Microsoft.PowerShell.Pager.dll"
+sha256 = "451994c3d3e38d939b4fa5f8594d0207840f45e7a210aa75f81aef85aa17c592"
+hints = { nodecompile = true }  # Ghidra's decompiler runs out of memory on the x86 it reads its IL as
+
+[[hostpe.file]]
+id = "vscode/psreadline-net6plus/Microsoft.PowerShell.PSReadLine.Polyfiller.dll"
+path = "resources/app/out/vs/workbench/contrib/terminal/common/scripts/psreadline/net6plus/Microsoft.PowerShell.PSReadLine.Polyfiller.dll"
+sha256 = "7f793bc3284187c6b2879730190e12cf02cf78909bef25a26821abdea712a087"
+
+[[hostpe.file]]
+id = "vscode/psreadline-netstd/Microsoft.PowerShell.PSReadLine.Polyfiller.dll"
+path = "resources/app/out/vs/workbench/contrib/terminal/common/scripts/psreadline/netstd/Microsoft.PowerShell.PSReadLine.Polyfiller.dll"
+sha256 = "855ce7c15d4bb56f69e704ba5d6e80e3ad6948fe40e425fbe696ac094e688ee3"
+
+
+[hostelf]                    # ELF files installed on this machine, pinned by sha256 as hostpe's
+                             # are: three of libc6-dbg's libraries with their debug files (copied into
+                             # bin/hostelf/debug's build-id tree, where analysis-check's --debug-files
+                             # points), Go and Rust programs for the language analyzers, and the Ghidra
+                             # install's Linux decompiler and sleigh for C++ class recovery.
+roots = { system = "/", ghidra = "/opt/ghidra_12.2_PUBLIC" }
+
+[[hostelf.file]]
+id = "system/libc6-dbg/libthread_db.so.1"
+path = "usr/lib/aarch64-linux-gnu/libthread_db.so.1"
+sha256 = "8337c522a44b3b191e477a9bfd2ff785b95f3ae518124957c3de5b49a932259c"
+debug = { build_id = "ef167cbdc5fce2bd6fe33efe6bf65174709d45fe", sha256 = "2a82159dcb695b5ef660eea11dc0c843116686ee7c6c1e9665a4957f52969396" }
+
+[[hostelf.file]]
+id = "system/libc6-dbg/libc_malloc_debug.so.0"
+path = "usr/lib/aarch64-linux-gnu/libc_malloc_debug.so.0"
+sha256 = "287ba832a30bf55569ac46d64a4f7fa2305f7c8f52de5adc92ee2b0aaff87a91"
+debug = { build_id = "0f177cc825a4526a993ad5783e3f13b18125cdd1", sha256 = "7a79398bfdf80f87a8e4602e76b676aa8e75fbae5244dc192e014d72652bbace" }
+
+[[hostelf.file]]
+id = "system/libc6-dbg/libresolv.so.2"
+path = "usr/lib/aarch64-linux-gnu/libresolv.so.2"
+sha256 = "a6692b7a73d7eff0de4bc64577d6556bb95cf5081eabbebfd83ce96c0d597aca"
+debug = { build_id = "72e6905df1de3b23fe170debc44d9596d25dac09", sha256 = "5e7a8a2fb3a3db45947063a723e6a4e12d3fe8bb1e24b0d92991256fe1d753ff" }
+
+[[hostelf.file]]               # the install's Linux decompiler, non-PIE g++ with symbols: its classes for class recovery
+id = "ghidra/decompiler/decompile"
+path = "Ghidra/Features/Decompiler/os/linux_x86_64/decompile"
+sha256 = "c1494df3503ad3567313ef23b6f69fea2ef679758514939541e28dc6b273105c"
+
+[[hostelf.file]]
+id = "ghidra/decompiler/sleigh"
+path = "Ghidra/Features/Decompiler/os/linux_x86_64/sleigh"
+sha256 = "f01b48aa19348bfd4243e98a4c61c4310fd39fd1049e2c0ebb4f48be1038ddef"
+
+[[hostelf.file]]
+id = "system/go/runc"
+path = "usr/bin/runc"
+sha256 = "c0e3e9b4982e93c8d23406c337129eb100deda9e02709591e0e0f004bc8a4c24"
+
+[[hostelf.file]]
+id = "system/go/ubuntu-report"
+path = "usr/bin/ubuntu-report"
+sha256 = "41895072ab3b7438ae410d041db32622af63a4b43b5c0217eb6a514ccfddcd97"
+
+[[hostelf.file]]
+id = "system/rust/libpixbufloader_svg.so"
+path = "usr/lib/aarch64-linux-gnu/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader_svg.so"
+sha256 = "195d205fe1cc06ecfb590b718147b3c0cfac5d713987e1f9b7ce47f6b547df47"

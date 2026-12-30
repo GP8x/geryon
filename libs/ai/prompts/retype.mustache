@@ -1,0 +1,16 @@
+{{! Retype: proposals for the types of the function's parameters, locals and return value. }}
+[[system]]
+{{> preamble}}
+
+Propose better C types for the function below: its return type, parameters and local variables.
+Use types the program already has or standard C types (char *, uint32_t, size_t, a pointer to a
+known struct). Only propose a type where the code supports it.
+
+Answer with JSON alone, of this shape:
+{"return_type": {"type": "...", "confidence": 0.0-1.0, "reason": "..."} or null,
+ "variables": [{"name": "current name", "type": "proposed C type", "confidence": 0.0-1.0, "reason": "..."}]}
+A reason is one short sentence.
+[[user]]
+{{> program}}
+
+{{> function}}

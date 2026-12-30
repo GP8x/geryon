@@ -1,0 +1,13 @@
+--- a/slghsymbol.cc	2026-11-05 15:52:11.069182219 +0000
++++ b/slghsymbol.cc	2026-11-05 15:52:11.078756337 +0000
+@@ -880,9 +880,7 @@
+     intb ind = patval->getValue(walker);
+     if ((ind<0)||(ind>=varnode_table.size())||(varnode_table[ind]==(VarnodeSymbol *)0)) {
+       ostringstream s;
+-      s << walker.getAddr().getShortcut();
+-      walker.getAddr().printRaw(s);
+-      s << ": No corresponding entry in varnode list";
++      s << "Failed to resolve varnode <" << getName() << ">, index=" << ind;
+       throw BadDataError(s.str());
+     }
+   }

@@ -1,0 +1,2174 @@
+{
+  "6502:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "6502",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "65C02:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "65C02",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "68000:BE:32:CPU32": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "68000",
+    "size": 32,
+    "variant": "CPU32",
+    "version": "1.1"
+  },
+  "68000:BE:32:Coldfire": {
+    "compiler_specs": [
+      "default",
+      "register"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "68000",
+    "size": 32,
+    "variant": "Coldfire",
+    "version": "1.1"
+  },
+  "68000:BE:32:MC68020": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "68000",
+    "size": 32,
+    "variant": "MC68020",
+    "version": "1.1"
+  },
+  "68000:BE:32:MC68030": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "68000",
+    "size": 32,
+    "variant": "MC68030",
+    "version": "1.1"
+  },
+  "68000:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "68000",
+    "size": 32,
+    "variant": "default",
+    "version": "1.1"
+  },
+  "6805:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "6805",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "6809:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "6809",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "80251:BE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "80251",
+    "size": 16,
+    "variant": "default",
+    "version": "2.0"
+  },
+  "80390:BE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "80390",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "8048:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "8048",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "8051:BE:16:default": {
+    "compiler_specs": [
+      "Archimedes",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "8051",
+    "size": 16,
+    "variant": "default",
+    "version": "2.0"
+  },
+  "8051:BE:24:cip-51": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "8051",
+    "size": 24,
+    "variant": "cip-51",
+    "version": "1.0"
+  },
+  "8051:BE:24:mx51": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "8051",
+    "size": 16,
+    "variant": "mx51",
+    "version": "2.0"
+  },
+  "8085:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "8085",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "AARCH64:BE:32:ilp32": {
+    "compiler_specs": [
+      "default",
+      "golang"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "AARCH64",
+    "size": 32,
+    "variant": "ilp32",
+    "version": "1.5"
+  },
+  "AARCH64:BE:64:v8A": {
+    "compiler_specs": [
+      "default",
+      "golang"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "AARCH64",
+    "size": 64,
+    "variant": "v8A",
+    "version": "1.6"
+  },
+  "AARCH64:LE:32:ilp32": {
+    "compiler_specs": [
+      "default",
+      "golang"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "AARCH64",
+    "size": 32,
+    "variant": "ilp32",
+    "version": "1.5"
+  },
+  "AARCH64:LE:64:AppleSilicon": {
+    "compiler_specs": [
+      "default",
+      "golang"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "AARCH64",
+    "size": 64,
+    "variant": "AppleSilicon",
+    "version": "1.5"
+  },
+  "AARCH64:LE:64:v8A": {
+    "compiler_specs": [
+      "default",
+      "golang",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "AARCH64",
+    "size": 64,
+    "variant": "v8A",
+    "version": "1.6"
+  },
+  "ARM:BE:32:Cortex": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "Cortex",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v4": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v4",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v4t": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v4t",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v5": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v5",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v5t": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v5t",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v6": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v6",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v7": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v7",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v8": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v8",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v8-m": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v8-m",
+    "version": "1.108"
+  },
+  "ARM:BE:32:v8T": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v8T",
+    "version": "1.108"
+  },
+  "ARM:LE:32:Cortex": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "Cortex",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v4": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v4",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v4t": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v4t",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v5": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v5",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v5t": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v5t",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v6": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v6",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v7": {
+    "compiler_specs": [
+      "apcs",
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v7",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v8": {
+    "compiler_specs": [
+      "apcs",
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v8",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v8-m": {
+    "compiler_specs": [
+      "apcs",
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v8-m",
+    "version": "1.108"
+  },
+  "ARM:LE:32:v8T": {
+    "compiler_specs": [
+      "apcs",
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v8T",
+    "version": "1.108"
+  },
+  "ARM:LEBE:32:v7LEInstruction": {
+    "compiler_specs": [
+      "apcs",
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v7LEInstruction",
+    "version": "1.108"
+  },
+  "ARM:LEBE:32:v8LEInstruction": {
+    "compiler_specs": [
+      "apcs",
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "ARM",
+    "size": 32,
+    "variant": "v8LEInstruction",
+    "version": "1.108"
+  },
+  "BPF:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "BPF",
+    "size": 32,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "CP1600:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "CP1600",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "CR16C:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "CR16C",
+    "size": 16,
+    "variant": "default",
+    "version": "1.1"
+  },
+  "DATA:BE:64:default": {
+    "compiler_specs": [
+      "pointer16",
+      "pointer32",
+      "pointer64"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "DATA",
+    "size": 64,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "DATA:LE:64:default": {
+    "compiler_specs": [
+      "pointer16",
+      "pointer32",
+      "pointer64"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "DATA",
+    "size": 64,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Android10": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Android10",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Android11": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Android11",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Android12": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Android12",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Android13": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Android13",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Base": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX-Base",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_KitKat": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX KitKat",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Lollipop": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Lollipop",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Nougat": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Nougat",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Oreo": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Oreo",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:DEX_Pie": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Pie",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:Marshmallow": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "DEX Marshmallow",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:ODEX_KitKat": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "ODEX KitKat",
+    "version": "1.0"
+  },
+  "Dalvik:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "Dalvik",
+    "size": 32,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "H6309:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "H6309",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "HC-12:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HC-12",
+    "size": 16,
+    "variant": "default",
+    "version": "2.0"
+  },
+  "HC05:BE:16:M68HC05TB": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HC05",
+    "size": 16,
+    "variant": "M68HC05TB",
+    "version": "1.0"
+  },
+  "HC05:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HC05",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "HC08:BE:16:MC68HC908QY4": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HC08",
+    "size": 16,
+    "variant": "MC68HC908QY4",
+    "version": "1.0"
+  },
+  "HC08:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HC08",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "HCS-12:BE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HCS-12",
+    "size": 24,
+    "variant": "default",
+    "version": "2.0"
+  },
+  "HCS-12X:BE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HCS-12X",
+    "size": 24,
+    "variant": "default",
+    "version": "2.0"
+  },
+  "HCS08:BE:16:MC9S08GB60": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HCS08",
+    "size": 16,
+    "variant": "MC9S08GB60",
+    "version": "1.0"
+  },
+  "HCS08:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "HCS08",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "HCS12:BE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": true,
+    "endian": "big",
+    "processor": "HCS-12X",
+    "size": 24,
+    "variant": "default",
+    "version": "2.0"
+  },
+  "Hexagon:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Hexagon",
+    "size": 32,
+    "variant": "default",
+    "version": "2.5"
+  },
+  "JVM:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "JVM",
+    "size": 32,
+    "variant": "default",
+    "version": "1.1"
+  },
+  "Loongarch:LE:32:ilp32d": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Loongarch",
+    "size": 32,
+    "variant": "ilp32d",
+    "version": "1.0"
+  },
+  "Loongarch:LE:32:ilp32f": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Loongarch",
+    "size": 32,
+    "variant": "ilp32f",
+    "version": "1.0"
+  },
+  "Loongarch:LE:64:lp64d": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Loongarch",
+    "size": 64,
+    "variant": "lp64d",
+    "version": "1.0"
+  },
+  "Loongarch:LE:64:lp64f": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Loongarch",
+    "size": 64,
+    "variant": "lp64f",
+    "version": "1.0"
+  },
+  "M16C/60:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "M16C/60",
+    "size": 16,
+    "variant": "default",
+    "version": "1.1"
+  },
+  "M16C/80:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "M16C/80",
+    "size": 16,
+    "variant": "default",
+    "version": "1.1"
+  },
+  "M8C:BE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "M8C",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "MCS96:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MCS96",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "MIPS:BE:32:16e": {
+    "compiler_specs": [
+      "default",
+      "eabi",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "16e",
+    "version": "1.9"
+  },
+  "MIPS:BE:32:R6": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "R6",
+    "version": "1.9"
+  },
+  "MIPS:BE:32:default": {
+    "compiler_specs": [
+      "default",
+      "eabi",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "default",
+    "version": "1.9"
+  },
+  "MIPS:BE:32:micro": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "micro",
+    "version": "1.9"
+  },
+  "MIPS:BE:64:16e": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "16e",
+    "version": "1.9"
+  },
+  "MIPS:BE:64:64-32R6addr": {
+    "compiler_specs": [
+      "default",
+      "n32",
+      "o32",
+      "o64"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "64-32addr-R6",
+    "version": "1.9"
+  },
+  "MIPS:BE:64:64-32addr": {
+    "compiler_specs": [
+      "default",
+      "n32",
+      "o32",
+      "o64"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "64-32addr",
+    "version": "1.9"
+  },
+  "MIPS:BE:64:R6": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "R6",
+    "version": "1.9"
+  },
+  "MIPS:BE:64:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "default",
+    "version": "1.9"
+  },
+  "MIPS:BE:64:micro": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "micro",
+    "version": "1.9"
+  },
+  "MIPS:BE:64:micro64-32addr": {
+    "compiler_specs": [
+      "default",
+      "n32",
+      "o32",
+      "o64"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "64-32addr-micro",
+    "version": "1.9"
+  },
+  "MIPS:LE:32:16e": {
+    "compiler_specs": [
+      "default",
+      "eabi",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "16e",
+    "version": "1.9"
+  },
+  "MIPS:LE:32:R6": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "R6",
+    "version": "1.9"
+  },
+  "MIPS:LE:32:default": {
+    "compiler_specs": [
+      "default",
+      "eabi",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "default",
+    "version": "1.9"
+  },
+  "MIPS:LE:32:micro": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "micro",
+    "version": "1.9"
+  },
+  "MIPS:LE:64:16e": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "16e",
+    "version": "1.9"
+  },
+  "MIPS:LE:64:64-32R6addr": {
+    "compiler_specs": [
+      "default",
+      "n32",
+      "o32",
+      "o64",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "64-32addr-R6",
+    "version": "1.9"
+  },
+  "MIPS:LE:64:64-32addr": {
+    "compiler_specs": [
+      "default",
+      "n32",
+      "o32",
+      "o64",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "64-32addr",
+    "version": "1.9"
+  },
+  "MIPS:LE:64:R6": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "R6",
+    "version": "1.9"
+  },
+  "MIPS:LE:64:default": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "default",
+    "version": "1.9"
+  },
+  "MIPS:LE:64:micro": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 64,
+    "variant": "micro",
+    "version": "1.9"
+  },
+  "MIPS:LE:64:micro64-32addr": {
+    "compiler_specs": [
+      "default",
+      "n32",
+      "o32",
+      "o64",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "MIPS",
+    "size": 32,
+    "variant": "64-32addr-micro",
+    "version": "1.9"
+  },
+  "NDS32:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "NDS32",
+    "size": 32,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "NDS32:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "NDS32",
+    "size": 32,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "PIC-12:LE:16:PIC-12C5xx": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-12",
+    "size": 16,
+    "variant": "PIC-12C5xx",
+    "version": "1.0"
+  },
+  "PIC-16:LE:16:PIC-16": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-16",
+    "size": 16,
+    "variant": "PIC-16",
+    "version": "1.2"
+  },
+  "PIC-16:LE:16:PIC-16C5x": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-16",
+    "size": 16,
+    "variant": "PIC-16C5x",
+    "version": "1.1"
+  },
+  "PIC-16:LE:16:PIC-16F": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-16",
+    "size": 16,
+    "variant": "PIC-16F",
+    "version": "1.2"
+  },
+  "PIC-17:LE:16:PIC-17C7xx": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-17",
+    "size": 16,
+    "variant": "PIC-17C7xx",
+    "version": "1.0"
+  },
+  "PIC-18:LE:24:PIC-18": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-18",
+    "size": 24,
+    "variant": "PIC-18",
+    "version": "1.0"
+  },
+  "PIC-24E:LE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-24",
+    "size": 24,
+    "variant": "24E",
+    "version": "1.4"
+  },
+  "PIC-24F:LE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-24",
+    "size": 24,
+    "variant": "24F",
+    "version": "1.4"
+  },
+  "PIC-24H:LE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PIC-24",
+    "size": 24,
+    "variant": "24H",
+    "version": "1.4"
+  },
+  "PowerPC:BE:32:4xx": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "4xx",
+    "version": "1.7"
+  },
+  "PowerPC:BE:32:MPC8270": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "MPC8270",
+    "version": "1.7"
+  },
+  "PowerPC:BE:32:QUICC": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerQUICC-III",
+    "version": "1.7"
+  },
+  "PowerPC:BE:32:default": {
+    "compiler_specs": [
+      "default",
+      "macosx"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "default",
+    "version": "1.7"
+  },
+  "PowerPC:BE:32:e500": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerQUICC-III-e500",
+    "version": "1.7"
+  },
+  "PowerPC:BE:32:e500mc": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerQUICC-III-e500mc",
+    "version": "1.7"
+  },
+  "PowerPC:BE:64:64-32addr": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:BE:64:A2-32addr": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerISA-64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:BE:64:A2ALT": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 64,
+    "variant": "PowerISA-Altivec",
+    "version": "1.7"
+  },
+  "PowerPC:BE:64:A2ALT-32addr": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerISA-Altivec-64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:BE:64:VLE-32addr": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerISA-VLE-64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:BE:64:VLEALT-32addr": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerISA-VLE-Altivec-64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:BE:64:default": {
+    "compiler_specs": [
+      "default",
+      "macosx"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PowerPC",
+    "size": 64,
+    "variant": "default",
+    "version": "1.7"
+  },
+  "PowerPC:LE:32:4xx": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "4xx",
+    "version": "1.7"
+  },
+  "PowerPC:LE:32:QUICC": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerQUICC-III",
+    "version": "1.7"
+  },
+  "PowerPC:LE:32:default": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "default",
+    "version": "1.7"
+  },
+  "PowerPC:LE:32:e500": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerQUICC-III-e500",
+    "version": "1.7"
+  },
+  "PowerPC:LE:32:e500mc": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerQUICC-III-e500mc",
+    "version": "1.7"
+  },
+  "PowerPC:LE:64:64-32addr": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:LE:64:A2-32addr": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerISA-64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:LE:64:A2ALT": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 64,
+    "variant": "PowerISA-Altivec",
+    "version": "1.7"
+  },
+  "PowerPC:LE:64:A2ALT-32addr": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 32,
+    "variant": "PowerISA-Altivec-64-32addr",
+    "version": "1.7"
+  },
+  "PowerPC:LE:64:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "PowerPC",
+    "size": 64,
+    "variant": "default",
+    "version": "1.7"
+  },
+  "RISCV:LE:32:AndeStar_v5": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 32,
+    "variant": "AndeStar_v5",
+    "version": "1.4"
+  },
+  "RISCV:LE:32:RV32G": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 32,
+    "variant": "RV32G",
+    "version": "1.4"
+  },
+  "RISCV:LE:32:RV32GC": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 32,
+    "variant": "RV32GC",
+    "version": "1.4"
+  },
+  "RISCV:LE:32:RV32I": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 32,
+    "variant": "RV32I",
+    "version": "1.4"
+  },
+  "RISCV:LE:32:RV32IC": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 32,
+    "variant": "RV32IC",
+    "version": "1.4"
+  },
+  "RISCV:LE:32:RV32IMC": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 32,
+    "variant": "RV32IMC",
+    "version": "1.4"
+  },
+  "RISCV:LE:32:default": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 32,
+    "variant": "default",
+    "version": "1.4"
+  },
+  "RISCV:LE:64:RV64G": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 64,
+    "variant": "RV64G",
+    "version": "1.4"
+  },
+  "RISCV:LE:64:RV64GC": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 64,
+    "variant": "RV64GC",
+    "version": "1.4"
+  },
+  "RISCV:LE:64:RV64I": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 64,
+    "variant": "RV64I",
+    "version": "1.4"
+  },
+  "RISCV:LE:64:RV64IC": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 64,
+    "variant": "RV64IC",
+    "version": "1.4"
+  },
+  "RISCV:LE:64:default": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "RISCV",
+    "size": 64,
+    "variant": "default",
+    "version": "1.4"
+  },
+  "SuperH4:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "SuperH4",
+    "size": 32,
+    "variant": "default",
+    "version": "1.1"
+  },
+  "SuperH4:LE:32:default": {
+    "compiler_specs": [
+      "default",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "SuperH4",
+    "size": 32,
+    "variant": "default",
+    "version": "1.1"
+  },
+  "SuperH:BE:32:SH-1": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "SuperH",
+    "size": 32,
+    "variant": "SH-1",
+    "version": "1.0"
+  },
+  "SuperH:BE:32:SH-2": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "SuperH",
+    "size": 32,
+    "variant": "SH-2",
+    "version": "1.0"
+  },
+  "SuperH:BE:32:SH-2A": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "SuperH",
+    "size": 32,
+    "variant": "SH-2A",
+    "version": "1.0"
+  },
+  "TI_MSP430:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "TI_MSP430",
+    "size": 16,
+    "variant": "default",
+    "version": "1.5"
+  },
+  "TI_MSP430X:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "TI_MSP430X",
+    "size": 32,
+    "variant": "default",
+    "version": "1.5"
+  },
+  "V850:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "V850",
+    "size": 32,
+    "variant": "E1, E2, E2M",
+    "version": "1.1"
+  },
+  "V850:LE:32:v850e3v5": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "V850",
+    "size": 32,
+    "variant": "v850e3v5",
+    "version": "1.1"
+  },
+  "Xtensa:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "Xtensa",
+    "size": 32,
+    "variant": "default",
+    "version": "4.1"
+  },
+  "Xtensa:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Xtensa",
+    "size": 32,
+    "variant": "default",
+    "version": "4.1"
+  },
+  "avr32:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "AVR32",
+    "size": 32,
+    "variant": "default",
+    "version": "2.0"
+  },
+  "avr8:LE:16:atmega256": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "AVR8",
+    "size": 24,
+    "variant": "atmega256",
+    "version": "1.4"
+  },
+  "avr8:LE:16:default": {
+    "compiler_specs": [
+      "gcc",
+      "iarV1",
+      "imgCraftV8"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "AVR8",
+    "size": 16,
+    "variant": "default",
+    "version": "1.3"
+  },
+  "avr8:LE:16:extended": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": true,
+    "endian": "little",
+    "processor": "AVR8",
+    "size": 24,
+    "variant": "extended",
+    "version": "1.4"
+  },
+  "avr8:LE:24:xmega": {
+    "compiler_specs": [
+      "gcc"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "AVR8",
+    "size": 24,
+    "variant": "Xmega",
+    "version": "1.4"
+  },
+  "dsPIC30F:LE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "dsPIC30F",
+    "size": 24,
+    "variant": "default",
+    "version": "1.4"
+  },
+  "dsPIC33C:LE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "dsPIC33C",
+    "size": 24,
+    "variant": "default",
+    "version": "1.4"
+  },
+  "dsPIC33E:LE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "dsPIC33E",
+    "size": 24,
+    "variant": "default",
+    "version": "1.4"
+  },
+  "dsPIC33F:LE:24:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "dsPIC33F",
+    "size": 24,
+    "variant": "default",
+    "version": "1.4"
+  },
+  "eBPF:BE:64:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "eBPF",
+    "size": 64,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "eBPF:LE:64:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "eBPF",
+    "size": 64,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "pa-risc:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "PA-RISC",
+    "size": 32,
+    "variant": "default",
+    "version": "1.3"
+  },
+  "sparc:BE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "Sparc",
+    "size": 32,
+    "variant": "default",
+    "version": "1.5"
+  },
+  "sparc:BE:64:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "big",
+    "processor": "Sparc",
+    "size": 64,
+    "variant": "default",
+    "version": "1.5"
+  },
+  "tricore:LE:32:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "tricore",
+    "size": 32,
+    "variant": "default",
+    "version": "1.7"
+  },
+  "tricore:LE:32:tc172x": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "tricore",
+    "size": 32,
+    "variant": "TC172x",
+    "version": "1.7"
+  },
+  "tricore:LE:32:tc176x": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "tricore",
+    "size": 32,
+    "variant": "TC176x",
+    "version": "1.7"
+  },
+  "tricore:LE:32:tc29x": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "tricore",
+    "size": 32,
+    "variant": "TC29x",
+    "version": "1.7"
+  },
+  "x86:LE:16:Protected Mode": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "x86",
+    "size": 16,
+    "variant": "Protected Mode",
+    "version": "4.9"
+  },
+  "x86:LE:16:Real Mode": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "x86",
+    "size": 16,
+    "variant": "Real Mode",
+    "version": "4.9"
+  },
+  "x86:LE:32:System Management Mode": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "x86",
+    "size": 32,
+    "variant": "System Management Mode",
+    "version": "4.9"
+  },
+  "x86:LE:32:default": {
+    "compiler_specs": [
+      "borlandcpp",
+      "borlanddelphi",
+      "clangwindows",
+      "gcc",
+      "golang",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "x86",
+    "size": 32,
+    "variant": "default",
+    "version": "4.9"
+  },
+  "x86:LE:64:compat32": {
+    "compiler_specs": [
+      "gcc",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "x86",
+    "size": 64,
+    "variant": "compat32",
+    "version": "4.9"
+  },
+  "x86:LE:64:default": {
+    "compiler_specs": [
+      "clangwindows",
+      "gcc",
+      "golang",
+      "windows"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "x86",
+    "size": 64,
+    "variant": "default",
+    "version": "4.9"
+  },
+  "z180:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Z180",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "z182:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Z180",
+    "size": 16,
+    "variant": "Z182",
+    "version": "1.0"
+  },
+  "z80:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Z80",
+    "size": 16,
+    "variant": "default",
+    "version": "1.0"
+  },
+  "z8401x:LE:16:default": {
+    "compiler_specs": [
+      "default"
+    ],
+    "deprecated": false,
+    "endian": "little",
+    "processor": "Z80",
+    "size": 16,
+    "variant": "Z8401x",
+    "version": "1.0"
+  }
+}

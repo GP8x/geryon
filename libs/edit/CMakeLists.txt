@@ -1,0 +1,51 @@
+add_library(geryon_edit
+  src/call_override.cc
+  src/clear.cc
+  src/code_units.cc
+  src/comment_history.cc
+  src/cparser/lexer.cc
+  src/cparser/model.cc
+  src/cparser/parser.cc
+  src/create.cc
+  src/data_type.cc
+  src/data_in_structure.cc
+  src/duplicates.cc
+  src/editor.cc
+  src/equates.cc
+  src/function_edit.cc
+  src/high_edits.cc
+  src/import_ops.cc
+  src/language.cc
+  src/memory.cc
+  src/patch.cc
+  src/metadata.cc
+  src/move.cc
+  src/overwrite.cc
+  src/prototype.cc
+  src/function_apply.cc
+  src/functions.cc
+  src/range_map.cc
+  src/source_map.cc
+  src/stack_frame.cc
+  src/references.cc
+  src/thunks.cc
+  src/type_core.cc
+  src/type_define.cc
+  src/type_dwarf.cc
+  src/type_maker.cc
+  src/type_merge.cc
+  src/type_resolve.cc
+  src/type_sync.cc
+  src/c_header.cc
+  src/type_spec.cc
+  src/type_edit.cc
+  src/type_view.cc
+  src/value_preview.cc
+  src/auto_structure.cc
+  src/evidence.cc
+  src/structure_trace.cc
+  src/types.cc)
+add_library(geryon::edit ALIAS geryon_edit)
+target_include_directories(geryon_edit PUBLIC include PRIVATE src)
+target_link_libraries(geryon_edit PUBLIC geryon::base geryon::compat geryon::db geryon::decomp geryon::program PRIVATE nlohmann_json::nlohmann_json)
+geryon_target_defaults(geryon_edit)

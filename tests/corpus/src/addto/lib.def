@@ -1,0 +1,7 @@
+LIBRARY addto.dll
+EXPORTS
+  lib_add @1
+  lib_name @2
+  lib_counter @3 DATA
+  lib_hidden @4 NONAME
+  lib_ticks = KERNEL32.GetTickCount @5

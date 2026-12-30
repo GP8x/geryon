@@ -1,0 +1,31 @@
+# Midnight: the icon's navy for the window, blue-cast panels, a cyan accent. Graphite's roles in
+# the logo's colors. Token reference: libs/ui_core/src/theme.cc.
+[theme]
+name = "Midnight"
+inherits = "graphite"
+
+[palette]
+bg0 = "#04060c"
+bg1 = "#080b15"
+outer = "#0b0f1c"
+panel = "#111729"
+panel2 = "#141b2f"
+raised = "#182036"
+active = "#1f2a47"
+border = "#1c2540"
+border2 = "#2b3658"
+handle = "#3a4670"
+dim = "#5d6988"
+mid = "#8f9bb8"
+text = "#c3cbe0"
+bright = "#eef2ff"
+code_bg = "#0e1322"
+current = "#141c33"
+selection = "#1d3a66"
+red = "#ff5f57"
+green = "#5fd39a"
+faint = "#44506e"
+disabled = "#4f5a78"
+
+[ui]
+scrim = "#020409a0"

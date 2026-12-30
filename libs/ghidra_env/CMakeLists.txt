@@ -1,0 +1,5 @@
+add_library(geryon_ghidra_env src/ghidra_env.cc)
+add_library(geryon::ghidra_env ALIAS geryon_ghidra_env)
+target_include_directories(geryon_ghidra_env PUBLIC include)
+target_link_libraries(geryon_ghidra_env PUBLIC geryon::base geryon::compat geryon::settings)
+geryon_target_defaults(geryon_ghidra_env)
